@@ -1,8 +1,8 @@
-# Solução, Meta-Harness, Diff e Handoff
+# Solucao, Meta-Harness, Diff e Handoff
 
 ## Documento de evolução conceitual e arquitetural
 
-Este documento consolida a discussão sobre o uso de **diff** e **handoff** em desenvolvimento de software orientado por agentes de IA e propõe sua incorporação ao **Solução** dentro de uma arquitetura de **meta-harness**.
+Este documento consolida a discussão sobre o uso de **diff** e **handoff** em desenvolvimento de software orientado por agentes de IA e propõe sua incorporação ao **Solucao** dentro de uma arquitetura de **meta-harness**.
 
 A ideia central é tratar a execução de agentes não como uma sequência informal de prompts, mas como um sistema de trabalho coordenado, verificável, rastreável e capaz de transferir estado entre diferentes harnesses, agentes e sessões.
 
@@ -851,7 +851,7 @@ handoff:
 
 # 19. Handoff como artefato de primeira classe
 
-Na Solução, o handoff deveria ser tratado como um **artefato de primeira classe**.
+Na Solucao, o handoff deveria ser tratado como um **artefato de primeira classe**.
 
 Isso significa que ele não deve ser apenas texto gerado livremente pela LLM.
 
@@ -910,9 +910,9 @@ A relação entre entidades pode ser mantida por IDs e por uma matriz ou grafo d
 
 ---
 
-# 20. Relação com rastreabilidade na Solução
+# 20. Relação com rastreabilidade na Solucao
 
-A discussão anterior sobre a Solução já apontava a necessidade de ligar:
+A discussão anterior sobre a Solucao já apontava a necessidade de ligar:
 
 - código;
 - SPECs;
@@ -999,7 +999,7 @@ Isso aproxima o meta-harness de uma máquina de estados.
 
 # 22. Meta-harness como máquina de estados
 
-A Solução pode estruturar o meta-harness como uma máquina de estados orientada por evidências.
+A Solucao pode estruturar o meta-harness como uma máquina de estados orientada por evidências.
 
 Exemplo:
 
@@ -1151,7 +1151,7 @@ Resultado:
 decision: NEEDS_VERIFICATION
 ```
 
-Esta abordagem conecta diretamente o meta-harness ao conceito de rastreabilidade da Solução.
+Esta abordagem conecta diretamente o meta-harness ao conceito de rastreabilidade da Solucao.
 
 ---
 
@@ -1201,7 +1201,7 @@ Qual harness deve receber o próximo handoff?
 
 # 26. Harnesses especializados sugeridos
 
-A arquitetura da Solução pode conter harnesses especializados.
+A arquitetura da Solucao pode conter harnesses especializados.
 
 ## Implementation Harness
 
@@ -1277,7 +1277,7 @@ Perguntas:
 
 ---
 
-# 27. Fluxo proposto para a Solução
+# 27. Fluxo proposto para a Solucao
 
 Uma possível execução:
 
@@ -1370,7 +1370,7 @@ recommended_next_harness:
 
 # 29. Handoff como protocolo
 
-Uma conclusão importante desta discussão é que a Solução pode evoluir de uma simples ferramenta de engenharia solução de especificações para uma arquitetura capaz de definir um **protocolo de transferência de trabalho entre harnesses**.
+Uma conclusão importante desta discussão é que a Solucao pode evoluir de uma simples ferramenta de engenharia solução de especificações para uma arquitetura capaz de definir um **protocolo de transferência de trabalho entre harnesses**.
 
 Esse protocolo pode estabelecer:
 
@@ -1401,10 +1401,10 @@ Ou:
 Agentic Software Handoff Protocol
 ```
 
-Uma possibilidade diretamente associada a Solução:
+Uma possibilidade diretamente associada a Solucao:
 
 ```text
-Solução Handoff Protocol
+Solucao Handoff Protocol
 RHP
 ```
 
@@ -1456,9 +1456,9 @@ Outra formulação:
 
 ---
 
-# 32. Direção para evolução da Solução
+# 32. Direção para evolução da Solucao
 
-A partir desta discussão, uma linha de evolução da Solução seria:
+A partir desta discussão, uma linha de evolução da Solucao seria:
 
 1. definir um schema formal de handoff;
 2. transformar handoff em artefato de primeira classe;
@@ -1490,11 +1490,11 @@ A partir desta discussão, uma linha de evolução da Solução seria:
 
 # 33. Visão final
 
-A Solução já possui uma motivação relacionada à reconstrução e manutenção de especificações a partir do código.
+A Solucao já possui uma motivação relacionada à reconstrução e manutenção de especificações a partir do código.
 
 Com meta-harness, handoff e diff, sua função pode se ampliar.
 
-A Solução pode atuar como uma camada de **coordenação, memória operacional e rastreabilidade para desenvolvimento agentic**.
+A Solucao pode atuar como uma camada de **coordenação, memória operacional e rastreabilidade para desenvolvimento agentic**.
 
 Nesse modelo:
 
@@ -1517,4 +1517,4 @@ O objetivo não é fazer agentes conversarem mais.
 
 O objetivo é fazer agentes **transferirem trabalho com evidências suficientes para que outro agente continue de forma confiável**.
 
-Essa pode ser uma das bases conceituais para a adoção de **meta-harness na Solução**.
+Essa pode ser uma das bases conceituais para a adoção de **meta-harness na Solucao**.
