@@ -4,7 +4,7 @@ generatedAt: <ISO-8601>
 solucao:
   version: "x.y.z"
 kind: discard_log
-producedBy: curator
+producedBy: curador
 hash: "sha256:<hash do corpo abaixo do front-matter>"
 ---
 
@@ -15,7 +15,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 ## Itens descartados
 
 ### BR-DESCARTAR-001
-- **Origem**: `_solucao_sdd/<unit>/{requirements,design}.md` § <seção>
+- **Origem**: `_solucao_sdd/<unit>/{requisitos,design}.md` § <seção>
 - **Descrição**: <regra ou comportamento descartado>
 - **Justificativa**: <texto>
 - **Vinculado a paradigma**: sim | não

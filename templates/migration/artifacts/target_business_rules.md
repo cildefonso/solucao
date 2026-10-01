@@ -4,7 +4,7 @@ generatedAt: <ISO-8601>
 solucao:
   version: "x.y.z"
 kind: target_business_rules
-producedBy: curator
+producedBy: curador
 hash: "sha256:<hash do corpo abaixo do front-matter>"
 ---
 
@@ -22,7 +22,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 ## Regras MIGRAR
 
 ### BR-MIGRAR-001
-- **Origem**: `_solucao_sdd/<unit>/{requirements,design}.md` § <seção>
+- **Origem**: `_solucao_sdd/<unit>/{requisitos,design}.md` § <seção>
 - **Confiança original**: 🟢 | 🟡 | 🔴 | ⚠️
 - **Descrição**: <regra>
 - **Justificativa de migração**: <por que migra>
