@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Fine Turning Qwen3 8 Latest"
+  short_description: "Fine-tuning LoRA do Qwen3 8B (qwen3:8b do Ollama) no Mac com…"

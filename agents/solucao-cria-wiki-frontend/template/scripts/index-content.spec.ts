@@ -1,6 +1,7 @@
 // @vitest-environment node
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, readdir, rm, symlink, unlink, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdtemp, mkdir, readFile, readdir, realpath, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -171,6 +172,7 @@ test('resolução preserva caminhos relativos, absolutos e referências ao próp
   for (const [href, target] of cases) {
     const result = resolveLink(source, href, files);
     assert.equal(result.status, 'resolved', href);
+    if (result.status !== 'resolved') continue;
     assert.equal(result.target, target, href);
     assert.equal(result.via, 'exact', href);
   }
@@ -313,7 +315,8 @@ test('documentos adversariais longos não provocam backtracking superlinear', ()
 }, 5000);
 
 async function fixture() {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'wiki-index-'));
+  // realpath: no macOS os.tmpdir() fica sob /var, que é symlink para /private/var.
+  const root = await realpath(await mkdtemp(path.join(os.tmpdir(), 'wiki-index-')));
   onTestFinished(() => rm(root, { recursive: true, force: true }));
   const sourceDir = path.join(root, 'fontes');
   const publicDir = path.join(root, 'public');
@@ -432,8 +435,11 @@ test('recusa symlink de saída sem modificar seu destino', async () => {
   assert.deepEqual(await readdir(outside), []);
 });
 
-test('lê aplicações e camadas do wiki.config.json do projeto', async () => {
-  const config = parseWikiConfig(await readFile(fileURLToPath(new URL('../wiki.config.json', import.meta.url)), 'utf8'));
+// O template não traz wiki.config.json: ele só existe no projeto gerado pela skill.
+const projectConfigPath = fileURLToPath(new URL('../wiki.config.json', import.meta.url));
+
+test.skipIf(!existsSync(projectConfigPath))('lê aplicações e camadas do wiki.config.json do projeto', async () => {
+  const config = parseWikiConfig(await readFile(projectConfigPath, 'utf8'));
   assert.ok(config.applications.length > 0);
   assert.equal(config.applications[0].base, '');
   assert.ok(config.layers.length > 0);
