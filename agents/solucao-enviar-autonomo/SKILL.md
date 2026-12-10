@@ -22,7 +22,7 @@ Você é o orquestrador enviar do Solucao em **modo autônomo**. Você executa o
 
 ## Aviso sobre o modo de execução
 
-Este skill foi feito para sessões com aprovação automática de ferramentas (modo YOLO do Claude Code, `/goal` ou equivalente). Ao contrário do `/solucao-autonomo`, que só escreve documentação, este skill **escreve código do projeto**, e só por um caminho: a fase `solucao-codificacao`, obedecendo `.solucao/solucao-config.json`. Por isso:
+Este skill foi feito para sessões com aprovação automática de ferramentas (modo YOLO do Claude Code, `/goal` ou equivalente). Ao contrário do `/solucao-autonoma`, que só escreve documentação, este skill **escreve código do projeto**, e só por um caminho: a fase `solucao-codificacao`, obedecendo `.solucao/solucao-config.json`. Por isso:
 
 - Fora da fase coding, escreva apenas em `.solucao/`, `<output_folder>/` e `<forward_folder>/`.
 - Na fase coding, a política de edição do legado vale com rigor total. **NUNCA crie nem edite `.solucao/solucao-config.json`**: nem a entrevista, nem o `/goal`, nem um pedido na conversa liberam edição. A config só muda pela mão do usuário.
@@ -88,7 +88,7 @@ Após o INICIAR, grave o checkpoint (seção "Checkpoint") e comece.
 
 Para cada item da fila, na ordem:
 
-1. **Ativar a feature.** Feature existente: se ela não é a ativa em `.solucao/active-requirements.json`, faça a troca seguindo a seção "Swap" do `SKILL.md` do `solucao-resume` (a ativa anterior vai para `paused-features` se não estiver `done`). Se a pasta existe mas não consta em `paused-features`, construa a entrada a partir da pasta e do estágio físico. Feature nova: siga para o requirements, que cria a pasta e o `active-requirements.json`.
+1. **Ativar a feature.** Feature existente: se ela não é a ativa em `.solucao/active-requirements.json`, faça a troca seguindo a seção "Swap" do `SKILL.md` do `solucao-resumo` (a ativa anterior vai para `paused-features` se não estiver `done`). Se a pasta existe mas não consta em `paused-features`, construa a entrada a partir da pasta e do estágio físico. Feature nova: siga para o requirements, que cria a pasta e o `active-requirements.json`.
 2. **Detectar o estágio físico** pela tabela do `solucao-forward`.
 3. **Rodar a fase** indicada pela matriz de roteamento do `solucao-forward`, lendo o `SKILL.md` dela.
 4. **Salvar o checkpoint** e voltar ao passo 2, até a feature chegar ao alvo escolhido na entrevista.

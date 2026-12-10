@@ -5,8 +5,10 @@
 .DESCRIPTION
   Cria a pasta <Destination> (caminho completo do projeto) a partir de template/, substitui os tokens __PROJECT_NAME__,
   __PORTAL_TITLE__ e __DEV_PORT__ e gera wiki.config.json com aplicacoes, camadas e rotulos do menu.
-  Nome do sistema, organizacao, grupo/subgrupo do menu, titulo do portal, pacote npm e pasta do projeto
+  Nome do sistema, organizacao, grupo/subgrupo do menu, titulo do portal e pasta do projeto
   sao obrigatorios e informados pelo usuario. Sem -Applications, usa o SystemName.
+  Sem -PackageName, usa o WikiName em minusculas.
+  Para macOS e Linux, use new-wiki-frontend.sh (ou new-wiki-frontend.mjs), com os mesmos parametros.
   NAO cria nem copia pastas de documentacao (_<id>_sdd): elas sao incluidas depois pelo usuario.
   Aborta, sem gravar nada, se algum arquivo do template ja existir no destino.
 
@@ -21,14 +23,14 @@
 #>
 [CmdletBinding()]
 param(
-  # Nome da wiki e da pasta do projeto (ex.: XPTO-wiki-frontend).
+  # Nome da wiki (ex.: XPTO-wiki-frontend). Padrao do -PackageName, em minusculas.
   [Parameter(Mandatory = $true)][string]$WikiName,
   # Nome do sistema documentado (substitui o exemplo XPTO). Informado pelo usuario.
   [Parameter(Mandatory = $true)][string]$SystemName,
   # Pasta completa do projeto a ser criada (ex.: C:\dev\XPTO-wiki-frontend). Usada como esta, sem anexar o WikiName.
   [Parameter(Mandatory = $true)][string]$Destination,
-  # Pacote npm / projeto Angular. Informado pelo usuario.
-  [Parameter(Mandatory = $true)][string]$PackageName,
+  # Pacote npm / projeto Angular. Opcional: padrao = WikiName em minusculas.
+  [string]$PackageName,
   [Parameter(Mandatory = $true)][string]$PortalTitle,
   # Itens "ROTULO" ou "ROTULO=pasta". Sem pasta, usa _<id>_sdd. O id e o rotulo em minusculas sem espacos/acentos.
   [string[]]$Applications,
@@ -69,6 +71,7 @@ function ConvertTo-JsonText([string]$value) {
 
 $WikiName = $WikiName.Trim()
 if ($WikiName -notmatch '^[A-Za-z0-9][A-Za-z0-9-]*$') { throw "WikiName invalido: '$WikiName' (use letras sem acento, numeros e hifen; ex.: XPTO-wiki-frontend)." }
+if (-not $PackageName -or -not $PackageName.Trim()) { $PackageName = $WikiName.ToLowerInvariant() }
 $ProjectName = $PackageName.Trim()
 if ($ProjectName -notmatch '^[a-z0-9][a-z0-9._-]*$') { throw "PackageName invalido: '$ProjectName' (use minusculas, numeros, ponto, hifen)." }
 foreach ($pair in @{ SystemName = $SystemName; PortalTitle = $PortalTitle; Organization = $Organization; MenuGroup = $MenuGroup; MenuSubgroup = $MenuSubgroup }.GetEnumerator()) {

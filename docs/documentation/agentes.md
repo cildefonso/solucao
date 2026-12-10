@@ -75,6 +75,18 @@ Owns the **vendor bundle**: downloads Three.js, D3, Highcharts and modules into 
 
 ---
 
+## Wiki portal (optional)
+
+**Command:** `/solucao-cria-wiki-frontend`
+
+An alternative to the static mini-site for when the SDD documentation needs to become a **browsable, publishable portal** covering several applications and layers. It generates a standalone Angular 19 project (Vitest, ≥ 80% coverage, Sonar and S2I) configured by `wiki.config.json`, which indexes Markdown, Mermaid, DDL and legacy sources (including CA GEN in EBCDIC).
+
+Works on Windows (`new-wiki-frontend.ps1`), macOS and Linux (`new-wiki-frontend.sh`, which calls `new-wiki-frontend.mjs`). The documentation folders (`_<id>_sdd`) are not part of the scaffold: the user copies them in after the portal is created.
+
+**Produces:** the `<wiki-name>/` project and, after `npm run index:content`, `public/<base><layer>/{catalog.json,link-report.json,content/}`.
+
+---
+
 ## Shared skills
 
 The Team brings five shared skills that ship alongside it. They are not standalone agents but capability building blocks consumed by the four specialists.

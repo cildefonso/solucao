@@ -283,6 +283,8 @@ Após a conclusão do Discovery, esta equipe transforma o conhecimento extraído
 
 A equipe inclui 5 skills compartilhadas (`solucao-arquitetura-3d`, `solucao-selo-generativo`, `solucao-highcharts-visualizer`, `solucao-especialista-d3`, `solucao-prompt-de-imagem-json`), que são instaladas automaticamente junto com ela. O resultado é um minissite estático que pode ser aberto via `file://`, sem necessidade de servidor.
 
+Para publicar a documentação SDD como um **portal wiki navegável** (Angular, várias aplicações e camadas, indexação de Markdown, Mermaid, DDL e fontes legadas), use `/solucao-cria-wiki-frontend`. Funciona em Windows, macOS e Linux; as pastas de documentação (`_<id>_sdd`) são copiadas pelo usuário depois que o portal é criado.
+
 ### Agentes de Defeitos
 
 Uma memória causal de defeitos nativa do repositório, organizada por **contexto** (a funcionalidade, o módulo ou o caso de uso a que o usuário se refere): cada pasta de contexto em `_solucao_bugs/<contexto>/` reúne tudo o que diz respeito àquela área (relatos anotados em `intake/`, pastas autocontidas de cada bug, inspeções e visualizações geradas, incluindo um `graph.html` clicável). Cada bug possui um registro em front matter YAML rastreável até as especificações (`SPEC ↔ CODE ↔ TEST ↔ BUG`), um plano visual de correção aprovado antes de qualquer alteração e um bloqueio `DONE.md` após o encerramento. Registrar e corrigir são atos estritamente separados.
