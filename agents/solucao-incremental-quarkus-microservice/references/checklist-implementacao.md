@@ -1,6 +1,6 @@
 # Checklist e Padrões de Implementação Incremental
 
-Este documento fornece as diretrizes detalhadas para a adição de novas funcionalidades em projetos estruturados pelo padrão `solucao-quarkus-microservice`.
+Este documento fornece as diretrizes detalhadas para a adição de novas funcionalidades em projetos estruturados pelo padrão `solucao-microservice-quarkus`.
 
 ---
 

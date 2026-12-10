@@ -7,7 +7,7 @@ user-invocable: true
 
 # Scaffold Dinâmico de Microsserviço C#/.NET (Baseado em XPTO-BACKEND)
 
-Esta skill adapta a arquitetura, a coleta interativa e os requisitos de qualidade da skill `solucao-quarkus-microservice` para C#/.NET. Preserve os padrões de negócio e organização em camadas; substitua apenas o que depende de linguagem, framework, build, hospedagem, segurança e persistência. Não copie código, dependências, configurações ou comandos Quarkus/Java.
+Esta skill adapta a arquitetura, a coleta interativa e os requisitos de qualidade da skill `solucao-microservice-quarkus` para C#/.NET. Preserve os padrões de negócio e organização em camadas; substitua apenas o que depende de linguagem, framework, build, hospedagem, segurança e persistência. Não copie código, dependências, configurações ou comandos Quarkus/Java.
 
 Confira documentação oficial vigente do .NET, ASP.NET Core, Entity Framework Core e componentes de autenticação usados antes de fixar target framework e pacotes. Não presuma versões, providers de banco ou opções de hosting sem verificar compatibilidade e suporte. Esta skill é autossuficiente e não depende de scripts/templates externos.
 

@@ -370,7 +370,7 @@ A Equipe de Documentação grava apenas em `_solucao_documentos/` (minissite em 
 
 Os Agentes de Defeitos gravam apenas em `_solucao_bugs/` (uma pasta por bug, além das visualizações geradas), nos adendos de especificação em `_solucao_sdd/addenda/` e no espelho gerado `_solucao_sdd/traceability/bugs.md`. As especificações originais nunca são editadas; o código do projeto só é alterado por meio de pontos de aprovação com diffs explícitos.
 
-### Confidence scale
+### Escala de confiança
 
 Every statement in the specs is marked with:
 
@@ -382,7 +382,7 @@ Every statement in the specs is marked with:
 
 ---
 
-## Supported engines
+## Motores compatíveis
 
 | Engine | File created | Skills path | Activation |
 |--------|-------------|-------------|------------|
@@ -440,7 +440,7 @@ O comando `uninstall` remove apenas os arquivos criados pelo Solução — nada 
 
 ---
 
-## Contributing
+## Contribuindo
 
 Contributions are welcome. Open an issue to discuss before submitting a PR.
 
@@ -452,6 +452,6 @@ npm install
 
 ---
 
-## License
+## Licença
 
 MIT — see [LICENSE](LICENSE) for details.
