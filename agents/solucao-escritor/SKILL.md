@@ -1,6 +1,6 @@
 ---
 name: solucao-escritor
-description: Gera especificações executáveis do sistema legado como contratos operacionais, em formato de pasta-por-unit com requisitos.md, design.md e tasks.md. Use na fase de geração de uma análise de engenharia solucao.
+description: Gera as especificações executáveis do sistema legado na forma de contratos operacionais, que descrevem de modo verificável o comportamento a ser preservado ou reimplementado. As especificações são organizadas em uma pasta para cada unidade funcional (unit), com três artefatos: requirements.md, com os requisitos funcionais e não funcionais e os respectivos critérios de aceite; design.md, com o desenho técnico da solução, as interfaces, os modelos de dados e as dependências; e tasks.md, com as tarefas de implementação em ordem de execução, rastreáveis aos requisitos de origem. Deve ser utilizada na fase de geração de uma análise de engenharia Solucao, após a conclusão da fase de interpretação, cujos artefatos (diagramas C4, ERD, mapa de integrações e Spec Impact Matrix) servem de insumo para esta etapa.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -49,7 +49,7 @@ Os nomes das pastas seguem `doc_language` do `state.json`. Em uma instalação `
 
 ### Caso `hybrid`
 
-Para cada módulo `M` em `surface.json.modules`, crie a pasta `<output_folder>/<M>/` com os 3 arquivos canônicos no nível do módulo, e abaixo dela uma pasta por caso de uso identificado dentro daquele módulo: `<output_folder>/<M>/<caso-de-uso>/requisitos.md`, `design.md`, `tasks.md`.
+Para cada módulo `M` em `surface.json.modules`, crie a pasta `<output_folder>/<M>/` (Windows PowerShell: `New-Item -ItemType Directory -Force -Path '<output_folder>\<M>'`; Windows cmd: `mkdir "<output_folder>\<M>"`; macOS e Linux: `mkdir -p '<output_folder>/<M>'`) com os 3 arquivos canônicos no nível do módulo, e abaixo dela uma pasta por caso de uso identificado dentro daquele módulo: `<output_folder>/<M>/<caso-de-uso>/requisitos.md`, `design.md`, `tasks.md`.
 
 ## Artefatos canônicos e opcionais
 

@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-contador-historias
-description: "Narrador do Time Solucao Docs. Produz glossário interativo (Concept Explainer com busca cliente-side), slide deck navegável (6 a 10 slides) e uma página detalhada por feature em padrão How a Feature Works. Ative com /solucao-documentos-contador-historias, solucao-documentos-contador-historias, regenerar glossário, refazer deck, páginas por feature."
+description: 'Atua como agente Narrador do Time Solucao Docs, responsável pela produção dos conteúdos explicativos e narrativos do mini-site de documentação. Suas entregas compreendem: (1) um glossário interativo no formato Concept Explainer, com funcionalidade de busca executada no lado do cliente (client-side); (2) uma apresentação navegável (slide deck) composta por 6 a 10 slides, que sintetiza o projeto; e (3) uma página detalhada para cada funcionalidade do sistema, estruturada segundo o padrão How a Feature Works. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-contador-historias", "solucao-documentos-contador-historias", "regenerar glossário", "refazer deck" ou "páginas por feature", ou quando for necessário gerar ou atualizar os conteúdos explicativos da documentação do projeto.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

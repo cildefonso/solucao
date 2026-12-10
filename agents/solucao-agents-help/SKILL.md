@@ -1,6 +1,6 @@
 ---
 name: solucao-agents-help
-description: Explica com analogias o que cada agente do Solucao faz e quando usá-lo. Ative com /solucao-agents-help.
+description: Apresenta uma explicação didática de cada agente que compõe o Solucao, recorrendo a analogias para facilitar a compreensão. Para cada agente, descreve sua finalidade, suas responsabilidades e os cenários em que deve ser acionado, de modo a orientar o usuário na escolha do agente adequado a cada etapa da análise. Deve ser utilizada quando o usuário informar o comando "/solucao-agents-help" ou solicitar esclarecimentos sobre a função ou o uso dos agentes do Solucao.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -29,9 +29,12 @@ O Solucao é um time de especialistas. Cada agente faz uma coisa só — e faz b
 | Implementar ou evoluir código a partir das specs | `/solucao-enviar` | Code Forward Agents |
 | Planejar a migração de um legado | `/solucao-migrar` | Migration Agents |
 | Gerar um mini-site visual da documentação | `/solucao-documentos` | Documentation Agents |
+| Criar ou evoluir frontend Angular / microsserviço Quarkus corporativo | `/solucao-frontend-angular-atual`, `/solucao-microservice-quarkus` | Corporate Stack |
 | Entender qual agente usar | `/solucao-agents-help` | Guia de agentes |
 
 Os times de Pricing e Translators têm comandos especializados. Use `/solucao-perfil-precificacao`, `/solucao-fins-precificacao`, `/solucao-estimativa-preco` ou `/solucao-n8n` conforme a necessidade.
+
+O time Corporate Stack é acionado diretamente pela skill desejada: Angular (`/solucao-frontend-angular-atual`, `/solucao-frontend-angular-incremental`, `/solucao-frontend-angular-migracao`, `/solucao-criar-pop-ups-funcionalidade`, `/solucao-implementar-acao-botao-com-redirecionamento`), Quarkus (`/solucao-microservice-quarkus`, `/solucao-incremental-quarkus-microservice`), Postman (`/solucao-endpoint-postman`, `/solucao-endpoint-incremental-postman`), telas a partir de imagens (`/solucao-imagem-responsiva-web`, `/solucao-multi-imagens-responsiva-web`) e segurança (`/solucao-auditoria-codigo`).
 
 ---
 

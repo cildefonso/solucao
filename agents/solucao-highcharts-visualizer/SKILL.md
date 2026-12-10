@@ -9,16 +9,7 @@ metadata:
   team: shared-skills
   role: charts-renderer
 description: >
-  Cria visualizações de dados interativas e profissionais usando Highcharts.js, gerando
-  HTML standalone com gráficos animados, responsivos e acessíveis. Use este skill sempre que
-  o usuário pedir para criar gráficos, charts, dashboards, visualizações de dados, ou qualquer
-  representação visual de dados numéricos/categóricos. Deve ser usado quando o usuário mencionar
-  termos como "gráfico", "chart", "dashboard", "highcharts", "visualização de dados",
-  "gráfico de linhas", "barras", "pizza", "scatter", "heatmap", "treemap", "gauge", "stock chart",
-  "mapa", "gantt", "sankey", "funnel", ou quando fornecer dados (CSV, JSON, tabela, planilha)
-  pedindo representação visual. Também deve ser ativado quando o usuário pedir gráficos bonitos,
-  interativos, animados, com tooltip, drill-down, ou exportáveis. Funciona com dados inline,
-  CSV, JSON, e arquivos de dados. Sempre gera HTML standalone completo e funcional.
+ Gera visualizações de dados interativas e de qualidade profissional com a biblioteca Highcharts.js, entregues como arquivos HTML autônomos (standalone), completos e funcionais. As visualizações produzidas são animadas, responsivas, adaptando-se a diferentes tamanhos de tela, e acessíveis, com suporte a leitores de tela e navegação por teclado por meio do módulo de acessibilidade do Highcharts. Oferecem tooltips, drill-down, zoom e exportação nos formatos PNG, SVG, PDF e CSV, quando aplicáveis. Contemplam, entre outros, os seguintes tipos de gráfico: linhas, áreas, barras, colunas, pizza, dispersão (scatter), mapa de calor (heatmap), treemap, medidor (gauge), séries financeiras (stock chart), mapas geográficos, cronogramas (Gantt), diagramas de Sankey e funil (funnel). Como entrada, aceita dados informados diretamente na solicitação, em formato CSV ou JSON, em tabelas ou em arquivos de dados e planilhas. Deve ser utilizada sempre que o usuário solicitar a criação de gráficos, charts, dashboards, visualizações de dados ou qualquer representação visual de dados numéricos ou categóricos. Deve ser acionada quando o usuário mencionar termos como "gráfico", "chart", "dashboard", "highcharts", "visualização de dados", "gráfico de linhas", "barras", "pizza", "scatter", "heatmap", "treemap", "gauge", "stock chart", "mapa", "gantt", "sankey" ou "funnel"; quando fornecer dados (CSV, JSON, tabela ou planilha) e solicitar sua representação visual; ou quando pedir gráficos com características específicas, como visualmente atraentes, interativos, animados, com tooltip, com drill-down ou exportáveis.
 ---
 
 # Highcharts Visualizer

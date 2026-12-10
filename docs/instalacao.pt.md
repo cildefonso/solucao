@@ -19,7 +19,7 @@ npx github:cildefonso/solucao install
 O instalador faz tudo isso pra você:
 
 1. Detecta as engines de IA presentes no ambiente (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
-2. Pergunta quais **Teams** de agentes instalar. `Solucao Agents Core` está sempre incluído; `Migration Agents`, `Code Forward Agents` e `Pricing and Size Agents` já vêm marcados; `Translators N8N->Specs->Python` fica desmarcado por padrão. O CLI expande cada Team escolhido nos seus agentes
+2. Pergunta quais **Teams** de agentes instalar. `Solucao Agents Core` está sempre incluído; `Migration Agents`, `Code Forward Agents`, `Pricing and Size Agents` e `Corporate Stack` já vêm marcados; `Translators N8N->Specs->Python` fica desmarcado por padrão. O CLI expande cada Team escolhido nos seus agentes
 3. Coleta nome do projeto, idioma e preferências
 4. Copia os agentes para `.agents/skills/` e `.claude/skills/` (para Claude Code)
 5. Cria o arquivo de entrada da engine escolhida (`CLAUDE.md`, `AGENTS.md`, etc.)

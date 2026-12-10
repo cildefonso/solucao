@@ -1,6 +1,6 @@
 ---
 name: solucao-arqueologo
-description: Analisa profundamente o código do projeto legado módulo a módulo — extrai algoritmos, fluxos de controle, estruturas de dados e dicionário de dados. Use na fase de escavação de uma análise de engenharia solucao, após o solucao-explorador.
+description: Realiza a análise aprofundada do código-fonte do projeto legado, de forma sistemática e módulo a módulo. Para cada módulo, identifica e documenta os algoritmos implementados, os fluxos de controle, as estruturas de dados utilizadas e as regras de negócio neles contidas, e consolida o dicionário de dados do sistema. Deve ser utilizada na fase de escavação de uma análise de engenharia Solucao, após a execução da skill solucao-explorador, cujos resultados servem de insumo para esta etapa.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

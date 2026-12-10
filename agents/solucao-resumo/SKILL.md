@@ -1,6 +1,6 @@
 ---
 name: solucao-resumo
-description: Retoma uma feature pausada (listada em paused-features de active-requisitos.json) e a torna ativa. Use quando o usuário digitar "/solucao-resumo", "solucao-resumo", "retomar feature pausada" ou pedir para voltar a uma feature anterior. NÃO cria features novas, apenas troca a ativa pela escolhida e (quando faz sentido) move a ativa atual para paused-features.
+description: Retoma uma feature pausada, registrada na lista paused-features do arquivo active-requisitos.json, e a define como a feature ativa do ciclo forward. Quando houver mais de uma feature pausada e a desejada não tiver sido indicada, apresenta a lista ao usuário para escolha. Se a feature ativa atual ainda não estiver concluída, ela é transferida para paused-features, com o registro da data e da etapa em que foi pausada. Ao final, informa a feature ativa, a etapa em que se encontra e a próxima skill recomendada. Esta skill NÃO cria novas features nem altera os artefatos das features envolvidas; atua exclusivamente sobre o registro de estado em active-requisitos.json. Deve ser utilizada quando o usuário informar os comandos "/solucao-resumo" ou "solucao-resumo", ou a expressão "retomar feature pausada", ou solicitar o retorno a uma feature anterior.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

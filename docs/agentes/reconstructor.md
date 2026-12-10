@@ -38,7 +38,7 @@ Token preservation. Every task carries only the context it needs. You can pause 
 
 - `.solucao/state.json` (project metadata, if present)
 - `_solucao_sdd/lacunas.md` (when available)
-- `_solucao_sdd/confidence-report.md` (when available)
+- `_solucao_sdd/relatorio-confianca.md` (when available)
 - `_solucao_sdd/arquitetura.md`
 - `_solucao_sdd/dependencias.md`
 - `_solucao_sdd/traceability/code-spec-matrix.md` (when available)

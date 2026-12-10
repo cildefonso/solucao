@@ -1,6 +1,6 @@
 ---
 name: solucao
-description: Ponto de entrada principal do Solucao. Orquestra a análise completa de um sistema legado, gerando especificações executáveis por agentes de IA. Use quando o usuário digitar "/solucao", "solucao", "iniciar análise" ou "engenharia solucao". É o primeiro skill a ser chamado em qualquer sessão.
+description: Constitui o ponto de entrada principal do Solucao. Orquestra a análise completa de sistemas legados e gera especificações técnicas passíveis de execução por agentes de IA. Deve ser utilizada quando o usuário informar os comandos "/solucao", "solucao", "iniciar análise" ou "engenharia solucao". Trata-se da primeira skill a ser acionada em qualquer sessão.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

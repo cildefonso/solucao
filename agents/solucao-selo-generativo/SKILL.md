@@ -28,7 +28,7 @@ Inspirado no padrão Art Blocks (seeded randomness) e na skill `algorithmic-art`
 
 ## Quando usar
 
-- **Hero da `index.html`** do mini-site gerado pelo `/solucao-documentation`.
+- **Hero da `index.html`** do mini-site gerado pelo `/solucao-documentos`.
 - **Mini-selo no header** de cada página do mini-site (versão reduzida).
 - **Capa de slides** no `deck.html`.
 - **Identidade visual** de qualquer artefato gerado pelo Solucao que precise de uma marca distintiva.
@@ -69,7 +69,7 @@ O seed é uma string hexadecimal de 64 caracteres. A skill extrai múltiplos nú
 
 ### 2. Escolher paleta
 
-A paleta deriva do estilo visual escolhido pelo usuário do `/solucao-documentation`, ou pode ser fornecida diretamente.
+A paleta deriva do estilo visual escolhido pelo usuário do `/solucao-documentos`, ou pode ser fornecida diretamente.
 
 Consultar `references/PALETTE_BY_STYLE.md` para a tabela completa de paletas por estilo. As 4 paletas base são:
 

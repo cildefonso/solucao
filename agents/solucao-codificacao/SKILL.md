@@ -1,6 +1,6 @@
 ---
 name: solucao-codificacao
-description: Conduz a execução do actions.md em código. Atualiza checkboxes para [X], escreve progress.jsonl, gera legacy-impact.md e regression-watch.md. Funciona ancorado no legado (extração do Discovery em `_solucao_sdd/`) ou em greenfield (prd.md + specs SDD do `/solucao-novo`). Use quando o usuário digitar "/solucao-codificacao", "solucao-codificacao", "executar plano" ou pedir para começar a codar a feature ativa. Último skill do ciclo forward, depois de `/solucao-pendencia` (e opcionalmente `/solucao-auditoria` ou `/solucao-qualidade`).
+description: 'Conduz a implementação, em código-fonte, das ações definidas no arquivo actions.md da feature ativa. Durante a execução: (1) marca como concluída ([X]) cada ação implementada no actions.md; (2) registra o andamento de cada ação no arquivo progress.jsonl, que funciona como trilha de execução rastreável; (3) gera o documento legacy-impact.md, com os impactos das alterações sobre o sistema legado; e (4) gera o documento regression-watch.md, com os pontos que exigem monitoramento e testes de regressão. Opera em dois modos: ancorado no legado, quando utiliza como referência os artefatos extraídos na fase de Discovery e armazenados em `_solucao_sdd/`; ou greenfield, quando utiliza como referência o prd.md e as especificações SDD gerados pela skill `/solucao-novo`. Deve ser utilizada quando o usuário informar os comandos "/solucao-codificacao", "solucao-codificacao" ou "executar plano", ou solicitar o início da implementação da feature ativa. Constitui a última skill do ciclo forward e deve ser executada após `/solucao-pendencia`, podendo ser precedida, opcionalmente, por `/solucao-auditoria` ou `/solucao-qualidade`.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -132,7 +132,7 @@ Append-only. Jamais reescreva linhas anteriores, mesmo se descobrir que ficaram 
 
 ## Ganchos Pós-execução
 
-Aplique `after-codificacao` da forma padrão.
+Aplique `depois-codificacao` da forma padrão.
 
 ## Relatório final ao usuário
 

@@ -1,6 +1,6 @@
 ---
 name: solucao-sistema-design
-description: Extrai e documenta o sistema de design do projeto legado — paleta de cores, tipografia, espaçamentos, tokens e componentes a partir de CSS, arquivos de tema e screenshots. Use quando arquivos de estilo ou screenshots de interface estiverem disponíveis.
+description: Extrai e documenta o sistema de design do projeto legado a partir de folhas de estilo (CSS, Sass e Less), arquivos de tema e capturas de tela da interface. A documentação compreende a paleta de cores, inclusive as cores semânticas; a tipografia; a escala de espaçamentos e o grid; bordas, sombras, ícones e breakpoints; os design tokens consolidados e padronizados; e o catálogo de componentes, com suas variações e estados. Aponta as inconsistências encontradas, como valores sem token correspondente e divergências entre os estilos declarados e as telas, e registra como aproximações, com o nível de confiança correspondente, os valores obtidos exclusivamente de capturas de tela. Os tokens são exportados em formato estruturado (JSON no padrão W3C Design Tokens), e o catálogo resultante serve de insumo para o agente Screen Translator do Time de Migração. Deve ser utilizada quando houver arquivos de estilo, arquivos de tema ou capturas de tela da interface do sistema legado disponíveis.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills (screenshots requerem suporte a imagens no modelo).
 metadata:

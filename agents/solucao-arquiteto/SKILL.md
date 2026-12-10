@@ -1,6 +1,6 @@
 ---
 name: solucao-arquiteto
-description: Sintetiza a análise do projeto legado em documentação arquitetural completa — diagramas C4, ERD completo, mapa de integrações e Spec Impact Matrix. Use na fase de interpretação após o solucao-detetive.ß
+description: 'Consolida os resultados da análise do projeto legado em uma documentação arquitetural completa. Suas entregas compreendem: (1) os diagramas de arquitetura segundo o modelo C4, nos níveis de contexto, contêineres e componentes; (2) o diagrama entidade-relacionamento (ERD) completo do modelo de dados; (3) o mapa de integrações com sistemas externos, incluindo protocolos e direção do fluxo de dados; e (4) a Spec Impact Matrix, que relaciona cada especificação aos componentes afetados. Deve ser utilizada na fase de interpretação de uma análise de engenharia Solucao, após a execução da skill solucao-detetive, cujos resultados servem de insumo para esta etapa.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

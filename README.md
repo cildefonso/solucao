@@ -41,6 +41,10 @@ Na raiz do projeto legado:
 npx solucao install
 ```
 
+```bash
+npx --prefer-online solucao@latest install
+```
+
 O instalador irá:
 1. Detectar os motores de IA presentes no ambiente (Claude Code, Codex, Cursor etc.)
 2. Perguntar quais agentes devem ser instalados — todos vêm selecionados por padrão
@@ -102,7 +106,6 @@ For other workflows, use the matching entry command:
 | Executar a mesma análise de ponta a ponta, sem paradas intermediárias | `/solucao-autonoma` |
 | Iniciar um projeto totalmente novo a partir de uma ideia descrita em uma única linha | `/solucao-novo` (acrescente `expresso` para avançar até o código) |
 | Evoluir o sistema uma funcionalidade por vez, da especificação ao código | `/solucao-enviar` |
-| Acrescentar um breve complemento à funcionalidade recém-entregue | `/solucao-add` |
 | Reintegrar à extração uma funcionalidade já entregue | `/solucao-sincronizar` |
 | Reconstruir o sistema legado em uma stack moderna | `/solucao-migrar` |
 | Gerar um minissite em HTML com o conhecimento extraído | `/solucao-documentos` |
@@ -150,19 +153,19 @@ Para um projeto **greenfield** (sem sistema legado a ser extraído), comece pelo
 
 ## Agents
 
-A Solução organiza seus agentes em **dez equipes especializadas**. A equipe Discovery (núcleo de agentes da Solução) e os agentes de bugs vêm sempre instalados; sete equipes já vêm selecionadas no instalador, enquanto a instalação das equipes de tradução é opcional.
+A Solução organiza seus agentes em **nove equipes especializadas**. A equipe Discovery (núcleo de agentes da Solução) e os agentes de defeitos vêm sempre instalados; seis equipes já vêm selecionadas no instalador, enquanto a instalação da equipe de tradutores é opcional.
 
 | Equipe | Finalidade | Comando de entrada |
 |--------|------------|--------------------|
 | **Núcleo de Agentes do Solução** (Discovery) | Analisar o sistema legado existente e produzir especificações | `/solucao` |
-| **Agentes de Ideação** | Refinar uma ideia inicial antes que exista qualquer artefato de desenvolvimento, tanto em projetos greenfield quanto em sistemas legados | `/solucao-brainstorm` |
 | **Agentes de Novo Projeto** | Iniciar um novo projeto (greenfield) a partir de uma ideia descrita em uma única linha e produzir especificações | `/solucao-novo` |
 | **Agentes de Evolução de Código** | Evoluir o sistema das especificações ao código em execução, uma funcionalidade por vez | `/solucao-enviar` |
 | **Agentes de Migração** | Converter as especificações do sistema legado em um plano de reconstrução para uma stack moderna | `/solucao-migrar` |
-| **Agentes de Precificação e Dimensionamento** | Estimar esforço, dimensão e preço com base nas especificações | `/solucao-pricing-*` |
+| **Agentes de Precificação e Dimensionamento** | Estimar esforço, dimensão e preço com base nas especificações | `/solucao-perfil-precificacao`, `/solucao-fins-precificacao`, `/solucao-estimativa-preco` |
 | **Equipe de Documentação** | Gerar um minissite em HTML autocontido com o conhecimento extraído | `/solucao-documentos` |
 | **Agentes de Defeitos** | Rastrear, discutir e corrigir defeitos com rastreabilidade causal até as especificações | `/solucao-depuracao` |
-| **Agentes de Qualidade de Código** | Aprimorar o código existente sem alterar seu comportamento: refatorar, otimizar, padronizar e remover código morto | `/solucao-refactor` |
+| **Corporate Stack** | Criar, evoluir e migrar aplicações na stack corporativa: frontend Angular, microsserviços Java Quarkus, contratos Postman, telas a partir de imagens e auditoria de segurança de código | `/solucao-frontend-angular-atual`, `/solucao-microservice-quarkus` |
+| **Tradutores** | Converter artefatos estruturados (por exemplo, workflows do N8N) em especificações SDD | `/solucao-n8n` |
 
 ### Equipe de Descoberta, obrigatório
 
@@ -190,21 +193,6 @@ Estes agentes executam o pipeline principal do `/solucao`.
 | **Reconstrutor** | Gera um plano de reconstrução bottom-up a partir das especificações e implementa uma tarefa por vez, economizando tokens. Ativação: `/solucao-reconstrutor` |
 | **Autônomo** | Executa a mesma sequência do `/solucao` de ponta a ponta, com uma única entrevista no início e sem paradas intermediárias. Ativação: `/solucao-autonoma` |
 
-### Agentes de Ideação (antes de qualquer construção)
-
-Destinados ao momento em que a ideia ainda está em estado bruto. Funcionam em **ambos** os cenários: projetos greenfield e evolução de um sistema legado existente. Ative com `/solucao-brainstorm`, e o orquestrador conduzirá o pipeline `Enquadrador → Prospector → Desafiador → Árbitro → Pré-Especificação`, com um checkpoint `CONTINUAR` entre os agentes. Nenhuma etapa desta equipe produz código.
-
-Os artefatos ficam em uma pasta por sessão: `_solucao_sdd/brainstorms/<NNN>-<nome-curto>/`. A sessão ativa é registrada em `.solucao/active-ideation.json`. A transferência final é feita para o `/solucao-novo` em projetos greenfield, para o `/solucao-requisitos` em sistemas legados ou para o `/solucao-migrar` quando a intenção for uma reconstrução.
-
-| Agente | Função |
-|--------|--------|
-| **Solução Brainstorm** | Orquestrador. Identifica se o cenário é greenfield ou legado, abre a pasta da sessão e direciona o fluxo conforme a etapa física. Não grava, por si só, nenhum artefato do pipeline |
-| **Enquadrador** | Separa o problema da solução e não permite que uma solução se passe por problema. Produz `framing.md` com o job to be done e o custo de não fazer nada |
-| **Prospector** | Abre de 3 a 5 caminhos substancialmente distintos, incluindo sempre "não construir" e "usar uma solução pronta". Não está autorizado a fazer recomendações. Produz `options.md` |
-| **Desafiador** | Premortem, a premissa capaz de inviabilizar cada opção, o teste de baixo custo para verificá-la e o custo oculto no sistema legado. Adversarial por concepção. Produz `risks.md` |
-| **Árbitro** | Pontua as opções em relação aos riscos e recomenda uma delas com um trade-off explícito. A escolha permanece humana, e qualquer divergência em relação à recomendação é registrada como tal. Produz `decision.md` |
-| **Pré-Especificação** | Converte a decisão no pacote mínimo de que o próximo pipeline necessita: escopo mínimo, não objetivos, critério de conclusão e marcadores `[DOUBT]` em aberto. Não redige requisitos nem arquitetura. Produz `pre-spec.md` |
-
 ### Agentes de Novo Projeto (greenfield)
 
 Destinados a projetos que ainda não existem. Ative com `/solucao-novo`, e o orquestrador conduzirá o pipeline `Idealizador → Pesquisador → Projetista → Especificação SDD`, com um checkpoint `CONTINUAR` entre os agentes. Ao final, a transferência sugere o `/solucao-enviar` para levar as especificações ao código.
@@ -221,7 +209,7 @@ O orquestrador possui **dois modos**. No modo *guiado* (padrão), ele faz uma pa
 
 ### Agentes de Evolução de Código (evolução)
 
-A ponte entre as especificações e o código em execução. Pipeline: `requisitos → clarificar → quality → plano → pendencia → auditoria → codificacao → sincronizar`. Utilize o `/solucao-enviar` como ponto de entrada: ele identifica a **etapa física** da funcionalidade ativa (inspecionando os artefatos em disco, e não os metadados) e sugere o próximo agente.
+A ponte entre as especificações e o código em execução. Pipeline: `requisitos → clarificar? → plano → pendencia → auditoria? → qualidade? → codificacao → sincronizar?` (etapas com `?` são opcionais). Utilize o `/solucao-enviar` como ponto de entrada: ele identifica a **etapa física** da funcionalidade ativa (inspecionando os artefatos em disco, e não os metadados) e sugere o próximo agente.
 
 | Agente | Função |
 |--------|--------|
@@ -233,7 +221,6 @@ A ponte entre as especificações e o código em execução. Pipeline: `requisit
 | **Pendência** | Decompõe o roadmap em ações atômicas distribuídas em cinco fases, com IDs estáveis, dependências e marcadores de paralelismo. Produz `actions.md` |
 | **Auditoria** | Verificação cruzada, somente leitura, entre requisitos, roadmap e ações. Produz `auditoria/cross-check.md` |
 | **Codificação** | Executa o `actions.md`, marca as caixas de seleção e grava `progress.jsonl`, `legacy-impact.md` e `regression-watch.md` |
-| **Adição** | Opcional e repetível após a codificação. Aplica uma breve emenda à funcionalidade entregue: registra-a na seção `## Emendas` do `requisitos.md` e, em seguida, a implementa. Recusa qualquer alteração que exija nova dependência, mudança de schema ou de contrato, nova superfície pública, novo fluxo de autenticação ou qualquer item fora do escopo da funcionalidade ativa. Ativação: `/solucao-add` |
 | **Sincronização** | Etapa opcional de convergência após a codificação. Condensa a funcionalidade entregue em um adendo em `_solucao_sdd/addenda/`, de modo que a extração continue descrevendo o sistema como ele é atualmente até a próxima reextração completa. Nunca edita os artefatos originais. Ativação: `/solucao-sincronizar` |
 | **Princípios** | Gerencia as regras permanentes do projeto (`principios.md`) e emite relatórios de impacto quando elas são alteradas |
 | **Retomada** | Substitui a funcionalidade ativa por outra da fila `paused-features` |
@@ -263,6 +250,25 @@ Utilize quando o "código" do sistema legado não for código-fonte, mas sim um 
 |--------|--------|
 | **Tradutor N8N** | Lê workflows do N8N exportados em JSON e produz especificações SDD prontas para reimplementação em Python. Ativação: `/solucao-n8n` |
 
+### Corporate Stack
+
+Skills da stack corporativa de referência (frontend Angular baseado no `XPTO-frontend` e microsserviços Java Quarkus baseados no `XPTO-BACKEND`). Não dependem do `_solucao_sdd/`: cada uma pode ser acionada diretamente sobre um repositório existente ou para iniciar um novo. Veja [docs/corporate](docs/corporate/index.pt.md).
+
+| Agente | Função |
+|--------|--------|
+| **Scaffold Angular** | Cria a estrutura inicial de um novo frontend Angular nos padrões do `XPTO-frontend`. Ativação: `/solucao-frontend-angular-atual` |
+| **Angular Incremental** | Adiciona funcionalidades a um frontend Angular existente, confirmando o contrato da API do backend. Ativação: `/solucao-frontend-angular-incremental` |
+| **Migração Angular** | Migra do Angular 16.2.0 para a última versão estável, uma major por vez, com evidências e rollback. Ativação: `/solucao-frontend-angular-migracao` |
+| **Pop-up de seleção** | Pop-up acessível para selecionar um item quando a consulta retorna múltiplos resultados. Ativação: `/solucao-criar-pop-ups-funcionalidade` |
+| **Botão com redirecionamento** | Ação de botão que valida pré-condições e navega para outra tela com transporte seguro dos dados. Ativação: `/solucao-implementar-acao-botao-com-redirecionamento` |
+| **Scaffold Quarkus** | Cria um novo microsserviço Quarkus corporativo. Ativação: `/solucao-microservice-quarkus` |
+| **Quarkus Incremental** | Adiciona funcionalidades em camadas (DTO, Model, DAO, Service, Resource) com testes. Ativação: `/solucao-incremental-quarkus-microservice` |
+| **Postman** | Gera ou atualiza a coleção Postman a partir dos Resources Quarkus. Ativação: `/solucao-endpoint-postman` |
+| **Postman Incremental** | Incorpora endpoints de novas classes Resource à coleção existente. Ativação: `/solucao-endpoint-incremental-postman` |
+| **Imagem para Web** | Converte uma captura de tela em um ZIP com HTML, CSS e JS responsivos. Ativação: `/solucao-imagem-responsiva-web` |
+| **Imagens para Web** | Converte uma sequência de capturas em páginas responsivas navegáveis. Ativação: `/solucao-multi-imagens-responsiva-web` |
+| **Auditoria de Segurança de Código** | Auditoria estática de segurança com relatório em PDF e issues para o GitHub. Ativação: `/solucao-auditoria-codigo` |
+
 ### Equipe de Documentação (minissite em HTML)
 
 Após a conclusão do Discovery, esta equipe transforma o conhecimento extraído em um minissite em HTML autocontido, gravado em `_solucao_documentos/`. Execute `/solucao-documentos` para orquestrar a equipe completa ou ative qualquer agente isoladamente para regenerar apenas as respectivas páginas.
@@ -289,21 +295,6 @@ Uma memória causal de defeitos nativa do repositório, organizada por **context
 | **Inspeção Detalhada** | Varredura aprofundada de uma funcionalidade problemática sob lentes especializadas (conformidade com a especificação, fluxo de dados, contratos, estados de erro, cobertura de testes e concorrência). Apenas diagnóstico; as constatações confirmadas tornam-se bugs registrados. Ativação: `/solucao-inspecao-detalhada` |
 | **Grafo de Defeitos** | Regenera as visualizações derivadas: índice, catálogo compacto, matriz esparsa de relações, grafo em Mermaid com clusters e pontuação de impacto, e a matriz de rastreabilidade BUG ↔ SPEC em ambas as pontas (`_solucao_bugs/generated/` e `_solucao_sdd/traceability/bugs.md`). Ativação: `/solucao-depuracao-grafico` |
 
-### Agentes de Qualidade de Código
-
-Manutenção perfectiva e preventiva de código que já funciona: aprimorar a estrutura interna **sem alterar o comportamento observável** e comprovar essa preservação antes de modificar o código. Organizados por **contexto** em `_solucao_refactor/<contexto>/`, com cada transformação ancorada na essência do sistema (`soul.md`) e nas especificações confirmadas. A regra fundamental: propor uma transformação e aplicá-la são atos distintos, e nada altera o sistema legado sem a comprovação de que o comportamento foi preservado (uma **rede de segurança** composta por testes de caracterização, além de verificações de essência e de regressão). O código do projeto somente é alterado por meio de um ponto de aprovação de diff, que deve ser aprovado e reversível.
-
-| Agente | Função |
-|--------|--------|
-| **Refatoração** | Orquestrador: inventaria as oportunidades de melhoria, prioriza pelo ROI real (hotpath, e não estética), direciona ao especialista adequado e executa os pontos de aprovação. Nunca aplica uma transformação. Ativação: `/solucao-refactor` |
-| **Reestruturação** | Estrutura interna no nível de métodos e classes, com base no catálogo de Fowler, em pequenos passos reversíveis. Ativação: `/solucao-restructure` |
-| **Modularização** | Divide um componente extenso em módulos coesos, com responsabilidades bem definidas, respeitando os limites estabelecidos pela essência do sistema. Ativação: `/solucao-modularize` |
-| **Desacoplamento** | Reduz as dependências diretas (inversão de dependência, seams de Feathers e quebra de ciclos), com o acoplamento medido antes e depois. Ativação: `/solucao-decouple` |
-| **Otimização** | Reduz o consumo de tempo, memória e recursos, com medição antes e depois e preservação da saída. Ativação: `/solucao-optimize` |
-| **Simplificação** | Substitui uma lógica complexa por outra mais simples, com comprovação de equivalência da saída. Ativação: `/solucao-simplify` |
-| **Padronização** | Aplica convenções de nomenclatura, formatação e organização com base no padrão predominante do projeto, sem jamais alterar a semântica. Ativação: `/solucao-standardize` |
-| **Poda** | Remove código morto, e somente aquilo que consegue comprovar que está morto, distinguindo código morto de código suspeito de estar órfão. Ativação: `/solucao-prune` |
-
 ---
 
 ## O que é gerado
@@ -322,7 +313,7 @@ _solucao_sdd/
 ├── c4-conteineres.md          # C4 Diagram: Containers
 ├── c4-componentes.md          # C4 Diagram: Components
 ├── erd-complete.md           # Full ERD in Mermaid
-├── confidence-report.md      # Confidence report 🟢🟡🔴
+├── relatorio-confianca.md      # Confidence report 🟢🟡🔴
 ├── lacunas.md                # Lacunas identificadas
 ├── duvidas.md              # Questions for human validation
 ├── sdd/                      # Specs per component
@@ -375,13 +366,9 @@ _solucao_forward/
 
 Após o `/solucao-codificacao`, o comando opcional `/solucao-sincronizar` condensa a funcionalidade entregue em `_solucao_sdd/addenda/<id-da-funcionalidade>-<nome-curto>.md`. O adendo funciona como uma ponte: mantém a extração representativa do sistema como ele é atualmente, aponta as seções de `arquitetura.md` e `dominio.md` que se desatualizaram e é marcado como substituído na próxima reextração completa. Os artefatos originais da extração nunca são editados.
 
-Os Agentes de Ideação gravam apenas em `_solucao_sdd/brainstorms/` (uma pasta por sessão) e em `.solucao/active-ideation.json`. Eles nunca alteram o código do projeto e nunca produzem código.
-
 A Equipe de Documentação grava apenas em `_solucao_documentos/` (minissite em HTML, totalmente offline).
 
 Os Agentes de Defeitos gravam apenas em `_solucao_bugs/` (uma pasta por bug, além das visualizações geradas), nos adendos de especificação em `_solucao_sdd/addenda/` e no espelho gerado `_solucao_sdd/traceability/bugs.md`. As especificações originais nunca são editadas; o código do projeto só é alterado por meio de pontos de aprovação com diffs explícitos.
-
-Os Agentes de Qualidade de Código gravam apenas em `_solucao_refactor/` (oportunidades, planos e registros de transformação por contexto). O código do projeto só é alterado mediante um diff aprovado e reversível, e somente depois que a rede de segurança comprova a preservação do comportamento.
 
 ### Confidence scale
 
