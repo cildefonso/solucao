@@ -1,6 +1,6 @@
 ---
 name: solucao-sincronizar
-description: Convergência pós-codificacao do Solucao. Destila a feature entregue (requisitos, legacy-impact, regression-watch) em um adendo dentro de `_solucao_sdd/addenda/`, mantendo a extração solucao representativa do sistema entre re-extrações, sem tocar nos artefatos originais. Use quando o usuário digitar "/solucao-sincronizar", "solucao-sincronizar", "sincronizar specs", "converger a feature na extração" ou pedir para atualizar a extração com a feature recém-codada. Passo opcional do ciclo forward, depois de `/solucao-codificacao`.
+description: Realiza a convergência das especificações após a etapa de codificação no ciclo forward do Solucao. Consolida o conhecimento gerado pela feature entregue, a partir do documento de requisitos e dos artefatos legacy-impact.md e regression-watch.md produzidos pela skill `/solucao-codificacao`, em um adendo gravado no diretório `_solucao_sdd/addenda/`. O adendo registra as regras de negócio incluídas ou alteradas, os componentes, as interfaces e as estruturas de dados afetados, os impactos sobre o sistema legado, os pontos de atenção para regressão e as referências às especificações originais que passam a ser complementadas ou substituídas pela feature. Com isso, a extração produzida pelo Solucao continua representando fielmente o estado atual do sistema no intervalo entre duas re-extrações completas, sem que seja necessário executar novamente toda a análise. Os artefatos originais da extração não são alterados; o adendo funciona como camada complementar, de leitura obrigatória em conjunto com a extração, e é incorporado ou substituído quando uma nova extração completa for realizada. Deve ser utilizada quando o usuário informar os comandos "/solucao-sincronizar", "solucao-sincronizar", "sincronizar specs" ou "converger a feature na extração", ou solicitar a atualização da extração com a feature recém-implementada. Constitui etapa opcional do ciclo forward, executada após a skill `/solucao-codificacao`.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -52,7 +52,7 @@ Leia, pulando o que não existir:
 
 ## Geração do adendo
 
-Caminho: `_solucao_sdd/addenda/<feature-id>-<short-name>.md` (mesmo nome da pasta da feature em `_solucao_forward/`). Crie a pasta `addenda/` se ainda não existir.
+Caminho: `_solucao_sdd/addenda/<feature-id>-<short-name>.md` (mesmo nome da pasta da feature em `_solucao_forward/`). Crie a pasta `addenda/` se ainda não existir (Windows PowerShell: `New-Item -ItemType Directory -Force -Path '_solucao_sdd\addenda'`; Windows cmd: `mkdir "_solucao_sdd\addenda"`; macOS e Linux: `mkdir -p '_solucao_sdd/addenda'`).
 
 Estrutura do arquivo:
 

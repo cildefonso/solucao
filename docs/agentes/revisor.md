@@ -67,8 +67,8 @@ For each 🔴 gap that only a human who knows the business can resolve, the Revi
 | File | Content |
 |------|---------|
 | `_solucao_sdd/duvidas.md` | Human validation questions |
-| `_solucao_sdd/confidence-report.md` | Count of 🟢/🟡/🔴 per spec and overall percentage |
+| `_solucao_sdd/relatorio-confianca.md` | Count of 🟢/🟡/🔴 per spec and overall percentage |
 | `_solucao_sdd/lacunas.md` | Gaps that remained unanswered |
 | `_solucao_sdd/cross-review-result.md` | Codex findings (if cross-review was requested) |
 
-Specs in each unit folder under `<output_folder>/` are updated in-place with the reclassifications. The Reviewer's own outputs (`duvidas.md`, `confidence-report.md`, `lacunas.md`, `cross-review-result.md`) stay at the root, outside the unit folders.
+Specs in each unit folder under `<output_folder>/` are updated in-place with the reclassifications. The Reviewer's own outputs (`duvidas.md`, `relatorio-confianca.md`, `lacunas.md`, `cross-review-result.md`) stay at the root, outside the unit folders.

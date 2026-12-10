@@ -10,7 +10,7 @@ Start by reading these three files:
 
 | File | Why read first |
 |---|---|
-| `_solucao_sdd/confidence-report.md` | Shows what is high-confidence (green) vs. gaps (red). Avoids building on wrong inferences. |
+| `_solucao_sdd/relatorio-confianca.md` | Shows what is high-confidence (green) vs. gaps (red). Avoids building on wrong inferences. |
 | `_solucao_sdd/lacunas.md` | Lists what Solucao could not determine. Fill these in manually before starting. |
 | `_solucao_sdd/arquitetura.md` + C4 diagrams | Shows the big picture: layers, modules, system boundaries. |
 

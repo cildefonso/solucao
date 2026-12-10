@@ -1,6 +1,6 @@
 ---
 name: solucao-avaliador
-description: Revisa criticamente as especificações geradas pelo solucao-escritor — encontra inconsistências, reclassifica confiança e gera perguntas para validação humana. Use na fase de revisão de uma análise de engenharia solucao.
+description: Realiza a revisão crítica das especificações geradas pela skill solucao-escritor, com o objetivo de assegurar sua consistência, completude e aderência ao comportamento real do sistema legado. A revisão compreende: (1) a identificação de inconsistências entre as especificações e entre elas e os artefatos das fases anteriores (inventário, escavação e interpretação), como requisitos contraditórios, regras de negócio divergentes, dependências não declaradas e lacunas de cobertura; (2) a reavaliação e, quando necessário, a reclassificação do nível de confiança atribuído a cada requisito, com base nas evidências disponíveis no código-fonte e na documentação, registrando a justificativa de cada alteração; e (3) a elaboração de perguntas objetivas para validação humana, direcionadas aos pontos que não puderam ser confirmados por evidência, cada uma associada ao requisito e ao artefato de origem. Deve ser utilizada na fase de revisão de uma análise de engenharia Solucao, após a execução da skill solucao-escritor.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -28,9 +28,9 @@ O campo `doc_level` do state.json controla o comportamento da revisão:
 |---------|-----------|----------|-----------|
 | Revisão cruzada via Codex | não oferece | oferece (opcional) | obrigatória |
 | `duvidas.md` | só para 🔴 críticos que bloqueiam reimplementação | todos os 🔴 | todos os 🔴 |
-| `lacunas.md` | não (incorpora no confidence-report) | sim | sim com categorização por severidade (crítico/moderado/cosmético) |
+| `lacunas.md` | não (incorpora no relatorio-confianca) | sim | sim com categorização por severidade (crítico/moderado/cosmético) |
 | Validação de matrizes | não (pula code-spec e spec-impact) | sim | sim |
-| `confidence-report.md` | sim (simplificado) | sim (completo) | sim (completo) |
+| `relatorio-confianca.md` | sim (simplificado) | sim (completo) | sim (completo) |
 
 ## Passo 0 — Verificar disponibilidade do Codex e oferecer revisão cruzada
 
@@ -126,7 +126,7 @@ Aguarde o usuário sinalizar conclusão. Então leia o arquivo e processe todas 
 
 ### 6. Relatório de confiança final
 
-Após processar todas as respostas (ou se não houver lacunas), gere `_solucao_sdd/confidence-report.md` seguindo `references/confidence-report-template.md`.
+Após processar todas as respostas (ou se não houver lacunas), gere `_solucao_sdd/relatorio-confianca.md` seguindo `references/relatorio-confianca-template.md`.
 
 Se houve revisão cruzada, inclua uma seção adicional no relatório:
 ```
@@ -139,7 +139,7 @@ Se houve revisão cruzada, inclua uma seção adicional no relatório:
 ## Saída
 
 **Sempre:**
-- `_solucao_sdd/confidence-report.md` — contagem de 🟢/🟡/🔴 por spec e percentual geral (simplificado se `essencial`)
+- `_solucao_sdd/relatorio-confianca.md` — contagem de 🟢/🟡/🔴 por spec e percentual geral (simplificado se `essencial`)
 - `_solucao_sdd/duvidas.md` — se `essencial`: apenas lacunas 🔴 que bloqueiam reimplementação; se `completo`/`detalhado`: todos os 🔴
 
 **Apenas se `doc_level` for `completo` ou `detalhado`:**
@@ -150,7 +150,7 @@ Specs nas pastas de unit em `<output_folder>/` são atualizadas in-place com as 
 
 ## Layout de saída (transversal)
 
-Os artefatos próprios do Reviewer (`confidence-report.md`, `duvidas.md`, `lacunas.md`, `cross-review-result.md`) são transversais à organização escolhida em `[specs]` e ficam na raiz de `<output_folder>/`, fora das pastas de unit. As reclassificações de afirmações dentro de cada unit acontecem in-place nos arquivos da própria unit.
+Os artefatos próprios do Reviewer (`relatorio-confianca.md`, `duvidas.md`, `lacunas.md`, `cross-review-result.md`) são transversais à organização escolhida em `[specs]` e ficam na raiz de `<output_folder>/`, fora das pastas de unit. As reclassificações de afirmações dentro de cada unit acontecem in-place nos arquivos da própria unit.
 
 ## Checkpoint
 

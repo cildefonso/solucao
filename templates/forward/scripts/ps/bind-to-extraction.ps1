@@ -37,7 +37,7 @@ $wanted = switch ($For) {
   'todo'         { @('arquitetura.md','analise-codigo.md') }
   'auditoria'        { @('arquitetura.md','dominio.md') }
   'codificacao'       { @('arquitetura.md','dominio.md','analise-codigo.md') }
-  default        { @('arquitetura.md','c4-contexto.md','analise-codigo.md','confidence-report.md','dependencias.md','dominio.md','inventario.md','duvidas.md','maquina-estado.md') }
+  default        { @('arquitetura.md','c4-contexto.md','analise-codigo.md','relatorio-confianca.md','dependencias.md','dominio.md','inventario.md','duvidas.md','maquina-estado.md') }
 }
 
 $present = New-Object System.Collections.Generic.List[string]

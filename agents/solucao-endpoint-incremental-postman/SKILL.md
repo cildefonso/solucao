@@ -1,6 +1,6 @@
 ---
 name: solucao-endpoint-incremental-postman
-description: 'Adiciona incrementalmente endpoints de novas classes Java (Resource JAX-RS / Quarkus REST) a uma coleção Postman pré-existente (obtida a partir do <artifactId> do pom.xml ou coleção indicada). Requer que o arquivo JSON da coleção Postman já exista previamente (gerado pela skill solucao-endpoint-postman). Lê a porta HTTP em application-local.properties, inspeciona as novas classes Resource, mescla as novas pastas, requisições (200, 400, health) e variáveis sem sobrescrever ou perder itens já existentes.'
+description: 'Incorpora, de forma incremental, os endpoints de novas classes Java (Resources JAX-RS / Quarkus REST) a uma coleção Postman existente. A coleção de destino é identificada a partir do valor da tag <artifactId> do arquivo pom.xml ou, alternativamente, indicada explicitamente pelo usuário. Como pré-requisito, o arquivo JSON da coleção já deve existir, gerado previamente pela skill solucao-endpoint-postman. O processo compreende: a obtenção da porta HTTP configurada no arquivo application-local.properties; a análise das novas classes Resource; e a mesclagem das novas pastas, das requisições correspondentes (cenários de sucesso 200, de erro de validação 400 e de health check) e das variáveis da coleção, preservando integralmente os itens já existentes, sem sobrescrevê-los nem removê-los. Deve ser utilizada quando novas classes Resource forem adicionadas a um microsserviço que já possua coleção Postman; caso a coleção ainda não exista, deve-se utilizar a skill solucao-endpoint-postman.'
 argument-hint: 'Nome ou caminho da nova classe Resource (ex: NovoResource.java ou br.com.imac.<projeto>.api.resource.NovoResource)'
 user-invocable: true
 ---
@@ -43,7 +43,7 @@ Ela complementa e utiliza como referência a skill **`solucao-endpoint-postman`*
 ## 1. Fase 1: Validação do Arquivo e Resolução de Configurações
 
 1. **Localizar e Validar o Arquivo Postman Existente**:
-   - Ler `<artifactId>` no `pom.xml` (ex: `siabe-micro` -> `postman/siabe-micro.postman_collection.json`).
+   - Ler `<artifactId>` no `pom.xml` (ex: `xpto-micro` -> `postman/xpto-micro.postman_collection.json`).
    - Carregar e validar o JSON existente:
      ```powershell
      $colecao = Get-Content postman\<artifactId>.postman_collection.json -Raw -Encoding UTF8 | ConvertFrom-Json

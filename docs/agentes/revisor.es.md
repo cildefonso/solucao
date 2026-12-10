@@ -30,7 +30,7 @@ Si el plugin de Codex está activo en la sesión, el Reviewer ofrece solicitar u
 | Archivo | Contenido |
 |---------|-----------|
 | `_solucao_sdd/duvidas.md` | Preguntas para validación humana |
-| `_solucao_sdd/confidence-report.md` | Conteo de 🟢/🟡/🔴 por unit y porcentaje general |
+| `_solucao_sdd/relatorio-confianca.md` | Conteo de 🟢/🟡/🔴 por unit y porcentaje general |
 | `_solucao_sdd/lacunas.md` | Brechas que quedaron sin respuesta |
 | `_solucao_sdd/cross-review-result.md` | Hallazgos de Codex (si se solicitó revisión cruzada) |
 

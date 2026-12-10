@@ -1,4 +1,4 @@
-# Template — _solucao_sdd/confidence-report.md
+# Template — _solucao_sdd/relatorio-confianca.md
 
 Gerado pelo Revisor ao final da revisão.
 

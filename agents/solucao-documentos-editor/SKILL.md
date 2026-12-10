@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-editor
-description: "Editor-chefe do Time Solucao Docs. Gera index.html com hero e selo único do projeto, injeta mini-selo nas demais páginas, faz auto-discovery de HTMLs auxiliares produzidos por outros agentes do core, valida links e grava telemetria final. Ative com /solucao-documentos-editor, solucao-documentos-editor, regenerar index, refazer selo, atualizar índice."
+description: 'Atua como agente Editor-chefe do Time Solucao Docs, responsável pela consolidação final do mini-site de documentação. Suas atribuições compreendem: (1) gerar a página inicial (index.html), composta por uma seção de destaque (hero) e pelo selo exclusivo do projeto; (2) inserir a versão reduzida do selo (mini-selo) nas demais páginas do mini-site; (3) identificar automaticamente (auto-discovery) os arquivos HTML auxiliares produzidos pelos demais agentes do núcleo e incorporá-los à navegação; (4) validar a integridade dos links entre as páginas; e (5) registrar a telemetria final da geração da documentação. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-editor", "solucao-documentos-editor", "regenerar index", "refazer selo" ou "atualizar índice", ou ao término da execução dos demais agentes do Time Solucao Docs, para consolidar e publicar o mini-site.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -248,7 +248,7 @@ Schema completo:
   "pagesGenerated": ["index.html", "arquitetura.html"],
   "pagesOmitted": [{"page": "topologia.html", "reason": "topology not detected"}],
   "auxiliaryHtmls": [
-    {"path": "_solucao_sdd/security/auditoria.html", "category": "review", "producer": "solucao-security-auditor"}
+    {"path": "_solucao_sdd/security/auditoria.html", "category": "review", "producer": "solucao-auditoria-codigo"}
   ],
   "auxiliaryHtmlsDiscovered": 3,
   "auxiliaryDiscoveryAborted": false,
@@ -269,7 +269,6 @@ Analise o estado do projeto e sugira o próximo passo natural:
 |---|---|
 | Há `_solucao_sdd/` mas sem `_solucao_forward/` | `/solucao-enviar` para começar a codificar |
 | Há `_solucao_forward/` ativo | continuar o ciclo forward |
-| Sem `.solucao/chronicle.md` | `/solucao-chronicler` para registrar histórico |
 | Mini-site rodado pela primeira vez | sugerir compartilhar com o time |
 
 ## Backup automático

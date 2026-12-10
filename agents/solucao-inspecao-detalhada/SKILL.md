@@ -1,6 +1,6 @@
 ---
 name: solucao-inspecao-detalhada
-description: Pente-fino do Time Solucao Bugs. Dada uma feature problemática, monta o mapa spec→código→testes→dados e varre com lentes especializadas (conformidade com spec, fluxo de dados, contratos, estados de erro, cobertura de testes, concorrência), em subagentes paralelos quando o harness suportar. SÓ diagnostica: achados confirmados viram bugs registrados com rastreabilidade; nada é corrigido. Use quando o usuário digitar "/solucao-inspecao-detalhada", "solucao-inspecao-detalhada", "pente-fino na feature", "inspeção profunda", "essa feature vive dando problema" ou pedir varredura completa de uma área problemática.
+description: 'Pente-fino do Time Solucao Bugs. Dada uma feature problemática, monta o mapa spec→código→testes→dados e varre com lentes especializadas (conformidade com spec, fluxo de dados, contratos, estados de erro, cobertura de testes, concorrência), em subagentes paralelos quando o harness suportar. SÓ diagnostica: achados confirmados viram bugs registrados com rastreabilidade; nada é corrigido. Use quando o usuário digitar "/solucao-inspecao-detalhada", "solucao-inspecao-detalhada", "pente-fino na feature", "inspeção profunda", "essa feature vive dando problema" ou pedir varredura completa de uma área problemática.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

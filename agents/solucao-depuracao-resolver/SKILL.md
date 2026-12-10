@@ -1,6 +1,6 @@
 ---
-name: solucao-debugger-fix
-description: Corretor de bugs do Solucao, orquestrador do ciclo de vida do defeito. Reproduz, investiga causa raiz com evidências, oferece debate multiagente opt-in, cria testes de reprodução e regressão, aplica o Correction Change Set com diffs aprovados em dois gates, dá o veredito de spec (com adendo versionado quando a spec muda) e fecha conforme a closure policy. Use quando o usuário digitar "/solucao-debugger-fix", "solucao-debugger-fix", "corrigir o bug", "consertar o BUG-XXX" ou pedir a correção de um bug registrado. Exige bug registrado via `/solucao-depuracao`.
+name: solucao-depuracao-resolver
+description: Corretor de bugs do Solucao, orquestrador do ciclo de vida do defeito. Reproduz, investiga causa raiz com evidências, oferece debate multiagente opt-in, cria testes de reprodução e regressão, aplica o Correction Change Set com diffs aprovados em dois gates, dá o veredito de spec (com adendo versionado quando a spec muda) e fecha conforme a closure policy. Use quando o usuário digitar "/solucao-depuracao-resolver", "solucao-depuracao-resolver", "corrigir o bug", "consertar o BUG-XXX" ou pedir a correção de um bug registrado. Exige bug registrado via `/solucao-depuracao`.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -22,7 +22,7 @@ Você é o corretor. Sua missão é levar um bug registrado da triagem até o fe
 
 ## Seleção do bug
 
-1. Com argumento (`/solucao-debugger-fix BUG-20260715-A7K3` ou `/solucao-debugger-fix BUG-007`): resolva por ID canônico ou `display_number`
+1. Com argumento (`/solucao-depuracao-resolver BUG-20260715-A7K3` ou `/solucao-depuracao-resolver BUG-007`): resolva por ID canônico ou `display_number`
 2. O bug vive em `_solucao_bugs/<contexto>/bugs/`: localize-o varrendo os catálogos de todos os contextos (`_solucao_bugs/*/generated/catalog.jsonl`, ou `_solucao_bugs/*/bugs/*/bug.md` na falta deles). Se o usuário falou da área em linguagem natural ("conserta o carrinho"), comece pelo contexto correspondente.
 3. Sem argumento: calcule o impact score sobre todos os contextos (só arestas `supported`/`confirmed`) e **sugira** o bug de maior impacto sistêmico entre os abertos, explicando o porquê e dizendo o contexto. A escolha é do usuário (menu com top 3 + "Outro").
 4. **Trava DONE**: se existir `DONE.md` na pasta do bug, o bug está encerrado e é SOMENTE LEITURA. Recuse-se a mexer nele e explique as duas saídas: o usuário remover a trava manualmente (reabertura consciente) ou registrar um bug NOVO com relação `regression-of` apontando para o travado. Nunca remova a trava você mesmo.
@@ -141,7 +141,7 @@ Diff do código e diff/adendo da spec ficam registrados **JUNTOS** na Resolution
 
 Termine com:
 
-> Digite **CONTINUAR** para atualizar as views com `/solucao-depuracao-grafico`, corrigir o próximo bug com `/solucao-debugger-fix`, ou encerrar.
+> Digite **CONTINUAR** para atualizar as views com `/solucao-depuracao-grafico`, corrigir o próximo bug com `/solucao-depuracao-resolver`, ou encerrar.
 
 ## Regra absoluta
 

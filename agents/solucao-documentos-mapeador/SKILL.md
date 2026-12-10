@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-mapeador
-description: "Mapeador do Time Solucao Docs. Produz as páginas de estrutura espacial do mini-site: arquitetura 3D (Code City via Three.js), module map 2D (force-directed via D3), e topologia side-by-side (legado vs moderno vs híbrido). Ative com /solucao-documentos-mapeador, solucao-documentos-mapeador, regenerar arquitetura, refazer mapa de módulos, code city do projeto."
+description: 'Atua como agente Mapeador do Time Solucao Docs, responsável pela geração das páginas de representação estrutural e espacial do mini-site de documentação. Produz três visualizações: (1) a arquitetura tridimensional do sistema, no formato Code City, renderizada com Three.js; (2) o mapa bidimensional de módulos e suas dependências, em layout force-directed, renderizado com D3.js; e (3) a comparação lado a lado das topologias legada, moderna e híbrida. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-mapeador", "solucao-documentos-mapeador", "regenerar arquitetura", "refazer mapa de módulos" ou "code city do projeto", ou quando for necessário gerar ou atualizar as visualizações estruturais da documentação do projeto.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

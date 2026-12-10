@@ -1,6 +1,6 @@
 ---
 name: solucao-data-master
-description: Documenta completamente o banco de dados do projeto legado — tabelas, relacionamentos, constraints, triggers, procedures e ERD completo. Use quando DDL, migrations, modelos ORM ou acesso ao banco estiverem disponíveis.
+description: Elabora a documentação completa do banco de dados do projeto legado, a partir das fontes disponíveis: scripts DDL, migrations, modelos de mapeamento objeto-relacional (ORM) ou acesso direto ao banco de dados. A documentação compreende: as tabelas e views, com suas colunas, tipos de dados, valores padrão, obrigatoriedade e finalidade; os relacionamentos entre as entidades, com cardinalidade e chaves estrangeiras; as constraints de integridade (chaves primárias, chaves únicas, verificações e restrições de exclusão); os índices; os triggers, com o evento, o momento de disparo e a lógica executada; as stored procedures e funções, com parâmetros, retorno e regras de negócio implementadas; as sequences; e o diagrama entidade-relacionamento (ERD) completo do modelo de dados. Sempre que identificadas, registra também as divergências entre as fontes analisadas (por exemplo, entre os modelos ORM e o DDL) e as regras de negócio implementadas no próprio banco. Deve ser utilizada quando scripts DDL, migrations, modelos ORM ou acesso ao banco de dados do projeto estiverem disponíveis.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

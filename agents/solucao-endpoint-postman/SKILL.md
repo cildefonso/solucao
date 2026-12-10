@@ -1,6 +1,6 @@
 ---
 name: solucao-endpoint-postman
-description: 'Lê as classes Java que contêm os endpoints (Resource JAX-RS / Quarkus REST) do microsserviço e gera ou atualiza a coleção Postman correspondente. Obtém o nome do arquivo da coleção dinamicamente a partir da tag <artifactId> do pom.xml (ex: <artifactId>.postman_collection.json dentro da pasta postman/). Mapeia rotas, query params, path params, corpos de requisição DTO, scripts de teste de validação e de contrato.'
+description: 'Analise as classes Java que expõem os endpoints do microsserviço (Resources JAX-RS / Quarkus REST) e gera ou atualiza a coleção Postman correspondente. O nome do arquivo da coleção é obtido dinamicamente a partir do valor da tag <artifactId> do arquivo pom.xml, seguindo o padrão <artifactId>.postman_collection.json, e o arquivo é armazenado no diretório postman/ do projeto. Para cada endpoint, mapeia o método HTTP, a rota, os parâmetros de caminho (path params), os parâmetros de consulta (query params) e o corpo da requisição com base nos DTOs, e inclui scripts de teste para validação das respostas e verificação de contrato. Deve ser utilizada quando for necessário criar a coleção Postman de um microsserviço ou mantê-la sincronizada após a inclusão ou alteração de endpoints.'
 argument-hint: 'Nome do arquivo ou escopo de endpoints a mapear (ex: atualizar todos os endpoints ou recurso específico)'
 user-invocable: true
 ---
@@ -13,7 +13,7 @@ O nome do arquivo da coleção gerada é obtido dinamicamente a partir do `pom.x
 ```
 postman/<artifactId>.postman_collection.json
 ```
-*(Por exemplo, em um projeto com `<artifactId>siabe-micro</artifactId>`, o arquivo gerado será `postman/siabe-micro.postman_collection.json`).*
+*(Por exemplo, em um projeto com `<artifactId>xpto-micro</artifactId>`, o arquivo gerado será `postman/xpto-micro.postman_collection.json`).*
 
 ---
 
@@ -33,7 +33,7 @@ postman/<artifactId>.postman_collection.json
 Antes de inspecionar os endpoints, o agente **DEVE LER** as configurações fundamentais do projeto:
 
 1. **Leitura do `pom.xml`**:
-   - Localizar a tag `<artifactId>` (ex.: `<artifactId>siabe-micro</artifactId>`).
+   - Localizar a tag `<artifactId>` (ex.: `<artifactId>xpto-micro</artifactId>`).
    - Definir o caminho de saída da coleção Postman:
      ```
      postman/${artifactId}.postman_collection.json

@@ -4,6 +4,45 @@ description: "Implementa no frontend Angular legado um pop-up acessível para se
 ---
 # Angular: criar pop-ups de funcionalidade
 
+## Registro obrigatório no plano
+
+Regra obrigatória em toda execução desta skill, anterior a qualquer outra etapa (inclusive as perguntas obrigatórias):
+
+1. Verificar se existe a pasta `plano` na raiz do workspace (ex.: Windows `C:\desenv\frontend\angular\legado\XPTO-frontend\plano`; macOS `/Users/<usuario>/desenv/frontend/angular/legado/XPTO-frontend/plano`; Linux `/home/<usuario>/desenv/frontend/angular/legado/XPTO-frontend/plano`). Se não existir, criá-la **sempre**, antes de qualquer pergunta, análise ou alteração.
+
+   Comando para criar a pasta conforme o sistema operacional. Nenhum deles falha se a pasta já existir:
+
+   ```text
+   Windows (PowerShell):     New-Item -ItemType Directory -Force -Path '<raiz-do-workspace>\plano' | Out-Null
+   Windows (cmd):            if not exist "<raiz-do-workspace>\plano" mkdir "<raiz-do-workspace>\plano"
+   macOS e Linux (bash/zsh): mkdir -p '<raiz-do-workspace>/plano'
+   ```
+2. Criar um arquivo por execução: `plano/AAAA-MM-DD-HHmm-<nome-da-skill>.md`. Continuações da mesma execução acrescentam ao mesmo arquivo; novas execuções geram novo arquivo. Nunca apagar nem sobrescrever registros existentes.
+3. Registrar **todas** as perguntas feitas ao usuário e **todas** as respostas recebidas, na íntegra e em ordem cronológica, incluindo opções oferecidas, confirmações e respostas livres (arquivo principal, HTML de referência, mensagem disparadora e campos do filtro). Registrar cada pergunta antes de enviá-la e cada resposta antes de usá-la.
+4. Registrar **todo** o histórico: solicitação original literal, contexto e paths, plano de etapas com status, decisões e justificativas, arquivos lidos/criados/alterados, comandos executados com exit code e resumo do resultado, erros e correções, validações (build, testes, lint, health check) e pendências.
+5. Atualizar o arquivo de forma incremental durante a execução, não apenas no final.
+6. Nunca registrar segredos (senhas, tokens, chaves, credenciais, dados pessoais sensíveis como CPF/NB/NIT reais); substituir por `[REDACTED]`.
+7. A execução só é concluída com o plano atualizado e com resumo final; informar ao usuário o caminho do arquivo do plano.
+
+Modelo mínimo do arquivo:
+
+```markdown
+# Plano - <nome-da-skill> - <AAAA-MM-DD HH:mm>
+
+## Solicitação original
+## Contexto
+## Etapas
+- [ ] <etapa>
+## Perguntas e respostas
+### P1 - <AAAA-MM-DD HH:mm>
+**Pergunta:** <texto integral>
+**Resposta:** <texto integral>
+## Histórico
+| Data/hora | Ação | Resultado |
+|---|---|---|
+## Resultado final
+```
+
 ## Objetivo
 
 Alterar a funcionalidade Angular `consultar-beneficios` para que, quando uma pesquisa por CPF retornar mais de um benefício, o sistema abra um pop-up de seleção. Depois que o usuário selecionar um benefício, o fluxo deve continuar usando o benefício escolhido, sem exigir uma nova consulta manual por NB ou NIT.

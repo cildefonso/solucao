@@ -49,7 +49,7 @@ artifacts:
     kind: questions
     required: false
     minSchemaVersion: 1
-  - path: "confidence-report.md"
+  - path: "relatorio-confianca.md"
     kind: confidence_report
     required: true
     minSchemaVersion: 1

@@ -106,7 +106,7 @@ Bônus: se o plugin do Codex estiver ativo na sessão, o Reviewer pode solicitar
 O que ele produz:
 
 - Perguntas para validação (`duvidas.md`)
-- Relatório final de confiança (`confidence-report.md`)
+- Relatório final de confiança (`relatorio-confianca.md`)
 - Lacunas sem resposta (`lacunas.md`)
 - Specs atualizadas in-place com as reclassificações
 

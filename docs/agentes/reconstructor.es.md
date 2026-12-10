@@ -38,7 +38,7 @@ Preservación de tokens. Cada tarea lleva solo el contexto que necesita. Puedes 
 
 - `.solucao/state.json` (metadatos del proyecto, si existen)
 - `_solucao_sdd/lacunas.md` (cuando está disponible)
-- `_solucao_sdd/confidence-report.md` (cuando está disponible)
+- `_solucao_sdd/relatorio-confianca.md` (cuando está disponible)
 - `_solucao_sdd/arquitetura.md`
 - `_solucao_sdd/dependencias.md`
 - `_solucao_sdd/traceability/code-spec-matrix.md` (cuando está disponible)

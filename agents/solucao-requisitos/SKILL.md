@@ -1,6 +1,6 @@
 ---
 name: solucao-requisitos
-description: Transforma uma ideia em linguagem natural num documento de requisitos completo, ancorado nos artefatos da pipeline solucao. Use quando o usuário digitar "/solucao-requisitos", "solucao-requisitos", "quero levantar requisitos" ou pedir para iniciar uma nova feature a partir de uma frase. Primeiro skill do ciclo forward (requisitos, doubt, plano, pendencia, auditoria, quality, codificacao).
+description: Transforma uma ideia em linguagem natural num documento de requisitos completo, ancorado nos artefatos da pipeline solucao. Use quando o usuário digitar "/solucao-requisitos", "solucao-requisitos", "quero levantar requisitos" ou pedir para iniciar uma nova feature a partir de uma frase. Primeiro skill do ciclo forward (requisitos, doubt, plano, pendencia, auditoria, qualidade, codificacao).
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

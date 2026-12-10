@@ -106,7 +106,7 @@ Bonus: if the Codex plugin is active in the session, the Reviewer can request an
 What it produces:
 
 - Validation questions (`duvidas.md`)
-- Final confidence report (`confidence-report.md`)
+- Final confidence report (`relatorio-confianca.md`)
 - Unresolved gaps (`lacunas.md`)
 - Specs updated in-place with reclassifications
 

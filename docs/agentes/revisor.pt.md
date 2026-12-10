@@ -67,8 +67,8 @@ Para cada lacuna 🔴 que só um humano que conhece o negócio pode resolver, o 
 | Arquivo | Conteúdo |
 |---------|----------|
 | `_solucao_sdd/duvidas.md` | Perguntas para validação humana |
-| `_solucao_sdd/confidence-report.md` | Contagem de 🟢/🟡/🔴 por spec e percentual geral |
+| `_solucao_sdd/relatorio-confianca.md` | Contagem de 🟢/🟡/🔴 por spec e percentual geral |
 | `_solucao_sdd/lacunas.md` | Lacunas que ficaram sem resposta |
 | `_solucao_sdd/cross-review-result.md` | Apontamentos do Codex (se revisão cruzada solicitada) |
 
-Specs em cada pasta de unit dentro de `<output_folder>/` são atualizadas in-place com as reclassificações. Os artefatos próprios do Reviewer (`duvidas.md`, `confidence-report.md`, `lacunas.md`, `cross-review-result.md`) ficam na raiz, fora das pastas de unit.
+Specs em cada pasta de unit dentro de `<output_folder>/` são atualizadas in-place com as reclassificações. Os artefatos próprios do Reviewer (`duvidas.md`, `relatorio-confianca.md`, `lacunas.md`, `cross-review-result.md`) ficam na raiz, fora das pastas de unit.

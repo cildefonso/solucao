@@ -23,6 +23,8 @@ Ele explica cada agente com uma analogia do mundo real. Mas já que você está 
 
 Os times de Pricing e Translators usam comandos especializados: `/solucao-perfil-precificacao`, `/solucao-fins-precificacao`, `/solucao-estimativa-preco` e `/solucao-n8n`.
 
+O Team Corporate Stack (Angular, Quarkus, Postman, telas a partir de imagens e auditoria de segurança de código) é acionado diretamente: por exemplo `/solucao-frontend-angular-atual`, `/solucao-microservice-quarkus` ou `/solucao-auditoria-codigo`. Veja [Corporate Stack](../corporate/index.md).
+
 ---
 
 ## Orquestradores e agentes do Core

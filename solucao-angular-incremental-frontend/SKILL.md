@@ -1,13 +1,13 @@
 ---
 name: solucao-angular-incremental-frontend
-description: 'Implementa uma funcionalidade incremental em uma aplicação Angular existente: lê especificações e arquitetura real, solicita o path do backend para integrações com APIs, confirma o contrato e entrega componente, serviço, modelos, rotas, navegação, traduções e testes. Use para adicionar funcionalidade, tela, fluxo ou consulta ao SIABE-frontend ou a outro frontend Angular existente.'
+description: 'Implementa uma funcionalidade incremental em uma aplicação Angular existente: lê especificações e arquitetura real, solicita o path do backend para integrações com APIs, confirma o contrato e entrega componente, serviço, modelos, rotas, navegação, traduções e testes. Use para adicionar funcionalidade, tela, fluxo ou consulta ao XPTO-frontend ou a outro frontend Angular existente.'
 argument-hint: 'Descreva a funcionalidade e critérios de aceite; para integrações com API, informe o path do projeto backend ou da classe resource/controller'
 user-invocable: true
 ---
 
 # Implementação Incremental de Funcionalidade Angular
 
-Esta skill implementa uma funcionalidade completa em um frontend Angular já existente. Usa a feature `demonstrativo-mensal` do SIABE-frontend como exemplo de organização e fluxo, mas a fonte de verdade é sempre o código e as especificações atuais do projeto-alvo. Não cria um novo workspace e não replica regras de negócio do demonstrativo quando não forem aplicáveis.
+Esta skill implementa uma funcionalidade completa em um frontend Angular já existente. Usa a feature `demonstrativo-mensal` do XPTO-frontend como exemplo de organização e fluxo, mas a fonte de verdade é sempre o código e as especificações atuais do projeto-alvo. Não cria um novo workspace e não replica regras de negócio do demonstrativo quando não forem aplicáveis.
 
 ## Quando utilizar
 
@@ -16,7 +16,7 @@ Use ao adicionar uma tela, consulta, fluxo de usuário, formulário, integraçã
 ## 1. Descoberta e especificação — antes de editar
 
 1. Confirme o workspace Angular correto. Inspecione `package.json`, `angular.json`, rotas, módulo raiz, estrutura de `src/app`, feature semelhante mais próxima, serviços/modelos usados, ambiente, configuração de testes e navegação.
-2. Determine se a funcionalidade consome ou altera APIs. Se sim, obtenha obrigatoriamente do usuário o path absoluto do projeto backend ou da classe `Resource`/`Controller` relevante antes de implementar a integração. Se o path não foi informado, pergunte por ele antes de codificar; use como exemplo de formato `C:\caixa\desenv\backend\java\legado\SIABE-micro\src\main\java\br\gov\caixa\siabe\api\resource\BeneficioContaResource.java`. Esse caminho é apenas exemplo: nunca o trate como path do projeto atual sem confirmação. Para funcionalidades sem integração com API, não solicite path do backend.
+2. Determine se a funcionalidade consome ou altera APIs. Se sim, obtenha obrigatoriamente do usuário o path absoluto do projeto backend ou da classe `Resource`/`Controller` relevante antes de implementar a integração. Se o path não foi informado, pergunte por ele antes de codificar; use como exemplo de formato `C:\desenv\backend\java\XPTO-backend\src\main\java\br\com\imac\xpto\api\resource\ContratoResource.java`. Esse caminho é apenas exemplo: nunca o trate como path do projeto atual sem confirmação. Para funcionalidades sem integração com API, não solicite path do backend.
 3. Inspecione o código backend indicado como fonte de verdade do contrato: resource/controller e, quando necessário, serviços/use cases, DTOs/models, testes e especificação OpenAPI. Identifique rota, método HTTP, parâmetros/body, formatos de sucesso/erro, autenticação e regras relevantes. Se o path não existir ou não estiver acessível, peça ao usuário um path válido ou o contrato OpenAPI equivalente; não invente contrato.
 4. Procure especificações fornecidas no pedido e artefatos existentes relevantes (por exemplo, `README.md`, documentação de funcionalidade, histórias, critérios de aceite, OpenAPI ou contratos de API). Leia os arquivos relevantes integralmente antes de propor comportamento.
 5. Extraia requisitos existentes e identifique o que está definido e o que falta:
@@ -29,7 +29,7 @@ Use ao adicionar uma tela, consulta, fluxo de usuário, formulário, integraçã
 6. Se faltarem dados que mudem comportamento, integração, acesso ou critério de aceite, pergunte ao usuário antes de codificar. Agrupe perguntas objetivas em uma única interação, se possível. Não invente endpoint, payload, regra de negócio, perfil de acesso nem comportamento para lacunas importantes. Se a ferramenta de perguntas estiver disponível, use-a; caso contrário, pergunte diretamente no chat.
 7. Se a especificação estiver suficiente, resuma brevemente o comportamento e o escopo a implementar e prossiga. Mantenha explícitas as suposições não críticas; não interrompa por preferências visuais menores quando o design system existente definir o padrão.
 
-## 2. Padrões observados no SIABE-frontend
+## 2. Padrões observados no XPTO-frontend
 
 A referência possui Angular 16 e TypeScript 5.1; a feature `demonstrativo-mensal` exemplifica estes elementos:
 

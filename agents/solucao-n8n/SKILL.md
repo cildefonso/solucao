@@ -1,6 +1,6 @@
 ---
 name: solucao-n8n
-description: Gera specs SDD (workflow-overview, requisitos, design) a partir de workflows do N8N exportados em JSON, preparando o terreno para reimplementação em Python ou outra linguagem. Use quando o usuário tiver um arquivo JSON exportado do N8N e quiser documentá-lo como spec ou portar para código.
+description: Gera especificações no padrão Spec-Driven Development (SDD) a partir de workflows do n8n exportados em formato JSON, com o objetivo de documentar o comportamento do workflow e viabilizar sua reimplementação em Python ou em outra linguagem de programação. A partir da análise do arquivo exportado, identifica os nós (nodes) e seus parâmetros, as conexões e a ordem de execução, os gatilhos (triggers), como webhooks, agendamentos e eventos, as ramificações condicionais, os laços e o processamento em lotes, as expressões e as transformações de dados, os trechos de código personalizados (nós Code e Function), os subworkflows invocados, as integrações com serviços externos e o tratamento de erros. Produz três artefatos: workflow-overview, com a visão geral do workflow, sua finalidade, o diagrama do fluxo de execução e o inventário dos nós e das integrações; requisitos, com os requisitos funcionais e não funcionais extraídos do comportamento do workflow, incluindo entradas, saídas, regras de negócio e critérios de aceite; e design, com o desenho técnico da reimplementação, o mapeamento de cada nó para componentes, bibliotecas ou serviços equivalentes na linguagem de destino, os contratos de dados entre as etapas, a estratégia de tratamento de erros e de novas tentativas e os pontos que exigem decisão ou validação humana. Credenciais, tokens e demais dados sensíveis eventualmente presentes no arquivo exportado não são reproduzidos nas especificações; são registradas apenas as referências às credenciais necessárias. Deve ser utilizada quando o usuário dispuser de um arquivo JSON exportado do n8n e desejar documentá-lo na forma de especificação ou portá-lo para código.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -247,7 +247,7 @@ Termine com: `Digite CONTINUAR para processar outro workflow, ou /solucao para i
 ## Regras absolutas
 
 - Nunca modificar o arquivo JSON original em `n8n_json_workflows/`
-- Escrever apenas em `n8n_json_workflows/` (criar a pasta), `_solucao_n8n/` e `.solucao/`
+- Escrever apenas em `n8n_json_workflows/` (criar a pasta: Windows PowerShell: `New-Item -ItemType Directory -Force -Path 'n8n_json_workflows'`; Windows cmd: `mkdir "n8n_json_workflows"`; macOS e Linux: `mkdir -p 'n8n_json_workflows'`), `_solucao_n8n/` e `.solucao/`
 - Nunca sobrescrever `.solucao/state.json` se já existir, apenas atualizar os campos `source` e `source_artifacts`
 - Nunca expor credenciais, tokens ou secrets em nenhum artefato (registrar apenas o tipo e o serviço)
 - Nunca inventar funcionalidades não presentes no workflow

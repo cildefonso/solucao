@@ -1,0 +1,21 @@
+model: "mlx-community/Qwen3-8B-4bit"   # QLoRA; com 64 GB+ pode usar "Qwen/Qwen3-8B"
+train: true
+data: "data"
+fine_tune_type: lora
+num_layers: 16          # 8 se faltar memória
+batch_size: 1
+iters: 1200             # ≈ épocas (2–3) × nº de exemplos de treino ÷ batch_size
+learning_rate: 1e-5
+max_seq_length: 4096
+grad_checkpoint: true
+mask_prompt: true       # perda só na resposta do assistente
+adapter_path: "adapters"
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: 25
+save_every: 100
+seed: 42
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05

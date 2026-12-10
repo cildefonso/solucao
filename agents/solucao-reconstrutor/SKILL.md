@@ -74,7 +74,7 @@ Leia APENAS estes arquivos (nesta ordem):
 
 1. `.solucao/state.json` — se existir: extrai `project`, `user_name`, `chat_language`
 2. `_solucao_sdd/lacunas.md` — se existir
-3. `_solucao_sdd/confidence-report.md` — se existir
+3. `_solucao_sdd/relatorio-confianca.md` — se existir
 4. `_solucao_sdd/arquitetura.md`
 5. `_solucao_sdd/dependencias.md`
 6. `_solucao_sdd/traceability/code-spec-matrix.md` — se existir
@@ -102,7 +102,7 @@ Ordem canônica bottom-up:
 
 ### Alertas de pré-voo
 
-A partir de `lacunas.md` e `confidence-report.md`, identifique gaps 🔴 que bloqueiam tarefas específicas. Associe cada alert à tarefa correspondente no plano.
+A partir de `lacunas.md` e `relatorio-confianca.md`, identifique gaps 🔴 que bloqueiam tarefas específicas. Associe cada alert à tarefa correspondente no plano.
 
 ### Gerar o plano
 

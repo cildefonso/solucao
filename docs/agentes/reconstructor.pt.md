@@ -38,7 +38,7 @@ Preservação de tokens. Cada tarefa carrega apenas o contexto que precisa. Voc�
 
 - `.solucao/state.json` (metadados do projeto, se houver)
 - `_solucao_sdd/lacunas.md` (quando disponível)
-- `_solucao_sdd/confidence-report.md` (quando disponível)
+- `_solucao_sdd/relatorio-confianca.md` (quando disponível)
 - `_solucao_sdd/arquitetura.md`
 - `_solucao_sdd/dependencias.md`
 - `_solucao_sdd/traceability/code-spec-matrix.md` (quando disponível)

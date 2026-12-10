@@ -23,6 +23,8 @@ It explains each agent with a real-world analogy. But since you're already here,
 
 Pricing and Translators use specialized commands: `/solucao-perfil-precificacao`, `/solucao-fins-precificacao`, `/solucao-estimativa-preco` and `/solucao-n8n`.
 
+The Corporate Stack Team (Angular, Quarkus, Postman, screens from images and code security audit) is invoked directly: for example `/solucao-frontend-angular-atual`, `/solucao-microservice-quarkus` or `/solucao-auditoria-codigo`. See [Corporate Stack](../corporate/index.md).
+
 ---
 
 ## Orchestrators and core agents

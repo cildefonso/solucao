@@ -10,7 +10,7 @@ Comece lendo esses três arquivos:
 
 | Arquivo | Por que ler primeiro |
 |---|---|
-| `_solucao_sdd/confidence-report.md` | Mostra o que tem alta confiança (verde) vs. lacunas (vermelho). Evita implementar algo baseado em inferência errada. |
+| `_solucao_sdd/relatorio-confianca.md` | Mostra o que tem alta confiança (verde) vs. lacunas (vermelho). Evita implementar algo baseado em inferência errada. |
 | `_solucao_sdd/lacunas.md` | Lista o que o Solucao não conseguiu determinar. Preencha manualmente antes de começar. |
 | `_solucao_sdd/arquitetura.md` + diagramas C4 | Mostra a visão macro: camadas, módulos, fronteiras do sistema. |
 

@@ -50,7 +50,7 @@ case "$TARGET" in
   pendencia|todo)   wanted=("arquitetura.md" "analise-codigo.md") ;;
   auditoria)    wanted=("arquitetura.md" "dominio.md") ;;
   codificacao)       wanted=("arquitetura.md" "dominio.md" "analise-codigo.md") ;;
-  *)            wanted=("arquitetura.md" "c4-contexto.md" "analise-codigo.md" "confidence-report.md" "dependencias.md" "dominio.md" "inventario.md" "duvidas.md" "maquina-estado.md") ;;
+  *)            wanted=("arquitetura.md" "c4-contexto.md" "analise-codigo.md" "relatorio-confianca.md" "dependencias.md" "dominio.md" "inventario.md" "duvidas.md" "maquina-estado.md") ;;
 esac
 
 declare -a present

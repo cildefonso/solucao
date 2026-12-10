@@ -29,7 +29,7 @@ _solucao_sdd/
 ├── c4-componentes.md          # Diagrama C4: Componentes — completo+
 ├── erd-complete.md           # ERD completo em Mermaid — completo+
 ├── deployment.md             # Diagrama de infraestrutura — detalhado
-├── confidence-report.md      # Relatório de confiança 🟢🟡🔴 — todos
+├── relatorio-confianca.md      # Relatório de confiança 🟢🟡🔴 — todos
 ├── lacunas.md                   # Lacunas sem resposta — completo+
 ├── duvidas.md              # Perguntas para validação humana — todos
 ├── sdd/                      # Specs por componente — todos

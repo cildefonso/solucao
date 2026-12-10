@@ -10,7 +10,7 @@ Comienza leyendo estos tres archivos:
 
 | Archivo | Por qué leer primero |
 |---|---|
-| `_solucao_sdd/confidence-report.md` | Muestra qué tiene alta confianza (verde) vs. brechas (rojo). Evita implementar algo basado en inferencias incorrectas. |
+| `_solucao_sdd/relatorio-confianca.md` | Muestra qué tiene alta confianza (verde) vs. brechas (rojo). Evita implementar algo basado en inferencias incorrectas. |
 | `_solucao_sdd/lacunas.md` | Lista lo que Solucao no pudo determinar. Completa manualmente antes de comenzar. |
 | `_solucao_sdd/arquitetura.md` + diagramas C4 | Muestra el panorama general: capas, módulos, límites del sistema. |
 
