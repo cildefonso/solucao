@@ -122,6 +122,7 @@ No projeto gerado:
 wiki.config.json          # fonte única: marca, menu, aplicações e camadas
 angular.json, package.json, package-lock.json, tsconfig*.json, vitest.config.mjs
 sonar-project.properties, .editorconfig, .prettierrc, .gitignore, .gitattributes, README.md
+                          # .gitignore vem de template/gitignore (o npm descarta .gitignore ao publicar)
 .s2i/bin/{assemble,run}   # LF obrigatório (garantido por .gitattributes)
 .vscode/{extensions,launch,tasks}.json
 public/favicon.ico        # binário: copiado sem substituição de tokens

@@ -103,15 +103,27 @@ foreach ($item in $Layers) {
   $layerItems += [pscustomobject]@{ id = $id; label = $parts[1].Trim() }
 }
 
-$files = Get-ChildItem -LiteralPath $template -Recurse -File -Force
-$collisions = $files | ForEach-Object { Join-Path $Destination $_.FullName.Substring($template.Length + 1) } | Where-Object { Test-Path -LiteralPath $_ }
+# Artefatos locais do template (testes/instalação na fonte) nunca vão para a wiki gerada.
+$skipDirs = @('node_modules', 'coverage', 'reports', 'dist', '.angular')
+$skipFiles = @('.npmignore')
+# O npm descarta arquivos .gitignore ao publicar; por isso o template o traz como "gitignore".
+function Get-TargetRelative([string]$relative) {
+  if ($relative -eq 'gitignore') { return '.gitignore' }
+  return $relative
+}
+$files = Get-ChildItem -LiteralPath $template -Recurse -File -Force | Where-Object {
+  $relative = $_.FullName.Substring($template.Length + 1)
+  $first = ($relative -split '[\\/]')[0]
+  -not ($skipDirs -contains $first) -and -not ($relative -eq '.gitignore') -and -not ($skipFiles -contains $relative)
+}
+$collisions = $files | ForEach-Object { Join-Path $Destination (Get-TargetRelative $_.FullName.Substring($template.Length + 1)) } | Where-Object { Test-Path -LiteralPath $_ }
 if (Test-Path -LiteralPath (Join-Path $Destination 'wiki.config.json')) { $collisions = @($collisions) + (Join-Path $Destination 'wiki.config.json') }
 if ($collisions) { throw "Destino ja contem arquivos do template; nada foi gravado:`n  $(@($collisions) -join "`n  ")" }
 
 $tokens = [ordered]@{ '__PROJECT_NAME__' = $ProjectName; '__PORTAL_TITLE__' = $PortalTitle.Trim(); '__DEV_PORT__' = [string]$Port }
 $binaryExtensions = @('.ico', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.woff', '.woff2')
 foreach ($file in $files) {
-  $target = Join-Path $Destination $file.FullName.Substring($template.Length + 1)
+  $target = Join-Path $Destination (Get-TargetRelative $file.FullName.Substring($template.Length + 1))
   [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target))
   if ($binaryExtensions -contains $file.Extension.ToLowerInvariant()) {
     Copy-Item -LiteralPath $file.FullName -Destination $target
