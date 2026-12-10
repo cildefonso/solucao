@@ -25,7 +25,7 @@ Esse skill é raro, frequência tipicamente menor que uma vez por mês. Ele NÃO
 1. Tente ler `.solucao/principios.md`
    1.1. Se ausente, modo é `criar`
    1.2. Se presente, modo é `atualizar`
-2. Aplique `before-principios` da forma padrão
+2. Aplique `antes-principios` da forma padrão
 
 ## Modo criar
 

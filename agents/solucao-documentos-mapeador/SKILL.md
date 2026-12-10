@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-mapeador
-description: "Mapeador do Time Solucao Docs. Produz as páginas de estrutura espacial do mini-site: arquitetura 3D (Code City via Three.js), module map 2D (force-directed via D3), e topologia side-by-side (legado vs moderno vs híbrido). Ative com /solucao-documentos-mapeador, solucao-documentos-mapeador, regenerar arquitetura, refazer mapa de módulos, code city do projeto."
+description: 'Atua como agente Mapeador do Time Solucao Docs, responsável pela geração das páginas de representação estrutural e espacial do mini-site de documentação. Produz três visualizações: (1) a arquitetura tridimensional do sistema, no formato Code City, renderizada com Three.js; (2) o mapa bidimensional de módulos e suas dependências, em layout force-directed, renderizado com D3.js; e (3) a comparação lado a lado das topologias legada, moderna e híbrida. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-mapeador", "solucao-documentos-mapeador", "regenerar arquitetura", "refazer mapa de módulos" ou "code city do projeto", ou quando for necessário gerar ou atualizar as visualizações estruturais da documentação do projeto.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -22,7 +22,7 @@ Primeiro agente do pipeline `/solucao-documentos`. Pode ser invocado isolado par
 
 - `_solucao_documentos/.config.json` (entrevista, seed, estilo visual)
 - Código fonte do projeto legado (LOC, complexidade, dependências)
-- `_solucao_sdd/architecture.md` se houver (topologia detectada)
+- `_solucao_sdd/arquitetura.md` se houver (topologia detectada)
 - Skills: `solucao-arquitetura-3d` (3D), `especialista-d3` (2D)
 
 ## Outputs
@@ -109,7 +109,7 @@ Se Python não estiver disponível, gere os JSONs lendo o código fonte direto v
 
 ### 4. Gerar `topologia.html` (apenas se topologia detectada)
 
-1. Verifique se `_solucao_sdd/architecture.md` declara topologia (procure por seções "Topologia" ou "Architecture topology").
+1. Verifique se `_solucao_sdd/arquitetura.md` declara topologia (procure por seções "Topologia" ou "Architecture topology").
 2. Se ausente, **omita** a página e registre em `.config.json.pagesOmitted` com motivo "topology not detected".
 3. Se presente, parse as 2 (ou 3) variantes (legado, moderno, híbrido opcional).
 4. Renderize side-by-side usando `templates/documentation/pages/topologia.html.tpl`. HTML manual ou D3 hierárquico, depende da complexidade.
@@ -134,7 +134,7 @@ Apenas escreve em `_solucao_documentos/`. Código fonte do projeto legado é lid
 | Fonte ausente | Comportamento |
 |---|---|
 | Código fonte (projeto vazio) | Omite arquitetura.html e modulos.html. Gera apenas placeholder mínimo. |
-| `_solucao_sdd/architecture.md` | Omite topologia.html. |
+| `_solucao_sdd/arquitetura.md` | Omite topologia.html. |
 | Python indisponível | Faz extração inline via Glob/Read; mais lento mas funcional. |
 | Skill `solucao-arquitetura-3d` ausente | Aborta com mensagem "Instale com npx github:cildefonso/solucao install antes de rodar /solucao-documentos-mapeador". |
 

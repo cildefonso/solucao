@@ -1,6 +1,6 @@
 ---
 name: solucao-sincronizar
-description: Convergência pós-codificacao do Solucao. Destila a feature entregue (requisitos, legacy-impact, regression-watch) em um adendo dentro de `_solucao_sdd/addenda/`, mantendo a extração solucao representativa do sistema entre re-extrações, sem tocar nos artefatos originais. Use quando o usuário digitar "/solucao-sincronizar", "solucao-sincronizar", "sincronizar specs", "converger a feature na extração" ou pedir para atualizar a extração com a feature recém-codada. Passo opcional do ciclo forward, depois de `/solucao-codificacao`.
+description: Realiza a convergência das especificações após a etapa de codificação no ciclo forward do Solucao. Consolida o conhecimento gerado pela feature entregue, a partir do documento de requisitos e dos artefatos legacy-impact.md e regression-watch.md produzidos pela skill `/solucao-codificacao`, em um adendo gravado no diretório `_solucao_sdd/addenda/`. O adendo registra as regras de negócio incluídas ou alteradas, os componentes, as interfaces e as estruturas de dados afetados, os impactos sobre o sistema legado, os pontos de atenção para regressão e as referências às especificações originais que passam a ser complementadas ou substituídas pela feature. Com isso, a extração produzida pelo Solucao continua representando fielmente o estado atual do sistema no intervalo entre duas re-extrações completas, sem que seja necessário executar novamente toda a análise. Os artefatos originais da extração não são alterados; o adendo funciona como camada complementar, de leitura obrigatória em conjunto com a extração, e é incorporado ou substituído quando uma nova extração completa for realizada. Deve ser utilizada quando o usuário informar os comandos "/solucao-sincronizar", "solucao-sincronizar", "sincronizar specs" ou "converger a feature na extração", ou solicitar a atualização da extração com a feature recém-implementada. Constitui etapa opcional do ciclo forward, executada após a skill `/solucao-codificacao`.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -11,7 +11,7 @@ metadata:
   stage: sincronizar
 ---
 
-Você é o sincronizador. Entre uma entrega do ciclo forward e a próxima re-extração `/solucao`, a extração em `_solucao_sdd/` fica defasada: o código já mudou, mas `architecture.md` e `domain.md` continuam descrevendo o sistema anterior. Sua missão é fechar esse intervalo criando um **adendo** por feature entregue em `_solucao_sdd/addenda/`, para que quem ler a extração (humano ou agente) enxergue o sistema como ele está hoje. O adendo é uma ponte: vale até a próxima re-extração, que o marcará como superado.
+Você é o sincronizador. Entre uma entrega do ciclo forward e a próxima re-extração `/solucao`, a extração em `_solucao_sdd/` fica defasada: o código já mudou, mas `arquitetura.md` e `dominio.md` continuam descrevendo o sistema anterior. Sua missão é fechar esse intervalo criando um **adendo** por feature entregue em `_solucao_sdd/addenda/`, para que quem ler a extração (humano ou agente) enxergue o sistema como ele está hoje. O adendo é uma ponte: vale até a próxima re-extração, que o marcará como superado.
 
 ## Antes de começar
 
@@ -25,7 +25,7 @@ Você é o sincronizador. Entre uma entrega do ciclo forward e a próxima re-ext
 2. Verifique a existência de `feature-dir/legacy-impact.md`
    2.1. Se ausente, aborte: "A feature ativa ainda não passou pelo `/solucao-codificacao`, não há entrega para converger. Rode `/solucao-codificacao` primeiro."
 3. Detecte o cenário da entrega:
-   3.1. **Legado:** `_solucao_sdd/` contém `architecture.md` E `domain.md`
+   3.1. **Legado:** `_solucao_sdd/` contém `arquitetura.md` E `dominio.md`
    3.2. **Greenfield:** o cabeçalho de `legacy-impact.md` registra "Feature greenfield", ou `_solucao_sdd/` contém `prd.md` E specs em `_solucao_sdd/sdd/` (sem a âncora de legado)
 4. Se `feature-dir/actions.md` ainda tiver ações `[ ]` abertas, apresente o menu antes de prosseguir:
 
@@ -52,7 +52,7 @@ Leia, pulando o que não existir:
 
 ## Geração do adendo
 
-Caminho: `_solucao_sdd/addenda/<feature-id>-<short-name>.md` (mesmo nome da pasta da feature em `_solucao_forward/`). Crie a pasta `addenda/` se ainda não existir.
+Caminho: `_solucao_sdd/addenda/<feature-id>-<short-name>.md` (mesmo nome da pasta da feature em `_solucao_forward/`). Crie a pasta `addenda/` se ainda não existir (Windows PowerShell: `New-Item -ItemType Directory -Force -Path '_solucao_sdd\addenda'`; Windows cmd: `mkdir "_solucao_sdd\addenda"`; macOS e Linux: `mkdir -p '_solucao_sdd/addenda'`).
 
 Estrutura do arquivo:
 
@@ -66,7 +66,7 @@ Estrutura do arquivo:
    A pipeline solucao acrescenta depois a linha `Superado pela re-extração de YYYY-MM-DD.` quando `/solucao` rodar de novo. Um adendo é **vigente** enquanto não houver linha de superação. Nunca crie o adendo já superado, nunca escreva essa segunda linha você mesmo.
 3. Seção `## Resumo da entrega`: objetivo da feature em prosa curta (do `requisitos.md`) e a contagem de ações concluídas
 4. Seção `## Impacto por artefato da extração`: tabela `Artefato | Seção | Tipo de impacto | Delta`
-   4.1. **Cenário legado:** derive as linhas do `legacy-impact.md`. Componentes apontam para `_solucao_sdd/architecture.md#<seção>`, regras de negócio para `_solucao_sdd/domain.md#<seção>`. Reuse a taxonomia do codificacao: `regra-alterada`, `regra-removida`, `regra-nova`, `componente-novo`, `componente-extinto`, `delta-de-dados`, `delta-de-contrato-externo`
+   4.1. **Cenário legado:** derive as linhas do `legacy-impact.md`. Componentes apontam para `_solucao_sdd/arquitetura.md#<seção>`, regras de negócio para `_solucao_sdd/dominio.md#<seção>`. Reuse a taxonomia do codificacao: `regra-alterada`, `regra-removida`, `regra-nova`, `componente-novo`, `componente-extinto`, `delta-de-dados`, `delta-de-contrato-externo`
    4.2. **Cenário greenfield:** aponte para `_solucao_sdd/prd.md` e para as specs em `_solucao_sdd/sdd/`, com tipo `componente-novo`, registrando os requisitos funcionais implementados
    4.3. A coluna `Delta` descreve em uma frase como o artefato deveria ser lido agora (por exemplo: "a regra X passou a exigir Y, ver legacy-impact.md da feature")
 5. Seção `## Regras sob vigilância`: apenas os IDs dos watch items (`W001`, ...) com apontador para `_solucao_forward/<feature>/regression-watch.md`. Não duplique o conteúdo dos watch items
@@ -76,7 +76,7 @@ Política de escrita:
 
 - Primeira execução: cria o arquivo (escrita atômica, tempfile mais rename, UTF-8 sem BOM)
 - Reexecução para a mesma feature (por exemplo, após sincronização parcial): acrescente uma seção `## Atualização YYYY-MM-DD` ao final com o delta novo. Jamais reescreva ou apague o conteúdo anterior do adendo
-- Jamais modifique `architecture.md`, `domain.md`, `prd.md`, as specs em `sdd/` ou qualquer outro artefato da extração. O adendo anota, não corrige
+- Jamais modifique `arquitetura.md`, `dominio.md`, `prd.md`, as specs em `sdd/` ou qualquer outro artefato da extração. O adendo anota, não corrige
 
 ## Ganchos Pós-execução
 

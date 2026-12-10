@@ -1,6 +1,6 @@
 ---
 name: solucao-explorador
-description: Mapeia a superfície do projeto legado — estrutura de pastas, linguagens, frameworks, dependências e entry points. Use no início de uma análise de engenharia solucao para criar o inventário inicial do projeto.
+description: Realiza o mapeamento da superfície do projeto legado e produz o inventário inicial que orienta as etapas seguintes da análise. Identifica e documenta: a estrutura de diretórios e a organização dos módulos; as linguagens de programação utilizadas e sua participação no código-fonte; os frameworks e as bibliotecas empregados, com as respectivas versões; as dependências internas e externas declaradas nos arquivos de build e de gerenciamento de pacotes; os pontos de entrada da aplicação (entry points), como classes principais, endpoints, jobs agendados, filas e interfaces de linha de comando; e os arquivos de configuração e os recursos de infraestrutura presentes no repositório. Deve ser utilizada no início de uma análise de engenharia Solucao, como primeira etapa técnica após a skill /solucao, e seus resultados servem de insumo para a fase de escavação, que realiza a análise aprofundada módulo a módulo.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -64,10 +64,10 @@ Preencha sempre:
 ## Saída
 
 **Em `_solucao_sdd/`:**
-- `inventory.md` — inventário completo
-- `dependencies.md` — dependências com versões
+- `inventario.md` — inventário completo
+- `dependencias.md` — dependências com versões
 
-**Em `.solucao/context/`:**
+**Em `.solucao/contexto/`:**
 - `surface.json` — dados estruturados para os demais agentes
 
 ## Checkpoint

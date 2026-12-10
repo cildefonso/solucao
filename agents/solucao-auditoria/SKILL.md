@@ -1,6 +1,6 @@
 ---
 name: solucao-auditoria
-description: Auditoria leitora estrita. Compara requisitos, roadmap e actions, reporta inconsistências com severidade CRITICAL, HIGH, MEDIUM, LOW. JAMAIS altera os artefatos analisados. Use quando o usuário digitar "/solucao-auditoria", "solucao-auditoria" ou pedir para fazer cross-check entre os três documentos da feature ativa. Etapa opcional do ciclo forward.
+description: 'Executa a auditoria de consistência dos artefatos de especificação da feature ativa, em modo estritamente somente leitura. Realiza a verificação cruzada (cross-check) entre os três documentos da feature (requisitos, roadmap e actions), com o objetivo de assegurar a rastreabilidade bidirecional entre eles. São verificados, no mínimo: (1) requisitos sem item correspondente no roadmap ou sem action associada; (2) itens do roadmap ou actions sem requisito de origem; (3) divergências de escopo, de critérios de aceite, de dependências ou de sequenciamento entre os documentos; e (4) ambiguidades, omissões ou contradições que comprometam a execução da feature. Cada inconsistência identificada é registrada com identificador único, documento e trecho de origem, descrição objetiva do problema, evidência que a fundamenta e recomendação de correção, sendo classificada segundo os seguintes níveis de severidade: CRITICAL — impede a execução da feature ou compromete requisito obrigatório; HIGH — gera risco relevante de retrabalho ou de implementação divergente do especificado; MEDIUM — afeta a clareza, a completude ou a rastreabilidade, sem bloquear a execução; LOW — ajuste de forma, padronização ou melhoria de redação. O relatório final apresenta o resumo quantitativo das ocorrências por severidade, a lista detalhada das inconsistências ordenada por severidade e a conclusão sobre a aptidão da feature para prosseguir no ciclo. Esta skill JAMAIS altera, cria ou remove conteúdo dos artefatos analisados; as correções recomendadas devem ser aplicadas pelo responsável, fora do escopo desta auditoria. Deve ser utilizada quando o usuário informar os comandos "/solucao-auditoria" ou "solucao-auditoria", ou solicitar a verificação cruzada entre os três documentos da feature ativa. Constitui etapa opcional do ciclo forward.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -45,8 +45,8 @@ Verifique cada par de artefatos quanto a:
    2.2. Identificadores citados existem (RF-12 referenciado no roadmap precisa existir no requisitos)
    2.3. Contratos descritos em `interfaces/` aparecem no roadmap
 3. Coerência com o legado
-   3.1. Decisões do roadmap não contradizem regras 🟢 do `_solucao_sdd/domain.md`
-   3.2. Componentes do `_solucao_sdd/architecture.md` citados existem mesmo
+   3.1. Decisões do roadmap não contradizem regras 🟢 do `_solucao_sdd/dominio.md`
+   3.2. Componentes do `_solucao_sdd/arquitetura.md` citados existem mesmo
 4. Sanidade do actions
    4.1. Dependências apontam para IDs existentes
    4.2. Tarefas marcadas `[//]` não compartilham arquivo alvo

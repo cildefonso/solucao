@@ -21,6 +21,8 @@
 
 Pricing y Translators usan comandos especializados: `/solucao-perfil-precificacao`, `/solucao-fins-precificacao`, `/solucao-estimativa-preco` y `/solucao-n8n`.
 
+El Team Corporate Stack (Angular, Quarkus, Postman, pantallas a partir de imágenes y auditoría de seguridad de código) se invoca directamente: por ejemplo `/solucao-frontend-angular-atual`, `/solucao-microservice-quarkus` o `/solucao-auditoria-codigo`. Ver [Corporate Stack](../corporate/index.md).
+
 ---
 
 ## Orquestadores y agentes del Core

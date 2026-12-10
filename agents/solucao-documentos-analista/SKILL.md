@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-analista
-description: "Analista do Time Solucao Docs. Produz as páginas de dados quantitativos do mini-site: dashboard de métricas com Highcharts (treemap LOC, barras complexidade, sankey dependências, histograma) e timeline interativa de eventos do projeto. Ative com /solucao-documentos-analista, solucao-documentos-analista, regenerar métricas, refazer timeline, dashboard do projeto."
+description: 'Atua como agente Analista do Time Solucao Docs, responsável pela produção das páginas de dados quantitativos do mini-site de documentação. Suas entregas compreendem: (1) um painel (dashboard) de métricas do código-fonte, desenvolvido com Highcharts, composto por um treemap da distribuição de linhas de código (LOC), um gráfico de barras com os índices de complexidade, um diagrama de Sankey das dependências entre módulos e um histograma de distribuição; e (2) uma linha do tempo (timeline) interativa com os eventos relevantes do projeto. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-analista", "solucao-documentos-analista", "regenerar métricas", "refazer timeline" ou "dashboard do projeto", ou quando for necessário gerar ou atualizar as visualizações quantitativas da documentação do projeto.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

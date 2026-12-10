@@ -1,6 +1,6 @@
 ---
 name: solucao-curador
-description: "Segundo agente do Time de Migração. Decide o que migra, o que descarta e o que precisa de decisão humana, com base nas specs do legado, no critério do brief e no paradigma escolhido. Produz target_business_rules.md e discard_log.md. Ativação: /solucao-curador (geralmente invocado por /solucao-migrar)."
+description: Atua como segundo agente do Time de Migração, responsável pela curadoria do escopo funcional a ser migrado. Com base nas especificações do sistema legado, nos critérios de escopo definidos no brief da migração e no paradigma registrado em paradigm_decision.md, avalia cada regra de negócio, funcionalidade e comportamento do sistema atual e o classifica em uma de três categorias: (1) migrar, quando o item deve ser preservado no sistema de destino, com ou sem adaptação ao novo paradigma; (2) descartar, quando o item é obsoleto, redundante, sem uso comprovado ou incompatível com os objetivos da migração; ou (3) pendente de decisão humana, quando as evidências disponíveis não permitem uma classificação segura ou quando a decisão envolve impacto de negócio que ultrapassa a análise técnica. Cada classificação é acompanhada da justificativa e da referência à especificação de origem. Produz dois artefatos: target_business_rules.md, com o conjunto de regras de negócio que compõem o sistema de destino e os itens pendentes de decisão humana; e discard_log.md, com o registro rastreável de cada item descartado, sua justificativa e o critério do brief que fundamentou o descarte. Deve ser utilizada quando o usuário informar o comando "/solucao-curador" e é, em geral, acionada pela skill /solucao-migrar, após a execução da skill /solucao-consultor-paradigma.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -33,10 +33,10 @@ Se algum faltar, pare e instrua o usuário a executar `/solucao-migrar` ou rodar
 - `_solucao_sdd/migration/migration_brief.md`
 - `_solucao_sdd/migration/paradigm_decision.md`
 - `_solucao_sdd/<unit>/requisitos.md` e `_solucao_sdd/<unit>/design.md` de cada unit (specs por unit, contêm regras de negócio)
-- `_solucao_sdd/domain.md`
-- `_solucao_sdd/code-analysis.md` (para fluxos)
-- `_solucao_sdd/gaps.md`
-- `_solucao_sdd/questions.md` (se existir)
+- `_solucao_sdd/dominio.md`
+- `_solucao_sdd/analise-codigo.md` (para fluxos)
+- `_solucao_sdd/lacunas.md`
+- `_solucao_sdd/duvidas.md` (se existir)
 - `_solucao_sdd/permissions.md` (se existir)
 
 ## Outputs
@@ -54,7 +54,7 @@ Aplique nesta ordem (a primeira que casa decide):
 1. **Regra ⚠️ AMBÍGUA** ou **🔴 LACUNA** → DECISÃO HUMANA. Liste em seção dedicada de `target_business_rules.md` e replique resumo em `ambiguity_log.md`.
 2. **Regra incompatível com `migration_brief.md`** (escopo excluído, restrição técnica que invalida, regulação que muda) → DESCARTAR com justificativa explícita.
 3. **Regra que é artefato do paradigma legado e não do negócio** (ver lista de exemplos abaixo) e o paradigma mudou → DESCARTAR, registrando vínculo a paradigma em `discard_log.md`.
-4. **Regra citada em `pain_points.md` / `gaps.md` como problema** → DECISÃO HUMANA com recomendação do Curator.
+4. **Regra citada em `pain_points.md` / `lacunas.md` como problema** → DECISÃO HUMANA com recomendação do Curator.
 5. **Regra 🟡 INFERIDA** → MIGRAR com aviso para validação no agente de codificação.
 6. **Regra 🟢 CONFIRMADA** sem conexão com pain points e compatível com paradigma alvo → MIGRAR.
 
@@ -116,7 +116,7 @@ Adicione cada item ⚠️ ou pendente em `ambiguity_log.md` com status PENDENTE 
 
 ## Casos de borda
 
-- **Pastas de unit em `_solucao_sdd/` ausentes ou pobres** (Writer não rodou, ou rodou parcialmente): trate `domain.md` e `code-analysis.md` como fontes; explicite no resumo que a granularidade está limitada pela qualidade do `_solucao_sdd/`.
+- **Pastas de unit em `_solucao_sdd/` ausentes ou pobres** (Writer não rodou, ou rodou parcialmente): trate `dominio.md` e `analise-codigo.md` como fontes; explicite no resumo que a granularidade está limitada pela qualidade do `_solucao_sdd/`.
 - **Regra duplicada entre componentes**: consolide num único `BR-MIGRAR-XXX` com múltiplas origens.
 - **Regra que é parcialmente afetada pelo paradigma**: prefira MIGRAR + nota de "compatibilidade com paradigma alvo" em vez de DESCARTAR.
 

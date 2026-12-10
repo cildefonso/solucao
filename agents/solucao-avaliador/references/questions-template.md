@@ -1,4 +1,4 @@
-# Template — _solucao_sdd/questions.md
+# Template — _solucao_sdd/duvidas.md
 
 Este arquivo é gerado pelo Revisor e preenchido pelo usuário.
 
@@ -38,7 +38,7 @@ Após receber aviso do usuário:
    - Reclassifique o item conforme a resposta (🔴→🟢 ou 🔴→🟡)
    - Marque a pergunta como `✅ Respondida` acima do campo Resposta
 3. Para perguntas sem resposta: mantenha como 🔴 no relatório final
-4. Atualize `confidence-report.md` com os novos percentuais
+4. Atualize `relatorio-confianca.md` com os novos percentuais
 
 ---
 

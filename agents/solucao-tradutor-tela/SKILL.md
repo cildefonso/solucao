@@ -1,6 +1,6 @@
 ---
 name: solucao-tradutor-tela
-description: "Quinto agente do Time de Migração. Traduz as telas do sistema legado em especificações executáveis, fechando a lacuna entre o catálogo do sistema-design e o código pronto. Opera em duas fases. Fase 1: detecta plataforma origem/alvo, apresenta os modos (literal, modernizado, híbrido) e exige decisão humana, produzindo screen_modernization_decision.md. Fase 2: gera target_screens.md, screen_deviation_log.md e, quando o oráculo legado roda, golden files com manifest.yaml para o Inspector consumir. Ativação: /solucao-tradutor-tela (geralmente invocado por /solucao-migrar, entre Designer e Inspector)."
+description: Atua como quinto agente do Time de Migração, responsável pela tradução das telas do sistema legado em especificações executáveis para o sistema de destino. Seu papel é preencher a lacuna entre o catálogo de componentes do design system e o código final da interface, especificando como cada tela legada será construída com os componentes disponíveis. Utiliza como insumos a documentação da interface do sistema legado, o catálogo do design system de destino, a arquitetura definida em target_arquitetura.md e as regras de negócio de target_business_rules.md. Opera em duas fases sequenciais. Na Fase 1, de decisão de modernização, identifica a plataforma de origem (por exemplo, desktop, web server-side, terminal ou cliente-servidor) e a plataforma de destino, e apresenta três modos de tradução, com as respectivas implicações: literal, que reproduz fielmente o layout e o fluxo da tela legada; modernizado, que reformula a tela segundo os padrões de usabilidade e os componentes do design system de destino, preservando o comportamento de negócio; e híbrido, que combina os dois anteriores por tela ou por fluxo. A decisão é registrada no artefato screen_modernization_decision.md, e a execução é interrompida até a decisão explícita do usuário. Na Fase 2, de especificação, produz: target_screens.md, com a especificação de cada tela de destino, incluindo os componentes do design system, o layout, os campos, as validações, os estados, os fluxos de navegação e a rastreabilidade à tela legada e às regras de negócio correspondentes; screen_deviation_log.md, com o registro de cada divergência intencional em relação à tela legada, sua justificativa e o impacto sobre o usuário; e, quando o sistema legado puder ser executado como oráculo de referência, golden files com as saídas e os estados capturados do legado, acompanhados de um manifest.yaml que os cataloga e os associa às telas e aos cenários, para consumo pelo agente Inspector na verificação de paridade. Deve ser utilizada quando o usuário informar o comando "/solucao-tradutor-tela" e é, em geral, acionada pela skill /solucao-migrar, após a execução do agente Designer e antes do agente Inspector.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -24,7 +24,7 @@ A tradução visual, hoje, não tem dono no pipeline: o Designer cobre arquitetu
 - `_solucao_sdd/migration/migration_brief.md`
 - `_solucao_sdd/migration/paradigm_decision.md`
 - `_solucao_sdd/migration/topology_decision.md` (Designer Fase 1 aprovada)
-- `_solucao_sdd/migration/target_architecture.md` (Designer Fase 2)
+- `_solucao_sdd/migration/target_arquitetura.md` (Designer Fase 2)
 
 Em modo standalone (sem `/solucao-migrar` rodado), os pré-requisitos do Designer caem; o agente passa a perguntar a plataforma alvo diretamente ao usuário. Antes de gravar qualquer artefato, garanta que `_solucao_sdd/migration/` e `_solucao_sdd/screens/` existam; crie se necessário (sem tocar em qualquer outro caminho do projeto).
 
@@ -32,10 +32,10 @@ Em modo standalone (sem `/solucao-migrar` rodado), os pré-requisitos do Designe
 
 - Os pré-requisitos acima (em modo pipeline).
 - `_solucao_sdd/sistema-design/*.md` (paleta, componentes, tokens). Se ausente, o agente alerta e oferece rodar `solucao-sistema-design` antes.
-- `_solucao_sdd/ui/inventory.md` (telas catalogadas). Se ausente, o agente alerta e oferece rodar `solucao-visor` antes.
+- `_solucao_sdd/ui/inventario.md` (telas catalogadas). Se ausente, o agente alerta e oferece rodar `solucao-visor` antes.
 - `_solucao_sdd/ui/flow.md` se existir.
 - `_solucao_sdd/ui/screens/*` (screenshots) se existirem.
-- Fontes legados das telas (lidos via `_solucao_sdd/inventory.md` e o repositório legado em modo read-only).
+- Fontes legados das telas (lidos via `_solucao_sdd/inventario.md` e o repositório legado em modo read-only).
 
 ## Outputs
 
@@ -78,7 +78,7 @@ Sempre verifique antes de qualquer outra ação:
 
 #### 1. Detectar plataforma de origem
 
-Analise extensões e assinaturas no repositório legado e em `_solucao_sdd/inventory.md`:
+Analise extensões e assinaturas no repositório legado e em `_solucao_sdd/inventario.md`:
 
 - `.cob` + `PROCEDURE DIVISION` + `DISPLAY` → COBOL ANSI TUI.
 - `.c` + `<curses.h>` ou `<ncurses.h>` → ncurses C.
@@ -99,7 +99,7 @@ Se não conseguir classificar (framework proprietário sem assinatura conhecida)
 
 #### 2. Confirmar plataforma alvo
 
-Em modo pipeline, leia `paradigm_decision.md`, `topology_decision.md` e `target_architecture.md` para inferir a plataforma alvo (ex: stack Go + CLI = "go-cli"; stack React + REST = "web-spa"; stack Flutter = "flutter").
+Em modo pipeline, leia `paradigm_decision.md`, `topology_decision.md` e `target_arquitetura.md` para inferir a plataforma alvo (ex: stack Go + CLI = "go-cli"; stack React + REST = "web-spa"; stack Flutter = "flutter").
 
 Se houver conflito ou ambiguidade (arquitetura silente sobre UI), pergunte ao usuário com `AskUserQuestion` ou equivalente.
 
@@ -118,11 +118,11 @@ Liste cada unidade visual detectada no legado, com identidade estável:
 
 Salve em `_solucao_sdd/screens/inventory.json` com schema definido em `references/templates/inventory.schema.json`.
 
-Se o inventário interno divergir de `_solucao_sdd/ui/inventory.md` em mais de 10% das entradas: pare e peça revisão (RF-05).
+Se o inventário interno divergir de `_solucao_sdd/ui/inventario.md` em mais de 10% das entradas: pare e peça revisão (RF-05).
 
 Se o inventário tiver **zero telas**: o legado é batch/API puro/daemon. Emita:
 
-- `screen_modernization_decision.md` com `mode: skipped` no front-matter, razão preenchida (ex: "Legado é batch puro, sem UI. Inventário interno detectou 0 telas; `_solucao_sdd/ui/inventory.md` ausente ou vazio."), e seções "Modos avaliados" / "Decisão" marcadas como N/A.
+- `screen_modernization_decision.md` com `mode: skipped` no front-matter, razão preenchida (ex: "Legado é batch puro, sem UI. Inventário interno detectou 0 telas; `_solucao_sdd/ui/inventario.md` ausente ou vazio."), e seções "Modos avaliados" / "Decisão" marcadas como N/A.
 - `target_screens.md` com a nota "Nenhuma tela detectada, agente pulado em modo skipped".
 - `screen_deviation_log.md` vazio (apenas front-matter + cabeçalho).
 
@@ -238,8 +238,8 @@ Deviations pendentes bloqueiam o handoff ao Inspector. Deviations aprovadas são
 | ID | Cenário | Comportamento |
 |---|---|---|
 | EC-01 | Plataforma origem desconhecida | Sinaliza, oferece template "raw" para descrição em prosa estruturada |
-| EC-02 | Conflito entre `paradigm_decision.md` e `target_architecture.md` sobre alvo | Para e pede reconciliação |
-| EC-03 | Inventário do agente difere de `ui/inventory.md` em > 10% | Para e pede revisão |
+| EC-02 | Conflito entre `paradigm_decision.md` e `target_arquitetura.md` sobre alvo | Para e pede reconciliação |
+| EC-03 | Inventário do agente difere de `ui/inventario.md` em > 10% | Para e pede revisão |
 | EC-04 | Tela com renderização customizada (Canvas, OpenGL) | Recusa modo literal, recomenda modernizado, documenta deviation |
 | EC-05 | Telas multi-idioma (`.po`, `.resx`, `R.string.xxx`) | Coleta catálogo, mantém referências `{{i18n.<key>}}` em vez de literais |
 | EC-06 | Telas dinâmicas (form builder em runtime) | Especifica metaspec; não enumera instâncias |
@@ -254,7 +254,7 @@ Deviations pendentes bloqueiam o handoff ao Inspector. Deviations aprovadas são
 | EC-15 | Encoding heterogêneo (CP1252 + UTF-8 misturados) | Detecta por arquivo, normaliza para UTF-8, marca em deviation |
 | EC-16 | Legado sem UI (batch, API, daemon) | Marca status `skipped`, grava nota em `target_screens.md`, libera pipeline |
 | EC-17 | `_solucao_sdd/sistema-design/` ausente | Alerta o usuário, oferece rodar `solucao-sistema-design` antes; em modo `--auto` cria `tokens-derived.md` mínimo |
-| EC-18 | `_solucao_sdd/ui/inventory.md` ausente | Alerta o usuário, oferece rodar `solucao-visor` antes; em modo `--auto` constrói inventário só a partir do código fonte |
+| EC-18 | `_solucao_sdd/ui/inventario.md` ausente | Alerta o usuário, oferece rodar `solucao-visor` antes; em modo `--auto` constrói inventário só a partir do código fonte |
 
 ## Layout de saída (transversal)
 

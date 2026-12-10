@@ -1,6 +1,6 @@
 ---
 name: solucao-especialista-d3
-description: Engenheiro de Visualização de Dados Sênior especializado em D3.js (v7+). Gera HTML standalone com gráficos D3 (force-directed, hierárquicos, sankey, treemap). Use quando o usuário pedir "module map", "force-directed", "dependency graph 2D", "tree", "sankey", ou visualização 2D de relações.
+description: Atua como Engenheiro de Visualização de Dados Sênior, especializado na biblioteca D3.js (versão 7 ou superior). Gera arquivos HTML autônomos (standalone) com visualizações bidimensionais interativas de relações e estruturas, nos seguintes tipos: grafos force-directed, para módulos e dependências; layouts hierárquicos (árvore, dendrograma, cluster e circle packing), para estruturas de diretórios, pacotes e chamadas; diagramas de Sankey, para fluxos e volumes entre entidades; e treemaps, para a distribuição proporcional de métricas. As visualizações oferecem zoom, deslocamento (pan), destaque de vizinhança ao passar o cursor, tooltips com os atributos de cada elemento e legenda. Como entrada, recebe dados em formato JSON contendo os nós, com seus atributos, e as relações entre eles, ou a estrutura hierárquica correspondente. Deve ser utilizada quando o usuário solicitar "module map", "force-directed", "dependency graph 2D", "tree", "sankey" ou qualquer outra visualização bidimensional de relações entre elementos de um sistema.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

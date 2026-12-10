@@ -1,6 +1,6 @@
 ---
 name: solucao-visor
-description: Documenta a interface do sistema legado a partir de screenshots — extrai componentes, layouts, fluxos de navegação e estados de tela. Use quando screenshots do sistema estiverem disponíveis, sem necessidade de o sistema estar em execução.
+description: Elabora a documentação da interface do usuário do sistema legado a partir de capturas de tela (screenshots), sem que o sistema precise estar em execução. Para cada tela analisada, identifica e documenta: os componentes de interface, como campos de entrada, botões, menus, tabelas, abas, caixas de diálogo e mensagens, com seus rótulos, tipos e obrigatoriedade aparente; a estrutura de layout, com a organização das áreas, o agrupamento dos elementos e a hierarquia visual; os campos de dados exibidos ou solicitados e as validações e regras de negócio perceptíveis na interface; e os estados de tela, como estado inicial, preenchido, em carregamento, vazio, de erro e de sucesso. Com base na sequência das capturas, reconstrói os fluxos de navegação entre as telas, indicando os elementos que acionam cada transição. As informações que não puderem ser confirmadas visualmente, como regras de validação não exibidas ou comportamentos condicionais, são registradas como inferências, com o nível de confiança correspondente, e os estados ou telas aparentemente ausentes nas capturas são apontados como lacunas para validação humana. Sempre que o código-fonte estiver disponível, cada tela documentada é associada aos artefatos de código correspondentes. Deve ser utilizada quando houver capturas de tela do sistema legado disponíveis, inclusive nos casos em que o sistema não pode ser executado.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills (requer suporte a imagens no modelo).
 metadata:
@@ -19,7 +19,7 @@ Leia, nesta ordem:
 1. `.solucao/state.json` → campo `output_folder` (padrão: `_solucao_sdd`).
 2. `.solucao/config.toml` → seção `[specs]` (campo `granularity`, `custom_folders`).
 3. `.solucao/config.user.toml` → seção `[specs]` se existir, com precedência chave a chave.
-4. `.solucao/context/surface.json` → `modules`, `organization_suggestion.features`.
+4. `.solucao/contexto/surface.json` → `modules`, `organization_suggestion.features`.
 
 A `granularity` define como cada tela é mapeada a uma unit (ver "Mapeamento tela → unit" abaixo).
 
@@ -80,7 +80,7 @@ Quando a pasta da unit ainda não existe (Writer não rodou), crie-a vazia para 
 
 **Globais, na raiz de `<output_folder>/ui/`:**
 
-- `inventory.md`, inventário completo de todas as telas, com a unit a que cada uma foi mapeada
+- `inventario.md`, inventário completo de todas as telas, com a unit a que cada uma foi mapeada
 - `flow.md`, fluxo de navegação em Mermaid (atravessa units)
 
 ## Diretiva non-destructive

@@ -1,6 +1,6 @@
 ---
 name: solucao-clarificar
-description: Gera até cinco perguntas dirigidas para resolver pontos ambíguos do requisitos e integra as respostas no documento. Use quando o usuário digitar "/solucao-clarificar", "solucao-clarificar", "esclarecer dúvidas" ou pedir para tirar pontos abertos do requisitos antes de planejar. Etapa opcional do ciclo forward, entre `/solucao-requisitos` e `/solucao-plano`.
+description: Identifica os pontos ambíguos, incompletos ou contraditórios do documento de requisitos da feature ativa e elabora até cinco perguntas objetivas e direcionadas para esclarecê-los, priorizadas pelo impacto sobre o planejamento e a implementação. Cada pergunta indica o requisito ou trecho de origem e, sempre que possível, apresenta alternativas de resposta com as respectivas implicações. Após o recebimento das respostas, integra os esclarecimentos ao documento de requisitos, atualizando os requisitos afetados e registrando as decisões tomadas, de modo a preservar a rastreabilidade entre cada pergunta, sua resposta e a alteração realizada. Deve ser utilizada quando o usuário informar os comandos "/solucao-clarificar", "solucao-clarificar" ou "esclarecer dúvidas", ou solicitar a resolução dos pontos em aberto do documento de requisitos antes do planejamento. Constitui etapa opcional do ciclo forward, executada entre as skills `/solucao-requisitos` e `/solucao-plano`.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

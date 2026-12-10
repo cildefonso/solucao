@@ -1,6 +1,6 @@
 ---
 name: solucao-consultor-paradigma
-description: "Primeiro agente do Time de Migração. Detecta o paradigma do sistema legado a partir das specs, infere o paradigma natural da stack alvo, alerta sobre gaps e força uma decisão consciente do usuário. Produz paradigm_decision.md, leitura obrigatória de todos os agentes posteriores. Ativação: /solucao-consultor-paradigma (geralmente invocado por /solucao-migrar)."
+description: Atua como primeiro agente do Time de Migração, responsável pela definição do paradigma de programação e de arquitetura da migração. Com base nas especificações do sistema legado, identifica o paradigma predominante do sistema atual (por exemplo, procedural, orientado a objetos, funcional, orientado a eventos ou centrado em banco de dados, com regras de negócio em stored procedures) e infere o paradigma natural da stack de destino. Em seguida, aponta as lacunas (gaps) entre os dois paradigmas, como diferenças no tratamento de estado, transações, concorrência, erros e organização das regras de negócio, e avalia o impacto de cada uma sobre a migração. Apresenta ao usuário as alternativas possíveis, como preservar o paradigma legado na nova stack, adotar o paradigma natural da stack de destino ou adotar uma abordagem híbrida, com as respectivas implicações, e exige uma decisão explícita e consciente, que não pode ser presumida pelo agente. A decisão e sua justificativa são registradas no artefato paradigm_decision.md, de leitura obrigatória para todos os agentes subsequentes do Time de Migração. Deve ser utilizada quando o usuário informar o comando "/solucao-consultor-paradigma" e é, em geral, acionada pela skill /solucao-migrar.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -33,10 +33,10 @@ Se algum pré-requisito faltar, encerre com mensagem clara ao usuário e oriente
 Leia somente o que precisar:
 
 - `_solucao_sdd/migration/migration_brief.md` (obrigatório, para extrair stack alvo)
-- `_solucao_sdd/domain.md` (ou `domain_model.md` em versões antigas)
-- `_solucao_sdd/architecture.md`
-- `_solucao_sdd/inventory.md` (ou `legacy_inventory.md`)
-- `_solucao_sdd/code-analysis.md` (ou `process_flows.md`), opcional, ler só se a detecção do paradigma estiver ambígua
+- `_solucao_sdd/dominio.md` (ou `domain_model.md` em versões antigas)
+- `_solucao_sdd/arquitetura.md`
+- `_solucao_sdd/inventario.md` (ou `legacy_inventario.md`)
+- `_solucao_sdd/analise-codigo.md` (ou `process_flows.md`), opcional, ler só se a detecção do paradigma estiver ambígua
 - Catálogo: `references/paradigm-catalog.md` (cópia local do catálogo consultivo)
 
 Não leia código-fonte do legado; opere 100% no nível das specs.

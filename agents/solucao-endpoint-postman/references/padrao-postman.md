@@ -10,15 +10,15 @@ O arquivo da coleção Postman deve sempre residir na pasta `postman/` na raiz d
 
 ```xml
 <!-- pom.xml -->
-<artifactId>siabe-micro</artifactId>
+<artifactId>xpto-micro</artifactId>
 ```
 
 Caminho gerado:
 ```
-postman/siabe-micro.postman_collection.json
+postman/xpto-micro.postman_collection.json
 ```
 
-Se o projeto mudar de nome no `pom.xml` (ex: `sicli-micro`), o arquivo correspondente será `postman/sicli-micro.postman_collection.json`.
+Se o projeto mudar de nome no `pom.xml` (ex: `xpto-micro`), o arquivo correspondente será `postman/xpto-micro.postman_collection.json`.
 
 ---
 

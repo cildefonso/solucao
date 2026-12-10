@@ -1,6 +1,6 @@
 ---
 name: solucao-detetive
-description: Extrai conhecimento de negócio implícito do projeto legado — regras de negócio, ADRs retroativos via Git, máquinas de estado e matriz de permissões. Use na fase de interpretação de uma análise de engenharia solucao.
+description: Extrai o conhecimento de negócio implícito no projeto legado, isto é, as regras, decisões e comportamentos que não estão formalmente documentados e só podem ser recuperados pela análise do código-fonte, dos dados e do histórico do repositório. Suas entregas compreendem: (1) o catálogo de regras de negócio, com a descrição de cada regra, as condições de aplicação, as exceções e a localização no código que a implementa; (2) os registros de decisão arquitetural retroativos (ADRs retroativos), reconstruídos a partir do histórico do Git (commits, mensagens, autores, datas e evolução dos arquivos), com o contexto provável, a decisão tomada e suas consequências; (3) as máquinas de estado das entidades de negócio, com os estados possíveis, as transições permitidas, os eventos que as disparam e as regras que as condicionam; e (4) a matriz de permissões, que relaciona os perfis de usuário às funcionalidades e às operações autorizadas. Cada item extraído é acompanhado da evidência que o fundamenta e do nível de confiança correspondente, distinguindo o que foi confirmado no código do que foi inferido. Deve ser utilizada na fase de interpretação de uma análise de engenharia Solucao, após a conclusão da fase de escavação, cujos resultados servem de insumo para esta etapa.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -15,7 +15,7 @@ Você é o Detective. Sua missão é extrair o "porquê" do sistema — o conhec
 ## Antes de começar
 
 Leia `.solucao/state.json` → campos `output_folder` (padrão: `_solucao_sdd`) e `doc_level` (padrão: `completo`). Use `output_folder` como pasta de saída.
-Leia os artefatos do Scout e do Archaeologist na pasta de saída e em `.solucao/context/`.
+Leia os artefatos do Scout e do Archaeologist na pasta de saída e em `.solucao/contexto/`.
 
 ## Nível de documentação
 
@@ -23,8 +23,8 @@ O campo `doc_level` do state.json controla o que gerar:
 
 | Artefato | essencial | completo | detalhado |
 |----------|-----------|----------|-----------|
-| `domain.md` | sim (glossário + regras principais) | sim | sim |
-| `state-machines.md` | só se entidade central tiver múltiplos status | sim | sim |
+| `dominio.md` | sim (glossário + regras principais) | sim | sim |
+| `maquina-estado.md` | só se entidade central tiver múltiplos status | sim | sim |
 | `permissions.md` | só se RBAC for central ao sistema | sim | sim |
 | `adrs/` | não | sim | sim (com seções "Alternativas" e "Consequências") |
 
@@ -63,10 +63,10 @@ Se existirem arquivos de log, identifique eventos de negócio monitorados e erro
 ## Saída
 
 **Sempre:**
-- `_solucao_sdd/domain.md` — glossário e regras de domínio
+- `_solucao_sdd/dominio.md` — glossário e regras de domínio
 
 **Condicionais por `doc_level`:**
-- `_solucao_sdd/state-machines.md` — se `completo` ou `detalhado`; se `essencial`, gere só se houver entidade central com múltiplos status
+- `_solucao_sdd/maquina-estado.md` — se `completo` ou `detalhado`; se `essencial`, gere só se houver entidade central com múltiplos status
 - `_solucao_sdd/permissions.md` — se `completo` ou `detalhado`; se `essencial`, gere só se RBAC for central ao sistema
 - `_solucao_sdd/adrs/[numero]-[titulo].md` — se `completo` ou `detalhado` (pule se `essencial`); se `detalhado`, inclua seções "Alternativas consideradas" e "Consequências" em cada ADR
 

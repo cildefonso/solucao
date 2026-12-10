@@ -1,10 +1,10 @@
 # Agentes
 
-Solucao coordina **8 Teams especializados** de agentes. Cada agente hace una cosa y la hace bien; cada Team agrupa a los agentes en torno a una fase del trabajo.
+Solucao coordina **9 Teams especializados** de agentes. Cada agente hace una cosa y la hace bien; cada Team agrupa a los agentes en torno a una fase del trabajo.
 
 ---
 
-## Los 8 Teams
+## Los 9 Teams
 
 | Team | Función | En el instalador |
 |------|---------|------------------|
@@ -15,6 +15,7 @@ Solucao coordina **8 Teams especializados** de agentes. Cada agente hace una cos
 | **Pricing and Size Agents** | Estiman esfuerzo, tamaño y precio sobre las specs. Ver [Pricing](../pricing/index.md). | Marcado por defecto |
 | **Documentation Team** | Renderiza el conocimiento extraído como mini-sitio HTML autocontenido. Ver [Equipo de Documentación](../documentation/index.md). | Marcado por defecto |
 | **Bug Agents** | Rastrea, debate y corrige defectos con trazabilidad causal hasta las specs. Ver [Bug Agents](../bugs/index.md). | Siempre instalado |
+| **Corporate Stack** | Crean, evolucionan y migran aplicaciones en la stack corporativa: frontend Angular, microservicios Java Quarkus, contratos Postman, pantallas a partir de imágenes y auditoría de seguridad de código. Ver [Corporate Stack](../corporate/index.md). | Marcado por defecto |
 | **Translators N8N->Specs->Python** | Adaptadores que transforman artefactos estructurados (p. ej. un workflow N8N) en specs. Ver [N8N Translator](n8n.md). | Desmarcado |
 
 Las tablas siguientes detallan los agentes que componen el Team **Solucao Agents Core**.

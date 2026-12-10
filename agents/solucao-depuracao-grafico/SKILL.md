@@ -1,6 +1,6 @@
 ---
 name: solucao-depuracao-grafico
-description: Gerador de views do Time Solucao Bugs. Varre os bug.md (source of truth), valida invariantes e regenera as projeções: índice por status/phase, catálogo compacto, matriz esparsa de relações BUG↔BUG, grafo mermaid com clusters e impact score, e a matriz de rastreabilidade BUG↔SPEC nas duas pontas (incluindo o espelho em `_solucao_sdd/traceability/bugs.md`). Use quando o usuário digitar "/solucao-depuracao-grafico", "solucao-depuracao-grafico", "panorama dos bugs", "grafo de bugs", "regenerar índice de bugs" ou pedir a matriz de rastreabilidade de bugs.
+description: 'Gerador de views do Time Solucao Bugs. Varre os bug.md (source of truth), valida invariantes e regenera as projeções: índice por status/phase, catálogo compacto, matriz esparsa de relações BUG↔BUG, grafo mermaid com clusters e impact score, e a matriz de rastreabilidade BUG↔SPEC nas duas pontas (incluindo o espelho em `_solucao_sdd/traceability/bugs.md`). Use quando o usuário digitar "/solucao-depuracao-grafico", "solucao-depuracao-grafico", "panorama dos bugs", "grafo de bugs", "regenerar índice de bugs" ou pedir a matriz de rastreabilidade de bugs.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -70,7 +70,7 @@ Matriz BUG ↔ SPEC pela `traceability.specs`: linhas por seção de spec, colun
 
 ## Etapa 3: espelho do lado da spec
 
-Gere `_solucao_sdd/traceability/bugs.md` (crie a pasta `traceability/` se não existir):
+Gere `_solucao_sdd/traceability/bugs.md` (crie a pasta `traceability/` se não existir; Windows PowerShell: `New-Item -ItemType Directory -Force -Path '_solucao_sdd\traceability'`; Windows cmd: `mkdir "_solucao_sdd\traceability"`; macOS e Linux: `mkdir -p '_solucao_sdd/traceability'`):
 
 1. Cabeçalho GENERATED
 2. Uma seção por artefato de spec, listando os bugs que a atingem: `- <ID> (status/resolution_kind, priority): título`, com o caminho da pasta do bug

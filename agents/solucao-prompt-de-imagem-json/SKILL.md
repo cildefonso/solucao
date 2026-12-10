@@ -8,14 +8,7 @@ metadata:
   framework: solucao
   team: shared-skills
   role: image-prompt-builder
-description: >
-  Cria prompts JSON estruturados para geração de imagens de alta qualidade com estética
-  luxuosa e cinematográfica. Use esta skill sempre que o usuário quiser gerar um prompt
-  de imagem, criar uma foto de produto, montar um prompt para IA de imagem, fotografar
-  produto virtualmente, criar imagem de comida, bebida, cosmético, joia, moda ou qualquer
-  item visual. Também deve ser ativada quando o usuário mencionar: "prompt para imagem",
-  "gerar imagem de produto", "foto de produto com IA", "prompt para Midjourney/DALL-E/Flux",
-  "fotografar produto", ou pedir para "montar um prompt JSON de imagem".
+description: Elabora prompts estruturados em formato JSON para a geração de imagens de alta qualidade por ferramentas de inteligência artificial, com estética luxuosa e cinematográfica. Cada prompt descreve, de forma organizada e parametrizável, os elementos que determinam o resultado visual: o objeto ou produto principal e seus atributos (material, textura, cor e acabamento); a composição e o enquadramento; o cenário e os elementos de apoio; a iluminação (tipo, direção, intensidade e temperatura de cor); os parâmetros fotográficos simulados, como câmera, lente, distância focal, abertura e profundidade de campo; a paleta de cores e a atmosfera; o estilo visual e as referências estéticas; a proporção da imagem (aspect ratio); e os elementos a evitar (negative prompt). Sempre que a ferramenta de destino for informada, como Midjourney, DALL-E ou Flux, os parâmetros são adaptados às suas convenções, e é fornecida também a versão do prompt em texto corrido, para ferramentas que não interpretam JSON diretamente. Aplica-se à fotografia virtual de produtos e a imagens de alimentos, bebidas, cosméticos, joias, moda e demais itens visuais. Deve ser utilizada sempre que o usuário desejar gerar um prompt de imagem, criar uma foto de produto, elaborar um prompt para ferramenta de geração de imagens por IA ou fotografar um produto virtualmente. Deve ser acionada também quando o usuário mencionar as expressões "prompt para imagem", "gerar imagem de produto", "foto de produto com IA", "prompt para Midjourney/DALL-E/Flux" ou "fotografar produto", ou solicitar que se "monte um prompt JSON de imagem".
 ---
 
 # Image Prompt Builder

@@ -1,6 +1,6 @@
 # Paletas por Estilo Visual
 
-Tabela das paletas usadas pelo selo, derivadas do estilo visual escolhido pelo usuário do `/solucao-documentation`.
+Tabela das paletas usadas pelo selo, derivadas do estilo visual escolhido pelo usuário do `/solucao-documentos`.
 
 Cada paleta tem 4 campos:
 

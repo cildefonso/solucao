@@ -1,13 +1,18 @@
 ---
 name: solucao-incremental-quarkus-microservice
-description: 'Adiciona novas funcionalidades incrementais a um microsserviço Java Quarkus corporativo existente (criado previamente pela skill solucao-quarkus-microservice). Identifica automaticamente a estrutura e pacotes do projeto atual, coleta os requisitos da nova funcionalidade, cria as classes em camadas (DTO, Model, DAO, Service, Resource com test seam), implementa testes unitários/integrados com 100% de cobertura, atualiza a coleção Postman e valida com build e reinicialização local.'
+description: Implementa novas funcionalidades, de forma incremental, em um microsserviço Java Quarkus corporativo existente, criado previamente pela skill solucao-microservice-quarkus. A execução compreende as seguintes etapas: (1) análise do projeto atual, com a identificação automática da estrutura de diretórios, dos pacotes, das convenções de nomenclatura e dos padrões já adotados, que passam a ser seguidos pela nova implementação; (2) levantamento dos requisitos da nova funcionalidade junto ao usuário, incluindo as regras de negócio, os dados envolvidos, as operações expostas e os critérios de aceite; (3) criação das classes na arquitetura em camadas do projeto: DTO, para os contratos de entrada e saída da API; Model, para as entidades de domínio e persistência; DAO, para o acesso a dados; Service, para as regras de negócio; e Resource, para a exposição dos endpoints REST, com ponto de substituição para testes (test seam), que permite isolar as dependências externas durante a execução dos testes; (4) implementação dos testes unitários e de integração, com cobertura de 100% do código criado; (5) atualização da coleção Postman do microsserviço com os novos endpoints; e (6) validação da entrega por meio do build do projeto, da execução completa dos testes e da reinicialização local da aplicação, com a verificação de sua disponibilidade. A implementação preserva o funcionamento das funcionalidades existentes, e qualquer falha nos testes já existentes interrompe a entrega até sua correção. Deve ser utilizada quando o usuário solicitar a inclusão de nova funcionalidade, endpoint ou regra de negócio em um microsserviço Quarkus criado pela skill solucao-microservice-quarkus; para a criação de um novo microsserviço, deve-se utilizar a própria skill solucao-microservice-quarkus.
 argument-hint: 'Descrição da nova funcionalidade (ex: consulta de benefícios, cadastro de proposta, cancelamento de contrato)'
 user-invocable: true
 ---
 
+
 # Desenvolvimento Incremental de Novas Funcionalidades em Microsserviços Quarkus
 
 Esta skill guia e executa o desenvolvimento de **novas funcionalidades** de forma incremental em projetos de microsserviços Java com Quarkus criados a partir do padrão arquitetural de referência do **`solucao-quarkus-microservice`**.
+
+## Logging obrigatório
+
+Toda classe com método explicitamente declarado deve importar `utils.Constantes`, declarar seu próprio logger SLF4J e `NOMECLASSE`, e iniciar cada método não construtor com a captura dinâmica de `nomeMetodo` e `logger.info(Constantes.INFO_CLASSE_METODO, NOMECLASSE, nomeMetodo)`. Crie ou reutilize `Constantes.INFO_CLASSE_METODO = "{} - {}"`. Não instrumente construtores, `record`, `enum`, DTOs imutáveis ou accessors gerados pelo compilador.
 
 ---
 
@@ -28,8 +33,8 @@ Esta skill guia e executa o desenvolvimento de **novas funcionalidades** de form
 Antes de criar qualquer arquivo, o agente **DEVE INSPECIONAR** o workspace atual para descobrir as convenções adotadas:
 
 1. **Leitura do `pom.xml`**:
-   - Identificar o `groupId` (ex: `br.com.imac.siabe` ou `br.com.imac.<projeto>`).
-   - Identificar o `artifactId` (ex: `siabe-micro` ou `<projeto>-micro`).
+   - Identificar o `groupId` (ex: `br.com.imac.xpto` ou `br.com.imac.<projeto>`).
+   - Identificar o `artifactId` (ex: `xpto-micro` ou `<projeto>-micro`).
    - Identificar a versão do Java configurada em `<maven.compiler.release>` (ex: `21`, `24`, `17`).
    - Identificar dependências e extensões Quarkus presentes (OIDC, Panache, DB2, OpenAPI, etc.).
 
@@ -46,22 +51,37 @@ Antes de criar qualquer arquivo, o agente **DEVE INSPECIONAR** o workspace atual
 
 ## 2. Fase 2: Coleta Interativa dos Requisitos da Funcionalidade
 
-Se o usuário forneceu apenas uma instrução genérica (ex: *"Crie uma nova funcionalidade"* ou *"Adicione a consulta de cliente"*), o agente **DEVE PERGUNTAR** (via `vscode_askQuestions` ou diretamente no chat):
+Antes de criar ou alterar qualquer arquivo da funcionalidade, o agente **DEVE SOLICITAR** (via `vscode_askQuestions` ou diretamente no chat) as informações abaixo. As perguntas dos itens 1 a 4 são obrigatórias; a resposta só é obrigatória para os itens 1 e 2:
 
 1. **Nome do Domínio / Recurso**: (Ex.: `Beneficiario`, `Contrato`, `Proposta`, `Pagamento`).
-2. **Tipo de Operação**:
+2. **Path Completo da Documentação de Referência**: caminho **absoluto** (ex.: `C:\caminho\completo\_sdd\<Funcionalidade>`) da pasta ou arquivo que contém requisitos, DDL, contratos de API, telas, exemplos de payload ou demais artefatos que orientam a funcionalidade.
+   - O agente **NÃO DEVE** procurar, inferir ou presumir a localização da documentação; deve sempre pedir o path completo ao usuário.
+   - Se o usuário responder de forma genérica (ex.: *"leia a documentação"*) ou informar um caminho relativo/incompleto, o agente deve solicitar novamente o path absoluto.
+   - O agente deve validar que o caminho existe e ler os documentos relevantes antes de implementar.
+3. **Path Completo da DDL do Banco** (pergunta obrigatória, resposta opcional): caminho **absoluto** do arquivo ou pasta com a DDL (ex.: `C:\caminho\completo\_sdd\database\<BANCO>.ddl`).
+   - O agente **DEVE SEMPRE PERGUNTAR**, mesmo que a documentação de referência já cite tabelas ou colunas.
+   - O usuário **PODE** deixar em branco ou pular; nesse caso, o agente prossegue usando a documentação de referência (dicionário de dados) e informa no resumo final que nomes, tipos, tamanhos, nulidade e chaves não foram conferidos contra a DDL.
+   - Se informado, o agente deve validar que o caminho existe (pedindo novamente se for relativo/inválido) e conferir, para cada tabela/view usada, nomes de colunas, tipos, tamanhos, nulidade e chave primária, ajustando DAO, validações e valores padrão de INSERT/UPDATE (colunas `NOT NULL`).
+4. **Pasta do Frontend** (pergunta obrigatória, resposta opcional): caminho da pasta do frontend relacionado à funcionalidade.
+  - O agente **DEVE SEMPRE PERGUNTAR**, mesmo que o usuário não tenha mencionado frontend.
+  - O usuário **PODE** deixar em branco ou pular. Nesse caso, o agente prossegue com a implementação do microsserviço, sem procurar ou presumir onde fica o frontend; não bloqueia a entrega do backend.
+  - Se informado, validar que o caminho existe e inspecionar o frontend para identificar integrações necessárias com o endpoint. Alterações no frontend só devem ser feitas quando forem pertinentes ao requisito solicitado.
+
+Após receber essas informações, ou se elas já estiverem explícitas no pedido, o agente deve coletar os requisitos complementares necessários:
+
+5. **Tipo de Operação**:
    - Consulta (GET) com filtros (QueryParam ou PathParam).
    - Inclusão / Envio (POST) com corpo JSON (DTO).
    - Atualização (PUT / PATCH).
    - Exclusão / Cancelamento (DELETE).
-3. **Parâmetros e Regras de Validação**:
+6. **Parâmetros e Regras de Validação**:
    - Campos obrigatórios, tamanhos, limites mínimos/máximos, expressões regulares.
-4. **Fonte de Dados / Persistência**:
-   - Native query SQL via `EntityManager` (padrão legado Caixa / DB2).
+7. **Fonte de Dados / Persistência**:
+   - Native query SQL via `EntityManager` (padrão legado XPTO / DB2).
    - Panache Entity ou Panache Repository.
    - Chamada externa ou processamento em memória.
 
-Se o usuário já forneceu essas informações detalhadamente no prompt inicial, confirme os artefatos a serem criados e prossiga para a implementação.
+Se o usuário forneceu os dados complementares, mas não informou o nome do domínio/recurso ou a pasta da documentação, o agente não deve iniciar a implementação: deve solicitar somente as informações ausentes. As perguntas sobre DDL e pasta do frontend devem ser feitas antes de implementar, mas a ausência de resposta para qualquer uma delas não bloqueia a implementação do backend.
 
 ---
 
@@ -110,21 +130,111 @@ A nova funcionalidade deve ser construída respeitando a arquitetura em camadas 
     @GET
     @Path("/health")
     public Response health() {
-        String methodName = "health";
+      String nomeMetodo = Thread.currentThread()
+          .getStackTrace()[1]
+          .getMethodName();
+      logger.info(Constantes.INFO_CLASSE_METODO, NOMECLASSE, nomeMetodo);
         try {
-            registrarHealth(methodName);
+        registrarHealth(nomeMetodo);
             return Response.ok("OK").build();
         } catch (Exception e) {
-            LOGGER.error(CLASSNAME + " - " + methodName + " - " + e.getMessage(), e);
+        logger.error("{} - {} - {}", NOMECLASSE, nomeMetodo, e.getMessage(), e);
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
         }
     }
 
     void registrarHealth(String nomeMetodo) {
-        LOGGER.info(CLASSNAME + " - " + nomeMetodo);
+      String metodoAtual = Thread.currentThread()
+          .getStackTrace()[1]
+          .getMethodName();
+      logger.info(Constantes.INFO_CLASSE_METODO, NOMECLASSE, metodoAtual);
     }
     ```
   - Isso garante que o bloco `catch` do Resource possa ser coberto no teste unitário através de uma subclasse sem necessidade de reflection frágil.
+
+### 3.6. Regras de Qualidade Sonar (Classes Java Criadas ou Alteradas)
+Para evitar apontamentos do SonarQube na etapa de deploy, todo código Java criado ou alterado (principal e de teste) deve respeitar:
+
+- **Logger e identificação da classe**: toda classe Java concreta criada ou alterada (`Resource`, `Service`, `Dao`, `Mapper`, entidade, `ExceptionMapper` e utilitário) deve declarar, no topo da classe e antes dos campos injetados, um logger SLF4J e o nome completo da própria classe. Substitua `<ClasseAtual>` pelo nome real da classe sendo criada ou alterada. Não reutilize `McpIcoFeriadosTools`.
+  ```java
+  import org.slf4j.Logger;
+  import org.slf4j.LoggerFactory;
+
+  // Dentro de <ClasseAtual>
+  private static final Logger logger =
+          LoggerFactory.getLogger(<ClasseAtual>.class);
+  static final String NOMECLASSE = <ClasseAtual>.class.getName();
+  ```
+  - Todo log da classe deve usar `logger`; não criar campos paralelos como `LOGGER`.
+  - Mensagens que precisem identificar a origem devem usar `NOMECLASSE`.
+  - Não adicionar esses campos a `record`, `enum`, DTOs imutáveis ou classes de teste quando não houver logging, evitando campos privados sem uso e novos apontamentos do SonarQube.
+- **Log obrigatório na entrada de método**: em toda implementação explícita de método (exceto construtores e accessors gerados pelo compilador para `record`), registre a entrada como as primeiras instruções executáveis usando exatamente o padrão abaixo. `Constantes.INFO_CLASSE_METODO` deve ser o template SLF4J `"{} - {}"`; `logger` e `NOMECLASSE` devem identificar a própria classe.
+  ```java
+  String nomeMetodo = Thread.currentThread()
+          .getStackTrace()[1]
+          .getMethodName();
+  logger.info(Constantes.INFO_CLASSE_METODO, NOMECLASSE, nomeMetodo);
+  ```
+- **Operador ternário aninhado (regra "Extract this nested ternary operation into an independent statement")**: nunca usar um `? :` dentro de outro `? :`, na condição, no resultado verdadeiro ou no falso. Extrair a lógica interna para uma variável local, para `if/else` ou para um método privado com nome descritivo.
+  - Ternários simples (um único `? :` por expressão) continuam permitidos.
+  - Antes de aninhar, verificar se o ternário interno é redundante. Expressões como `x != null ? x : null` equivalem apenas a `x`.
+  - Exemplo incorreto:
+    ```java
+    String mensagemFinal = mensagemAviso != null ? mensagemAviso : (rejeicao != null ? rejeicao : null);
+    ```
+  - Exemplo correto (ternário interno redundante removido):
+    ```java
+    String mensagemFinal = mensagemAviso != null ? mensagemAviso : rejeicao;
+    ```
+  - Exemplo correto (lógica interna realmente necessária, extraída para método privado com `if`):
+    ```java
+    String cpfFormatado = formatarCpf(cpf, dvCpf);
+
+    private String formatarCpf(Long cpf, Integer dvCpf) {
+        if (cpf == null) {
+            return null;
+        }
+        if (dvCpf == null) {
+            return String.format("%09d", cpf);
+        }
+        return String.format("%09d%02d", cpf, dvCpf);
+    }
+    ```
+  - Cada ramificação extraída deve ser coberta por teste unitário, mantendo os 100% de cobertura.
+  - Antes de finalizar uma classe, procurar ternários aninhados (regex `\?[^:;\n]*\?[^;\n]*:|:[^;\n]*\?[^;\n]*:` e também expressões em várias linhas) e eliminá-los.
+- **Reutilizar constante já definida (regra "Use already-defined constant 'X' instead of duplicating its value here")**: se a classe já declara uma constante com determinado valor (ex.: `CPF_BASE = "123456789"`), nenhum outro trecho da mesma classe pode repetir esse valor literal. Isso vale também para código adicionado depois, como um novo método de teste ou um novo helper.
+  - Antes de escrever um literal em uma classe, verificar as constantes `private static final` já declaradas no topo e usar a existente.
+  - A regra vale para qualquer tipo de literal (String, números), inclusive em `assertEquals(...)` e em chamadas de métodos.
+  - Ao adicionar um teste a uma classe existente, reler as constantes do topo da classe antes de criar massa de dados nova.
+  - Exemplo incorreto (a classe de teste já declara `CPF_BASE = "123456789"`):
+    ```java
+    @Test
+    void deveFormatarCpfDoProcuradorSemDvOuSemCpf() {
+        assertNull(consultarProcuradorComLinha(new Object[]{"SEM CPF", null, null}).cpf());
+        assertEquals("123456789", consultarProcuradorComLinha(new Object[]{"SEM DV", 123456789, null}).cpf());
+    }
+    ```
+  - Exemplo correto:
+    ```java
+    @Test
+    void deveFormatarCpfDoProcuradorSemDvOuSemCpf() {
+        assertNull(consultarProcuradorComLinha(new Object[]{"SEM CPF", null, null}).cpf());
+        assertEquals(CPF_BASE, consultarProcuradorComLinha(new Object[]{"SEM DV", 123456789, null}).cpf());
+    }
+    ```
+  - Para detectar, listar as constantes da classe (`private static final`) e buscar o valor de cada uma no restante do arquivo; qualquer ocorrência fora da declaração deve ser trocada pela constante.
+- **Especificadores de formato em vez de concatenação (regra "Format specifiers should be used instead of string concatenation")**: mensagens de log, `String.format`, `printf` e `formatted` não devem montar texto com o operador `+`. Usar placeholders `{}` nos logs SLF4J e `%s`, `%d` etc. nos métodos de formatação.
+  - Exemplo incorreto:
+    ```java
+    logger.error(NOMECLASSE + " - " + nomeMetodo + " - " + e.getMessage(), e);
+    String chave = "CPF-" + cpf;
+    ```
+  - Exemplo correto:
+    ```java
+    logger.error("{} - {} - {}", NOMECLASSE, nomeMetodo, e.getMessage(), e);
+    String chave = String.format("CPF-%s", cpf);
+    ```
+  - Concatenação com `+` entre literais e variáveis só é aceitável fora de logs e de formatação, quando não houver outra forma clara de compor o valor.
 
 ---
 

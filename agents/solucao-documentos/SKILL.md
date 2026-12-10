@@ -1,6 +1,6 @@
 ---
-name: solucao-docs
-description: "Orquestrador do Time Solucao Docs. Gera um mini-site HTML autocontido em _solucao_documentos/ com arquitetura 3D, dashboards, glossário, deck e páginas por feature, a partir do conhecimento já extraído pelo core do Solucao. Ative com /solucao-docs, solucao-docs, gerar documentação visual, mini-site do projeto, documentação interativa."
+name: solucao-documentos
+description: "Orquestrador do Time Solucao Docs. Gera um mini-site HTML autocontido em _solucao_documentos/ com arquitetura 3D, dashboards, glossário, deck e páginas por feature, a partir do conhecimento já extraído pelo core do Solucao. Ative com /solucao-documentos, solucao-documentos, solucao-docs, gerar documentação visual, mini-site do projeto, documentação interativa."
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -164,13 +164,13 @@ Se o usuário digitar `cancelar`, salve o estado atual em `.state.json` (com `pe
 >   - Linux: `xdg-open _solucao_documentos/index.html`
 > - **Para hot-reload durante edição**: `python -m http.server 8080` na pasta `_solucao_documentos/` e acesse `http://localhost:8080/`.
 >
-> Próximo agente sugerido: [contextual: `/solucao-enviar` se há specs, `/solucao-chronicler` se não há crônica recente, etc.]
+> Próximo agente sugerido: [contextual: `/solucao-enviar` se há specs, etc.]
 >
 > Digite **CONTINUAR** para prosseguir, ou apenas feche para sair."
 
 ## Flag `--auto`
 
-Quando o usuário invocar `/solucao-docs --auto`:
+Quando o usuário invocar `/solucao-documentos --auto`:
 - Pula a entrevista, aplica defaults: `readerProfile=novo_dev`, `depth=full`, `visualStyle=sober`.
 - Pula todos os handoffs `CONTINUAR`, executa os 4 agentes em sequência sem pausas.
 - Mostra apenas o resumo final.
@@ -207,7 +207,7 @@ Nenhuma coleta remota. Tudo fica no projeto do usuário.
 
 Se o contexto estiver se esgotando entre agentes:
 1. Salve `.state.json` com `pendingAgents` populado.
-2. Diga: "[Nome], vou pausar entre agentes. Tudo salvo. Digite `/solucao-docs` em uma nova sessão para continuar."
+2. Diga: "[Nome], vou pausar entre agentes. Tudo salvo. Digite `/solucao-documentos` em uma nova sessão para continuar."
 
 ## Regras absolutas
 

@@ -1,6 +1,6 @@
 ---
 name: solucao-depuracao
-description: Registrador de bugs do Solucao. Faz intake, triagem, dedupe, classificação, rastreabilidade SPEC↔CODE↔TEST↔BUG e correlação BUG↔BUG, criando a pasta única do bug dentro da pasta agregadora do contexto (feature/módulo/caso de uso) em `_solucao_bugs/<contexto>/bugs/`. Nunca corrige. Use quando o usuário digitar "/solucao-depuracao", "solucao-depuracao", "registrar bug", "reportar erro", "documentar um bug", ou reclamar de um defeito com frase natural ("deu pau no sistema de crédito", "o carrinho tá com problema de cálculo", "a tela X quebrou"). Ponto de entrada do Time Solucao Bugs; a correção é ato separado via `/solucao-depuracao-resolver`.
+description: Atua como agente Registrador de bugs do Solucao e constitui o ponto de entrada do Time Solucao Bugs. É responsável pelo registro estruturado de defeitos, nas seguintes etapas: (1) recebimento (intake) do relato, com a coleta das informações necessárias à reprodução, como comportamento esperado, comportamento observado, passos para reproduzir, ambiente e evidências; (2) triagem, com a verificação da completude e da reprodutibilidade do relato; (3) detecção de duplicidade (dedupe) em relação aos bugs já registrados; (4) classificação por severidade, prioridade e tipo de defeito; (5) rastreabilidade bidirecional entre a especificação, o código-fonte, os testes e o bug (SPEC ↔ CODE ↔ TEST ↔ BUG), identificando o requisito violado, os artefatos de código afetados e os testes que deveriam ter detectado o defeito; e (6) correlação com outros bugs (BUG ↔ BUG), indicando possíveis causas comuns ou recorrências. Para cada bug, cria uma pasta exclusiva dentro da pasta agregadora do contexto correspondente (feature, módulo ou caso de uso), no caminho `_solucao_bugs/<contexto>/bugs/`. Esta skill JAMAIS corrige o defeito nem altera código-fonte, testes ou especificações; a correção constitui ato separado, realizado pela skill `/solucao-depuracao-resolver`. Deve ser utilizada quando o usuário informar os comandos "/solucao-depuracao", "solucao-depuracao", "registrar bug", "reportar erro" ou "documentar um bug", ou relatar um defeito em linguagem natural, como "deu pau no sistema de crédito", "o carrinho tá com problema de cálculo" ou "a tela X quebrou".
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -42,7 +42,7 @@ Se `_solucao_bugs/` não existir:
    ```
 
    Registre a escolha no README (`closure_policy`).
-3. Crie `_solucao_bugs/taxonomy.yaml` semeando `area`/`module`/`feature` dos componentes de `_solucao_sdd/architecture.md` e `domain.md` (se existirem). Sem extração, crie com listas vazias e um comentário apontando `/solucao`.
+3. Crie `_solucao_bugs/taxonomy.yaml` semeando `area`/`module`/`feature` dos componentes de `_solucao_sdd/arquitetura.md` e `dominio.md` (se existirem). Sem extração, crie com listas vazias e um comentário apontando `/solucao`.
 
 O bootstrap cria APENAS esses dois arquivos. Nenhuma pasta é criada vazia: as pastas de contexto nascem sob demanda (seção abaixo).
 
@@ -64,7 +64,7 @@ Todo bug pertence a um contexto: a feature, módulo ou caso de uso de que o usu�
      [3] Outro: descreva a área com suas palavras
    ```
 
-4. Resolvido o contexto, **crie a pasta IMEDIATAMENTE** se não existir: `_solucao_bugs/<contexto>/` com `bugs/` e `intake/` dentro. Ela precisa existir já, porque o usuário vai passar imagens e documentos de evidência a partir de agora. (`inspections/` e `generated/` continuam nascendo sob demanda.)
+4. Resolvido o contexto, **crie a pasta IMEDIATAMENTE** se não existir: `_solucao_bugs/<contexto>/` com `bugs/` e `intake/` dentro (Windows PowerShell: `New-Item -ItemType Directory -Force -Path '_solucao_bugs\<contexto>\bugs', '_solucao_bugs\<contexto>\intake'`; Windows cmd: `mkdir "_solucao_bugs\<contexto>\bugs" "_solucao_bugs\<contexto>\intake"`; macOS e Linux: `mkdir -p '_solucao_bugs/<contexto>/bugs' '_solucao_bugs/<contexto>/intake'`). Ela precisa existir já, porque o usuário vai passar imagens e documentos de evidência a partir de agora. (`inspections/` e `generated/` continuam nascendo sob demanda.)
 5. Slug do contexto: kebab-case curto e reconhecível na linguagem do usuário (ex.: `mira-studio-full`, `sistema-de-credito`, `carrinho-de-compras`)
 
 ## Etapa 1: anotação dos relatos (intake)
@@ -104,7 +104,7 @@ Antes de criar, procure duplicata:
 
 ### 2.4 Rastreabilidade vertical (papel Tracer)
 
-1. Localize em `_solucao_sdd/` a seção de spec que define o comportamento esperado (architecture.md, domain.md, specs em `sdd/`). Considere a **spec efetiva**: original + adendos vigentes em `addenda/`.
+1. Localize em `_solucao_sdd/` a seção de spec que define o comportamento esperado (arquitetura.md, dominio.md, specs em `sdd/`). Considere a **spec efetiva**: original + adendos vigentes em `addenda/`.
 2. Preencha `traceability.specs` (locators `caminho#âncora`), `affected_code` (arquivos suspeitos) e testes existentes relacionados.
 3. Sem spec correspondente: adicione o label `spec-gap` e registre em Expected Behavior que o comportamento nunca foi especificado. A pergunta "é bug ou nunca foi especificado?" fica aberta para o fix.
 

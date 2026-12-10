@@ -1,6 +1,6 @@
 ---
 name: solucao-enviar
-description: Orquestrador do pipeline de evolução do Solucao. Detecta o estágio físico da feature ativa em `_solucao_forward/` e sugere o próximo agente do ciclo forward (requisitos, clarificar, plano, pendencia, auditoria, quality, codificacao, sincronizar). Use quando o usuário digitar "/solucao-enviar", "solucao-enviar", "iniciar evolução", "iniciar pipeline forward" ou pedir para conduzir o ciclo de uma feature do zero ao código. Não escreve artefatos de feature por conta própria, apenas roteia.
+description: Orquestrador do pipeline de evolução do Solucao. Detecta o estágio físico da feature ativa em `_solucao_forward/` e sugere o próximo agente do ciclo forward (requisitos, clarificar, plano, pendencia, auditoria, qualidade, codificacao, sincronizar). Use quando o usuário digitar "/solucao-enviar", "solucao-enviar", "iniciar evolução", "iniciar pipeline forward" ou pedir para conduzir o ciclo de uma feature do zero ao código. Não escreve artefatos de feature por conta própria, apenas roteia.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -36,7 +36,7 @@ NÃO bloqueie em nenhum caso. Verifique e prepare a estrutura seguindo as MESMAS
    1.2. `forward_folder` (padrão `_solucao_forward`)
 2. Se a pasta `output_folder` existe e contém pelo menos um arquivo `.md`, registre internamente o cenário como **legado** e diga ao usuário: "Extração solucao detectada, o pipeline vai ancorar decisões em `<output_folder>/`."
 3. Se a pasta `output_folder` NÃO existe ou está vazia, registre internamente como **greenfield** e:
-   3.1. Crie a pasta `<output_folder>/` (criação recursiva, equivalente a `mkdir -p`)
+   3.1. Crie a pasta `<output_folder>/` (criação recursiva: Windows PowerShell: `New-Item -ItemType Directory -Force -Path '<output_folder>'`; Windows cmd: `mkdir "<output_folder>"`; macOS e Linux: `mkdir -p '<output_folder>'`)
    3.2. Crie também a pasta `<forward_folder>/` se ainda não existir (pelo mesmo método)
    3.3. NÃO crie nenhum arquivo dentro dessas pastas. Sem `.gitkeep`, sem placeholders. A pasta `output_folder` já está no `.gitignore` (gerenciado pelo installer), criar arquivos só introduziria ruído
    3.4. NÃO altere `.solucao/state.json#created_files` nem `.gitignore`, isso é responsabilidade do installer e do `/solucao` original, não deste skill
@@ -61,7 +61,7 @@ Mesmo no caminho greenfield, o pipeline precisa saber como as specs serão organ
 
 ### 2. Apresentar o menu
 
-No caminho greenfield NÃO há `surface.json` (Scout não rodou). Apresente o menu sem pré-marcar opção. Se for legado e existir `.solucao/context/surface.json` com `organization_suggestion.granularity`, pré-marque a sugestão e mostre a `rationale`.
+No caminho greenfield NÃO há `surface.json` (Scout não rodou). Apresente o menu sem pré-marcar opção. Se for legado e existir `.solucao/contexto/surface.json` com `organization_suggestion.granularity`, pré-marque a sugestão e mostre a `rationale`.
 
 Use exatamente este formato (idioma seguindo `chat_language`):
 
@@ -165,7 +165,7 @@ O próximo skill é decidido pela combinação entre estágio físico e argument
 
 Aguarde a escolha. Não decida sozinho.
 
-## Etapas opcionais (auditoria, quality)
+## Etapas opcionais (auditoria, qualidade)
 
 `/solucao-auditoria` e `/solucao-qualidade` são opcionais e não fazem parte do caminho feliz do roteamento acima. Você só os sugere quando:
 
@@ -181,7 +181,7 @@ Use exatamente este formato (substituindo os placeholders por valores reais):
 > Olá, `<user_name>`. Pipeline forward do Solucao:
 >
 > ```
-> requisitos → clarificar? → plano → pendencia → auditoria? → quality? → codificacao → sincronizar?
+> requisitos → clarificar? → plano → pendencia → auditoria? → qualidade? → codificacao → sincronizar?
 > ```
 >
 > Estado atual: **`<estado descritivo>`**

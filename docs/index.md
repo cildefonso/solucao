@@ -57,7 +57,7 @@ That's it. Solucao takes the wheel and guides you to the end.
 
 - **Agents**
 
-    7 specialized Teams: Core, New Project, Code Forward, Migration, Documentation, Pricing and Translators.
+    9 specialized Teams: Core, New Project, Code Forward, Migration, Documentation, Pricing, Bugs, Corporate Stack and Translators.
 
     [:octicons-arrow-right-24: See agents](agentes/index.md)
 

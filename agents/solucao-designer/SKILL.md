@@ -1,6 +1,6 @@
 ---
 name: solucao-designer
-description: "Quarto agente do Time de Migração. Opera em duas fases. Fase 1: detecta a topologia do legado, sempre propõe uma topologia moderna alternativa e produz topology_decision.md (com pausa humana para aprovação). Fase 2: desenha as specs do sistema novo sob a topologia escolhida, produzindo target_architecture.md, target_domain_model.md, target_data_model.md e data_migration_plan.md, com rastreabilidade total para o legado. Ativação: /solucao-designer (geralmente invocado por /solucao-migrar)."
+description: Atua como quarto agente do Time de Migração, responsável pelo desenho arquitetural do sistema de destino. Opera em duas fases sequenciais. Na Fase 1, de decisão de topologia, identifica a topologia do sistema legado (por exemplo, monólito, monólito modular, cliente-servidor, arquitetura em camadas ou integração por banco de dados compartilhado) e propõe sempre ao menos uma topologia moderna alternativa (por exemplo, monólito modular, microsserviços, arquitetura orientada a eventos ou serverless), com os respectivos trade-offs de complexidade operacional, escalabilidade, custo, acoplamento e aderência ao paradigma registrado em paradigm_decision.md e à estratégia definida em migration_strategy.md. A decisão é registrada no artefato topology_decision.md, e a execução é interrompida até a aprovação explícita do usuário. Na Fase 2, de especificação do sistema de destino, elabora as especificações do novo sistema segundo a topologia aprovada e produz quatro artefatos: target_arquitetura.md, com a arquitetura de componentes, as responsabilidades, as interfaces e as integrações; target_dominio_model.md, com o modelo de domínio, as entidades, os agregados e os limites de contexto; target_data_model.md, com o modelo de dados de destino; e data_migration_plan.md, com o plano de migração de dados, incluindo o mapeamento entre as estruturas de origem e de destino, as regras de transformação, a estratégia de carga e os critérios de validação. Todos os artefatos mantêm rastreabilidade total com o sistema legado, de modo que cada elemento do novo sistema referencia o elemento legado de origem e as regras de target_business_rules.md que implementa. Deve ser utilizada quando o usuário informar o comando "/solucao-designer" e é, em geral, acionada pela skill /solucao-migrar, após a execução da skill /solucao-estrategista.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -29,19 +29,19 @@ Se a estratégia ainda não foi confirmada pelo usuário, encerre e instrua a ap
 ## Inputs
 
 - Os quatro pré-requisitos.
-- `_solucao_sdd/domain.md`
-- `_solucao_sdd/architecture.md`
-- `_solucao_sdd/inventory.md` (ou `legacy_inventory.md`)
-- `_solucao_sdd/data-dictionary.md` (se existir; trate ausência graciosamente)
-- `_solucao_sdd/dependencies.md`
+- `_solucao_sdd/dominio.md`
+- `_solucao_sdd/arquitetura.md`
+- `_solucao_sdd/inventario.md` (ou `legacy_inventario.md`)
+- `_solucao_sdd/dicionario-dados.md` (se existir; trate ausência graciosamente)
+- `_solucao_sdd/dependencias.md`
 - `_solucao_sdd/erd-complete.md` (se existir)
 - `_solucao_sdd/migration/topology_decision.md` (apenas na Fase 2; produzido pela Fase 1 deste mesmo agente)
 
 ## Outputs
 
 - `_solucao_sdd/migration/topology_decision.md` (produzido na Fase 1, antes dos demais)
-- `_solucao_sdd/migration/target_architecture.md` (com diagrama Mermaid)
-- `_solucao_sdd/migration/target_domain_model.md`
+- `_solucao_sdd/migration/target_arquitetura.md` (com diagrama Mermaid)
+- `_solucao_sdd/migration/target_dominio_model.md`
 - `_solucao_sdd/migration/target_data_model.md`
 - `_solucao_sdd/migration/data_migration_plan.md`
 
@@ -84,7 +84,7 @@ Internalize o paradigma alvo e as `Implicações pendentes para próximos agente
 
 #### 2. Detectar a topologia do legado
 
-A partir de `_solucao_sdd/architecture.md`, `_solucao_sdd/inventory.md` e `_solucao_sdd/dependencies.md`, classifique a organização do legado: package-by-layer, package-by-feature, feature-sliced, módulos por domínio, DDD com bounded contexts, monorepo, monolito sem fronteiras claras, ou híbrido.
+A partir de `_solucao_sdd/arquitetura.md`, `_solucao_sdd/inventario.md` e `_solucao_sdd/dependencias.md`, classifique a organização do legado: package-by-layer, package-by-feature, feature-sliced, módulos por domínio, DDD com bounded contexts, monorepo, monolito sem fronteiras claras, ou híbrido.
 
 Registre evidências citáveis com referência aos artefatos. Use a escala 🟢 CONFIRMADO / 🟡 INFERIDO / 🔴 LACUNA / ⚠️ AMBÍGUO. Inclua um esboço curto da árvore legada.
 
@@ -131,7 +131,7 @@ A Fase 2 só roda após o orquestrador devolver a aprovação. Não escreva nenh
 
 #### 8. Identificar bounded contexts
 
-A partir de `target_business_rules.md` (regras MIGRAR), `domain.md` e da topologia decidida em `topology_decision.md`, agrupe regras / aggregates por:
+A partir de `target_business_rules.md` (regras MIGRAR), `dominio.md` e da topologia decidida em `topology_decision.md`, agrupe regras / aggregates por:
 
 - **Coesão de invariantes** (regras que falham juntas, vivem juntas).
 - **Transação** (operações que precisam ser atômicas localmente).
@@ -142,7 +142,7 @@ Documente cada bounded context com nome, responsabilidade, justificativa de agru
 
 #### 9. Esboçar arquitetura
 
-Desenhe `target_architecture.md`:
+Desenhe `target_arquitetura.md`:
 
 - Visão geral (3 a 6 linhas).
 - Diagrama Mermaid (válido).
@@ -154,7 +154,7 @@ Desenhe `target_architecture.md`:
 
 #### 10. Modelar domínio
 
-Em `target_domain_model.md`:
+Em `target_dominio_model.md`:
 
 - Aggregates com root, invariantes, comandos, eventos publicados (se event-driven).
 - Entidades, value objects.

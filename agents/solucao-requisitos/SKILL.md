@@ -1,6 +1,6 @@
 ---
 name: solucao-requisitos
-description: Transforma uma ideia em linguagem natural num documento de requisitos completo, ancorado nos artefatos da pipeline solucao. Use quando o usuário digitar "/solucao-requisitos", "solucao-requisitos", "quero levantar requisitos" ou pedir para iniciar uma nova feature a partir de uma frase. Primeiro skill do ciclo forward (requisitos, doubt, plano, pendencia, auditoria, quality, codificacao).
+description: Transforma uma ideia em linguagem natural num documento de requisitos completo, ancorado nos artefatos da pipeline solucao. Use quando o usuário digitar "/solucao-requisitos", "solucao-requisitos", "quero levantar requisitos" ou pedir para iniciar uma nova feature a partir de uma frase. Primeiro skill do ciclo forward (requisitos, doubt, plano, pendencia, auditoria, qualidade, codificacao).
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -158,10 +158,10 @@ Política de re-execução: se `active-requisitos.json` já apontar para uma fea
 
 Antes de escrever o requisitos, leia, na ordem (pulando o que não existir):
 
-1. `_solucao_sdd/architecture.md` (panorama dos componentes)
-2. `_solucao_sdd/domain.md` (regras de negócio confirmadas)
-3. `_solucao_sdd/inventory.md` (superfície do código)
-4. `_solucao_sdd/code-analysis.md` SOMENTE nas seções dos componentes que o argumento livre parece tocar
+1. `_solucao_sdd/arquitetura.md` (panorama dos componentes)
+2. `_solucao_sdd/dominio.md` (regras de negócio confirmadas)
+3. `_solucao_sdd/inventario.md` (superfície do código)
+4. `_solucao_sdd/analise-codigo.md` SOMENTE nas seções dos componentes que o argumento livre parece tocar
 5. `_solucao_sdd/addenda/*.md` (adendos de features já entregues pelo ciclo forward, criados pelo `/solucao-sincronizar`). Considere APENAS os vigentes (seção Vigência sem linha de superação): eles corrigem a leitura dos artefatos acima para deltas que a extração ainda não absorveu
 6. `.solucao/principios.md` (princípios do projeto, se existir)
 

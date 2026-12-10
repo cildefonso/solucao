@@ -57,7 +57,7 @@ Eso es todo. Solucao toma el volante y te guía hasta el final.
 
 - **Agentes**
 
-    7 Teams especializados: Core, New Project, Code Forward, Migration, Documentation, Pricing y Translators.
+    9 Teams especializados: Core, New Project, Code Forward, Migration, Documentation, Pricing, Bugs, Corporate Stack y Translators.
 
     [:octicons-arrow-right-24: Ver agentes](agentes/index.md)
 

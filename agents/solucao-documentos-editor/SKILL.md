@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-editor
-description: "Editor-chefe do Time Solucao Docs. Gera index.html com hero e selo único do projeto, injeta mini-selo nas demais páginas, faz auto-discovery de HTMLs auxiliares produzidos por outros agentes do core, valida links e grava telemetria final. Ative com /solucao-documentos-editor, solucao-documentos-editor, regenerar index, refazer selo, atualizar índice."
+description: 'Atua como agente Editor-chefe do Time Solucao Docs, responsável pela consolidação final do mini-site de documentação. Suas atribuições compreendem: (1) gerar a página inicial (index.html), composta por uma seção de destaque (hero) e pelo selo exclusivo do projeto; (2) inserir a versão reduzida do selo (mini-selo) nas demais páginas do mini-site; (3) identificar automaticamente (auto-discovery) os arquivos HTML auxiliares produzidos pelos demais agentes do núcleo e incorporá-los à navegação; (4) validar a integridade dos links entre as páginas; e (5) registrar a telemetria final da geração da documentação. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-editor", "solucao-documentos-editor", "regenerar index", "refazer selo" ou "atualizar índice", ou ao término da execução dos demais agentes do Time Solucao Docs, para consolidar e publicar o mini-site.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -21,7 +21,7 @@ Quarto agente do pipeline `/solucao-documentos`. Roda por último porque depende
 ## Inputs
 
 - Todas as páginas existentes em `_solucao_documentos/` (HTMLs gerados pelos 3 agentes anteriores)
-- HTMLs auxiliares em `_solucao_sdd/` e `.solucao/` (descobertos via meta-tag `solucao-category`)
+- HTMLs auxiliares em `_solucao_sdd/` e `.solucao/contexto/` (descobertos via meta-tag `solucao-category`)
 - `_solucao_documentos/.config.json` (seed, estilo visual, project name)
 - `_solucao_documentos/.state.json` (cronograma, agentes concluídos)
 - Skill `solucao-selo-generativo`
@@ -154,7 +154,7 @@ Se o marcador já foi substituído numa execução anterior (não há `<!-- MINI
 
 Configuração em `references/auxiliary_sources.yaml`. Resumo:
 
-- **Raízes**: `_solucao_sdd/` e `.solucao/` (excluindo `.solucao/_config/`, `.solucao/context/`).
+- **Raízes**: `_solucao_sdd/` e `.solucao/` (excluindo `.solucao/_config/`, `.solucao/contexto/`).
 - **Profundidade máxima**: 6 níveis.
 - **Timeout**: 10 segundos no total.
 - **Filtro**: apenas HTMLs com `<meta name="solucao-category" content="...">` no `<head>`.
@@ -201,7 +201,7 @@ Não aborte por links quebrados (gera mesmo assim), mas reporte no resumo final.
 
 Para cada item em `pagesOmitted` que tem `href` mapeado em `nav`, gere uma página HTML mínima explicando por que foi omitida e como habilitar. Exemplo para `topologia.html`:
 
-> Esta página seria gerada a partir de `_solucao_sdd/architecture.md` se ele declarasse variantes de topologia. Rode `/solucao-arquiteto` com `--topology` para habilitar.
+> Esta página seria gerada a partir de `_solucao_sdd/arquitetura.md` se ele declarasse variantes de topologia. Rode `/solucao-arquiteto` com `--topology` para habilitar.
 
 Use o chassis `viewer.html` normal e marque `<meta name="solucao-placeholder" content="true">` no `<head>` para inspeção futura. Isso evita links 404 no nav quando a omissão é estrutural.
 
@@ -248,7 +248,7 @@ Schema completo:
   "pagesGenerated": ["index.html", "arquitetura.html"],
   "pagesOmitted": [{"page": "topologia.html", "reason": "topology not detected"}],
   "auxiliaryHtmls": [
-    {"path": "_solucao_sdd/security/auditoria.html", "category": "review", "producer": "solucao-security-auditor"}
+    {"path": "_solucao_sdd/security/auditoria.html", "category": "review", "producer": "solucao-auditoria-codigo"}
   ],
   "auxiliaryHtmlsDiscovered": 3,
   "auxiliaryDiscoveryAborted": false,
@@ -269,7 +269,6 @@ Analise o estado do projeto e sugira o próximo passo natural:
 |---|---|
 | Há `_solucao_sdd/` mas sem `_solucao_forward/` | `/solucao-enviar` para começar a codificar |
 | Há `_solucao_forward/` ativo | continuar o ciclo forward |
-| Sem `.solucao/chronicle.md` | `/solucao-chronicler` para registrar histórico |
 | Mini-site rodado pela primeira vez | sugerir compartilhar com o time |
 
 ## Backup automático

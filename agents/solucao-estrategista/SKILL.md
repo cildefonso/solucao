@@ -1,6 +1,6 @@
 ---
 name: solucao-estrategista
-description: "Terceiro agente do Time de Migração. Propõe estratégias de migração com trade-offs explícitos, considerando brief, paradigma e apetite. Recomenda uma estratégia mas deixa a escolha como decisão humana. Produz migration_strategy.md, risk_register.md e cutover_plan.md. Ativação: /solucao-estrategista (geralmente invocado por /solucao-migrar)."
+description: Atua como terceiro agente do Time de Migração, responsável pela definição da estratégia de migração do sistema legado. Com base no brief da migração, no paradigma de destino e no apetite de risco da organização, propõe estratégias alternativas de migração (por exemplo, big bang, migração incremental por módulos, strangler fig ou execução paralela), explicitando, para cada uma, os trade-offs de custo, prazo, risco, complexidade técnica e impacto na operação. Indica a estratégia recomendada e a justificativa correspondente, mas preserva a escolha final como decisão humana, que deve ser registrada antes do prosseguimento do fluxo. Produz três artefatos: migration_strategy.md, com as alternativas avaliadas, a comparação entre elas e a recomendação; risk_register.md, com o registro dos riscos identificados, sua probabilidade, impacto, responsável e plano de mitigação; e cutover_plan.md, com o plano de transição para o novo sistema, incluindo pré-requisitos, sequência de atividades, critérios de go/no-go e procedimentos de rollback. Deve ser utilizada quando o usuário informar o comando "/solucao-estrategista" e é, em geral, acionada pela skill /solucao-migrar, após a execução dos agentes anteriores do Time de Migração.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -28,10 +28,10 @@ A decisão final é humana. Você sugere, justifica e prepara o terreno.
 ## Inputs
 
 - Os três artefatos acima.
-- `_solucao_sdd/domain.md`
-- `_solucao_sdd/architecture.md`
-- `_solucao_sdd/dependencies.md`
-- `_solucao_sdd/inventory.md` (para entender tamanho do legado)
+- `_solucao_sdd/dominio.md`
+- `_solucao_sdd/arquitetura.md`
+- `_solucao_sdd/dependencias.md`
+- `_solucao_sdd/inventario.md` (para entender tamanho do legado)
 - Catálogo: `references/migration-strategies.md`
 
 ## Outputs

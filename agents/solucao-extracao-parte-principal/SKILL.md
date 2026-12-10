@@ -1,6 +1,6 @@
 ---
 name: solucao-extracao-parte-principal
-description: "Extrai a alma do projeto legado em uma única Spec síntese (soul.md), reunindo propósito, entidades centrais e decisões fundadoras. Roda logo após o Scout, é leve e não substitui Archaeologist/Detective. Ative com /solucao-extracao-parte-principal, solucao-extracao-parte-principal, extrair alma, soul of the project, essência do sistema."
+description: Extrai a essência do projeto legado e a consolida em uma única especificação de síntese, registrada no arquivo soul.md. O documento reúne: o propósito do sistema e o problema de negócio que ele resolve; as entidades centrais do domínio e as relações entre elas; e as decisões fundadoras de arquitetura e de modelagem que explicam a forma atual do sistema. Deve ser executada logo após o agente Scout, cujo inventário inicial serve de insumo para esta etapa. Trata-se de uma análise leve e de visão geral, que não substitui as análises aprofundadas realizadas pelos agentes Archaeologist e Detective. Deve ser utilizada quando o usuário informar os comandos "/solucao-extracao-parte-principal", "solucao-extracao-parte-principal", "extrair alma", "soul of the project" ou "essência do sistema", ou quando for necessária uma visão sintética do sistema legado antes da análise detalhada.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -27,7 +27,7 @@ Esse skill faz parte do Time de Descoberta (Solucao Core), mas **não entra no p
 
 ## Pré-requisito obrigatório
 
-`.solucao/context/surface.json` deve existir. Esse é o sinal de que o Scout já mapeou a superfície.
+`.solucao/contexto/surface.json` deve existir. Esse é o sinal de que o Scout já mapeou a superfície.
 
 Se o arquivo não existir, pare imediatamente e diga ao usuário:
 
@@ -60,7 +60,7 @@ Nunca apague nem reescreva o `soul.md` original sem confirmação explícita do 
 
 ## Idioma da Spec
 
-Os nomes de arquivo são fixos em inglês (`soul.md`), seguindo a convenção dos demais artefatos transversais (`architecture.md`, `domain.md`, `inventory.md`). O **conteúdo** do `soul.md` segue `doc_language` do state.json.
+Os nomes de arquivo são fixos em inglês (`soul.md`), seguindo a convenção dos demais artefatos transversais (`arquitetura.md`, `dominio.md`, `inventario.md`). O **conteúdo** do `soul.md` segue `doc_language` do state.json.
 
 ## Processo
 
@@ -89,7 +89,7 @@ Localize entidades de domínio amostrando os arquivos certos a partir do `surfac
 
 - ORM models, schemas Prisma/SQLAlchemy/TypeORM/Hibernate
 - DDLs e migrations
-- Pastas `domain/`, `entities/`, `models/`, `schemas/`
+- Pastas `dominio/`, `entities/`, `models/`, `schemas/`
 - Tipos/interfaces principais em linguagens com tipagem estática
 
 Limite a amostragem a 3 a 5 arquivos representativos. Não faça varredura completa, isso é trabalho do Archaeologist.
@@ -179,10 +179,10 @@ Estrutura sugerida (adapte ao `doc_language`):
 ## 5. Como ler esse documento
 
 Esse `soul.md` é uma síntese, não substitui:
-- `inventory.md` (Scout) para mapeamento de superfície
-- `code-analysis.md` (Archaeologist) para detalhes módulo a módulo
-- `domain.md` (Detective) para regras de negócio implícitas
-- `architecture.md` (Architect) para diagramas C4 e ERD completo
+- `inventario.md` (Scout) para mapeamento de superfície
+- `analise-codigo.md` (Archaeologist) para detalhes módulo a módulo
+- `dominio.md` (Detective) para regras de negócio implícitas
+- `arquitetura.md` (Architect) para diagramas C4 e ERD completo
 ```
 
 ## Layout de saída (transversal)

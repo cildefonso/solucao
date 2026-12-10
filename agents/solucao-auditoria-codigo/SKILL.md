@@ -1,7 +1,7 @@
 ---
 name: solucao-auditoria-codigo
-description: 'Executa auditoria estática e contextual de segurança de código de alta precisão em qualquer stack tecnológica (Java Quarkus/Spring, Node.js/TypeScript, Python, C#, PHP, Go, frontends React/Angular/Vue e infraestrutura Docker/Helm/Terraform). Analisa cinco categorias críticas: Banco Sem Tranca (isolamento de inquilino/dono/RLS), Permissão Definida no Navegador (autorização somente no cliente), IDOR (referência insegura a objetos diretos sem checagem de posse), Chaves Expostas e Defaults Inseguros (hardcode/credenciais/falta de validação no startup) e Inputs Sem Tratamento (XSS e injeções). Gera relatório executivo e técnico em PDF (A4) com gráficos de rosca e barras, pontos fortes, tabela linha a linha e pacote completo de issues prontas para o GitHub com checklists acionáveis.'
-argument-hint: 'Caminho do repositório ou módulos a auditar (opcional, padrão: workspace atual)'
+description: Executa auditoria estática e contextual de segurança de código de alta precisão em qualquer stack tecnológica (Java Quarkus/Spring, Node.js/TypeScript, Python, C#, PHP, Go, frontends React/Angular/Vue e infraestrutura Docker/Helm/Terraform). Analisa cinco categorias críticas: Banco Sem Tranca (isolamento de inquilino/dono/RLS), Permissão Definida no Navegador (autorização somente no cliente), IDOR (referência insegura a objetos diretos sem checagem de posse), Chaves Expostas e Defaults Inseguros (hardcode/credenciais/falta de validação no startup) e Inputs Sem Tratamento (XSS e injeções). Gera relatório executivo e técnico em PDF (A4) com gráficos de rosca e barras, pontos fortes, tabela linha a linha e pacote completo de issues prontas para o GitHub com checklists acionáveis.'
+argument-hint: 'Caminho do repositório ou módulos a auditar (opcional, padrão: workspace atual)
 user-invocable: true
 ---
 
@@ -201,7 +201,7 @@ graph TD
 ```
 
 ### Passo 1: Detecção e Mapeamento
-Identifique `pom.xml`, `package.json`, `requisitos.txt`, `Dockerfile`, configurações e mapeie o pacote corporativo (ex: `br.com.imac.<projeto>.api`).
+Identifique `pom.xml`, `package.json`, `requirements.txt`, `Dockerfile`, configurações e mapeie o pacote corporativo (ex: `br.com.imac.<projeto>.api`).
 
 ### Passo 2: Execução das Varreduras
 Use buscas por padrões (`grep_search` / `file_search`) para encontrar pontos sensíveis em DAOs, Services, Resources/Controllers, templates e arquivos de configuração.

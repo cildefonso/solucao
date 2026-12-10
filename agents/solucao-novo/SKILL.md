@@ -1,6 +1,6 @@
 ---
 name: solucao-novo
-description: Orquestrador do time Code New Project Agents do Solucao. Conduz o pipeline greenfield, partindo de uma ideia em linguagem natural e produzindo brainstorm, personas, PRD e specs SDD em `_solucao_sdd/`. Tem dois modos: guiado (passo a passo com CONTINUAR, termina nas specs) e expresso (entrevista única no início e execução de ponta a ponta, emendando no ciclo forward até o código). Use quando o usuário digitar "/solucao-novo", "/solucao-novo expresso", "solucao-novo", "começar projeto novo", "criar projeto do zero", "da ideia ao código" ou pedir para iniciar um produto greenfield.
+description: 'Orquestrador do time Code New Project Agents do Solucao. Conduz o pipeline greenfield, partindo de uma ideia em linguagem natural e produzindo brainstorm, personas, PRD e specs SDD em `_solucao_sdd/`. Tem dois modos: guiado (passo a passo com CONTINUAR, termina nas specs) e expresso (entrevista única no início e execução de ponta a ponta, emendando no ciclo forward até o código). Use quando o usuário digitar "/solucao-novo", "/solucao-novo expresso", "solucao-novo", "começar projeto novo", "criar projeto do zero", "da ideia ao código" ou pedir para iniciar um produto greenfield.'
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -270,13 +270,13 @@ A sequência de agentes é a mesma do modo guiado, com estes overrides (em confl
 Ao concluir o `solucao-spec-sdd`, NÃO pare no handoff. Atualize `stage` para `enviar-requisitos` e continue:
 
 1. **solucao-requisitos** com argumento derivado da seção "Escopo (in)" do `prd.md`: a primeira feature é o MVP descrito no PRD. Overrides:
-   - Coleta de contexto greenfield: leia `prd.md`, `personas.md`, `ideation.md` e `sdd/*.md` no lugar de `architecture.md`, `domain.md`, `inventory.md` e `code-analysis.md`. As citações do requisitos apontam para esses arquivos.
+   - Coleta de contexto greenfield: leia `prd.md`, `personas.md`, `ideation.md` e `sdd/*.md` no lugar de `arquitetura.md`, `dominio.md`, `inventario.md` e `analise-codigo.md`. As citações do requisitos apontam para esses arquivos.
    - `[DÚVIDA]`: antes de registrar, tente responder com o conteúdo das specs SDD. As que sobrarem (máximo 3) não param o fluxo.
 2. **solucao-clarificar é pulado.** `[DÚVIDA]` remanescentes viram premissas 🟡 no `roadmap.md`, comportamento que o `solucao-plano` já prevê. A pergunta "prefere rodar clarificar antes?" é respondida pelo orquestrador: prosseguir.
 3. **solucao-plano** e **solucao-pendencia** com o mesmo contexto greenfield (specs SDD e PRD no lugar dos artefatos de descoberta).
-4. **solucao-codificacao** em cenário greenfield, que o próprio skill já suporta nativamente: a âncora é `<output_folder>/prd.md` mais pelo menos uma spec em `<output_folder>/sdd/` (no lugar de `architecture.md` + `domain.md`), e `legacy-impact.md`/`regression-watch.md` se adaptam conforme descrito no SKILL.md do codificacao. Reforço do modo expresso:
+4. **solucao-codificacao** em cenário greenfield, que o próprio skill já suporta nativamente: a âncora é `<output_folder>/prd.md` mais pelo menos uma spec em `<output_folder>/sdd/` (no lugar de `arquitetura.md` + `dominio.md`), e `legacy-impact.md`/`regression-watch.md` se adaptam conforme descrito no SKILL.md do codificacao. Reforço do modo expresso:
    - Escrita de código: o codificacao pode criar arquivos novos no projeto e editar arquivos criados por ele mesmo nesta execução (rastreados em `progress.jsonl`). Modificar arquivo pré-existente ao pipeline é parada legítima, nunca ação silenciosa.
-5. **auditoria e quality** continuam opcionais e fora do caminho expresso.
+5. **auditoria e qualidade** continuam opcionais e fora do caminho expresso.
 
 Ao final do codificacao com todas as ações `[X]`, atualize `stage` para `done` e exiba o relatório final expresso.
 

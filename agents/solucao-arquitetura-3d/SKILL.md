@@ -1,16 +1,6 @@
 ---
 name: solucao-arquitetura-3d
-description: >
-  Cria visualizações 3D interativas de arquitetura de software usando Three.js, gerando
-  HTML standalone com cenas navegáveis por câmera livre. Use esta skill sempre que o
-  usuário pedir para visualizar arquitetura, módulos, dependências, camadas ou hierarquia
-  de chamadas em 3D. Deve ser ativada quando o usuário mencionar termos como "code city",
-  "cidade de código", "arquitetura 3D", "dependency graph 3D", "module map 3D", "layer
-  stack 3D", "call graph 3D", "architecture tour", "tour pela arquitetura", "visualizar
-  software em 3D", "Three.js" no contexto de software, ou pedir para explorar a estrutura
-  de um sistema com câmera 3D. Funciona com JSON de módulos (nome, pasta, LOC, complexidade)
-  e dependências (grafo orientado). Sempre gera HTML standalone completo. Quando rodada
-  pelo Time Solucao Docs, usa Three.js servido localmente em assets/vendor/ (offline-first).
+description:  Gera visualizações tridimensionais interativas da arquitetura de software com Three.js, entregues como arquivos HTML autônomos (standalone) com cenas navegáveis por câmera livre. Deve ser utilizada sempre que o usuário solicitar a visualização em 3D da arquitetura, dos módulos, das dependências, das camadas ou da hierarquia de chamadas de um sistema. Deve ser acionada quando o usuário mencionar termos como "code city", "cidade de código", "arquitetura 3D", "dependency graph 3D", "module map 3D", "layer stack 3D", "call graph 3D", "architecture tour", "tour pela arquitetura", "visualizar software em 3D" ou "Three.js" no contexto de software, ou quando solicitar a exploração da estrutura de um sistema por meio de câmera 3D. Como entrada, recebe dados em formato JSON contendo a relação de módulos (com nome, diretório, quantidade de linhas de código — LOC — e índice de complexidade) e as dependências entre eles, representadas como um grafo orientado. Gera sempre um arquivo HTML autônomo e completo. Quando executada no contexto do Time Solucao Docs, utiliza a biblioteca Three.js disponibilizada localmente no diretório assets/vendor/, segundo a abordagem offline-first, sem dependência de recursos externos.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -44,7 +34,7 @@ Padrões compartilhados de Three.js, lighting, controles e performance vivem em 
 Os dados podem vir de:
 
 - **JSON inline**: usuário fornece `modules.json` (lista de módulos) e/ou `deps.json` (grafo de dependências).
-- **Caminho de arquivo**: usuário aponta para JSONs em `_solucao_documentos/assets/data/` (gerados pelo agente `/solucao-documentation`).
+- **Caminho de arquivo**: usuário aponta para JSONs em `_solucao_documentos/assets/data/` (gerados pelo agente `/solucao-documentos`).
 - **Solicitado ao usuário**: se a skill é invocada sem dados, perguntar caminho ou pedir colagem inline.
 
 **Schema esperado de `modules.json`**:
@@ -147,7 +137,7 @@ Consultar `references/THREE_PATTERNS.md` para setup base (renderer, cena, câmer
 
 O output é sempre HTML standalone. Salvar no caminho indicado pelo agente orquestrador (geralmente `_solucao_documentos/arquitetura.html`).
 
-Quando invocada fora do contexto do `/solucao-documentation`, perguntar caminho de destino ou usar `<modo>-<timestamp>.html` no diretório atual.
+Quando invocada fora do contexto do `/solucao-documentos`, perguntar caminho de destino ou usar `<modo>-<timestamp>.html` no diretório atual.
 
 ## Diretrizes de qualidade
 
