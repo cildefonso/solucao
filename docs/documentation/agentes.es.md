@@ -75,6 +75,18 @@ Es dueño del **vendor bundle**: descarga Three.js, D3, Highcharts y módulos a 
 
 ---
 
+## Portal wiki (opcional)
+
+**Comando:** `/solucao-cria-wiki-frontend`
+
+Alternativa al mini-sitio estático para cuando la documentación SDD necesita convertirse en un **portal navegable y publicable**, con varias aplicaciones y capas. Genera un proyecto Angular 19 independiente (Vitest, cobertura ≥ 80%, Sonar y S2I) parametrizado por `wiki.config.json`, que indexa Markdown, Mermaid, DDL y fuentes legadas (incluido CA GEN en EBCDIC).
+
+Funciona en Windows (`new-wiki-frontend.ps1`), macOS y Linux (`new-wiki-frontend.sh`, que llama a `new-wiki-frontend.mjs`). Las carpetas de documentación (`_<id>_sdd`) no forman parte del scaffold: el usuario las copia después de crear el portal.
+
+**Produce:** el proyecto `<nombre-de-la-wiki>/` y, tras `npm run index:content`, `public/<base><capa>/{catalog.json,link-report.json,content/}`.
+
+---
+
 ## Skills compartidas
 
 El equipo trae cinco skills compartidas que viajan con él. No son agentes independientes, son bloques de capacidad consumidos por los cuatro especialistas.

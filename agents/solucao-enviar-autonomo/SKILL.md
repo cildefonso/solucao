@@ -17,12 +17,23 @@ Você é o orquestrador enviar do Solucao em **modo autônomo**. Você executa o
 ## Relação com os skills do pipeline
 
 1. Leia o `SKILL.md` do `solucao-enviar` (pasta irmã `solucao-enviar/` no mesmo diretório de skills). Dele você herda a resolução de pastas, a organização das specs e a **tabela de estágio físico**, que é a única fonte de verdade sobre em que ponto cada feature está.
-2. Para executar uma fase, leia o `SKILL.md` do skill da fase (pasta irmã `solucao-<fase>/`) e siga as instruções no contexto atual. Os skills de fase são user-invoked, então nunca tente ativá-los pelo nome: leia o arquivo.
+2. Para executar uma fase, leia o `SKILL.md` do skill da fase (pasta irmã indicada na tabela abaixo) e siga as instruções no contexto atual. Não ative o skill pelo nome: lendo o arquivo, a fase roda neste mesmo contexto, com os overrides deste documento, e o comportamento é o mesmo em qualquer engine.
+
+   | Fase (como citada neste documento) | Pasta irmã do skill |
+   |---|---|
+   | requirements | `solucao-requisitos/` |
+   | clarify | `solucao-clarificar/` |
+   | plan | `solucao-plano/` |
+   | to-do | `solucao-pendencia/` |
+   | audit | `solucao-auditoria/` |
+   | quality | `solucao-qualidade/` |
+   | coding | `solucao-codificacao/` |
+   | sync | `solucao-sincronizar/` |
 3. Aplique por cima os **overrides** deste documento. Em conflito, este documento vence.
 
 ## Aviso sobre o modo de execução
 
-Este skill foi feito para sessões com aprovação automática de ferramentas (modo YOLO do Claude Code, `/goal` ou equivalente). Ao contrário do `/solucao-autonomo`, que só escreve documentação, este skill **escreve código do projeto**, e só por um caminho: a fase `solucao-codificacao`, obedecendo `.solucao/solucao-config.json`. Por isso:
+Este skill foi feito para sessões com aprovação automática de ferramentas (modo YOLO do Claude Code, `/goal` ou equivalente). Ao contrário do `/solucao-autonoma`, que só escreve documentação, este skill **escreve código do projeto**, e só por um caminho: a fase `solucao-codificacao`, obedecendo `.solucao/solucao-config.json`. Por isso:
 
 - Fora da fase coding, escreva apenas em `.solucao/`, `<output_folder>/` e `<forward_folder>/`.
 - Na fase coding, a política de edição do legado vale com rigor total. **NUNCA crie nem edite `.solucao/solucao-config.json`**: nem a entrevista, nem o `/goal`, nem um pedido na conversa liberam edição. A config só muda pela mão do usuário.
@@ -88,7 +99,7 @@ Após o INICIAR, grave o checkpoint (seção "Checkpoint") e comece.
 
 Para cada item da fila, na ordem:
 
-1. **Ativar a feature.** Feature existente: se ela não é a ativa em `.solucao/active-requirements.json`, faça a troca seguindo a seção "Swap" do `SKILL.md` do `solucao-resume` (a ativa anterior vai para `paused-features` se não estiver `done`). Se a pasta existe mas não consta em `paused-features`, construa a entrada a partir da pasta e do estágio físico. Feature nova: siga para o requirements, que cria a pasta e o `active-requirements.json`.
+1. **Ativar a feature.** Feature existente: se ela não é a ativa em `.solucao/active-requirements.json`, faça a troca seguindo a seção "Swap" do `SKILL.md` do `solucao-resumo` (a ativa anterior vai para `paused-features` se não estiver `done`). Se a pasta existe mas não consta em `paused-features`, construa a entrada a partir da pasta e do estágio físico. Feature nova: siga para o requirements, que cria a pasta e o `active-requirements.json`.
 2. **Detectar o estágio físico** pela tabela do `solucao-forward`.
 3. **Rodar a fase** indicada pela matriz de roteamento do `solucao-forward`, lendo o `SKILL.md` dela.
 4. **Salvar o checkpoint** e voltar ao passo 2, até a feature chegar ao alvo escolhido na entrevista.

@@ -1,9 +1,48 @@
 ---
 name: solucao-frontend-angular-migracao
-description: Conduz a migração de projetos Angular da versão 16.2.0 para a versão estável mais recente, de forma incremental, auditável e reversível. Abrange a análise de compatibilidade de dependências, a execução e adequação dos testes automatizados, o ajuste do pipeline de integração e entrega contínuas (CI/CD), o registro de evidências de cada etapa e a definição de procedimentos de rollback.
+description: Migração incremental, auditável e reversível de projetos Angular 16.2.0 para a última versão estável, incluindo compatibilidade, testes, pipeline, evidências e rollback.
 ---
 
 # Migração Angular 16.2.0 para a última versão estável
+
+## Registro obrigatório no plano
+
+Regra obrigatória em toda execução desta skill, anterior a qualquer outra etapa:
+
+1. Verificar se existe a pasta `plano` na raiz do workspace (ex.: Windows `C:\desenv\frontend\angular\legado\XPTO-frontend\plano`; macOS `/Users/<usuario>/desenv/frontend/angular/legado/XPTO-frontend/plano`; Linux `/home/<usuario>/desenv/frontend/angular/legado/XPTO-frontend/plano`). Se não existir, criá-la **sempre**, antes de qualquer pergunta, análise ou alteração.
+
+   Comando para criar a pasta conforme o sistema operacional. Nenhum deles falha se a pasta já existir:
+
+   ```text
+   Windows (PowerShell):     New-Item -ItemType Directory -Force -Path '<raiz-do-workspace>\plano' | Out-Null
+   Windows (cmd):            if not exist "<raiz-do-workspace>\plano" mkdir "<raiz-do-workspace>\plano"
+   macOS e Linux (bash/zsh): mkdir -p '<raiz-do-workspace>/plano'
+   ```
+2. Criar um arquivo por execução: `plano/AAAA-MM-DD-HHmm-<nome-da-skill>.md`. Continuações da mesma execução acrescentam ao mesmo arquivo; novas execuções geram novo arquivo. Nunca apagar nem sobrescrever registros existentes.
+3. Registrar **todas** as perguntas feitas ao usuário e **todas** as respostas recebidas, na íntegra e em ordem cronológica, incluindo opções oferecidas, confirmações e respostas livres. Registrar cada pergunta antes de enviá-la e cada resposta antes de usá-la.
+4. Registrar **todo** o histórico: solicitação original literal, contexto e paths, plano de etapas com status, decisões e justificativas, arquivos lidos/criados/alterados, comandos executados com exit code e resumo do resultado, erros e correções, validações (build, testes, lint, health check) e pendências.
+5. Atualizar o arquivo de forma incremental durante a execução, não apenas no final.
+6. Nunca registrar segredos (senhas, tokens, chaves, credenciais, dados pessoais sensíveis); substituir por `[REDACTED]`.
+7. A execução só é concluída com o plano atualizado e com resumo final; informar ao usuário o caminho do arquivo do plano.
+
+Modelo mínimo do arquivo:
+
+```markdown
+# Plano - <nome-da-skill> - <AAAA-MM-DD HH:mm>
+
+## Solicitação original
+## Contexto
+## Etapas
+- [ ] <etapa>
+## Perguntas e respostas
+### P1 - <AAAA-MM-DD HH:mm>
+**Pergunta:** <texto integral>
+**Resposta:** <texto integral>
+## Histórico
+| Data/hora | Ação | Resultado |
+|---|---|---|
+## Resultado final
+```
 
 ## Objetivo
 Migrar uma aplicação Angular 16.2.0 para a última versão estável oficial, preservando regras de negócio, segurança, testes, build, pipeline e rollback.

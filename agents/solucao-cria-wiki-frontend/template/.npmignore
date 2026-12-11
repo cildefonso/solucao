@@ -1,0 +1,7 @@
+# Mantém fora do pacote npm o que o desenvolvimento local do template gera.
+# (O .gitignore do template é publicado como "gitignore" e renomeado pelo script.)
+node_modules/
+coverage/
+reports/
+dist/
+.angular/

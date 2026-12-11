@@ -1,7 +1,7 @@
 ---
 name: solucao-cria-wiki-frontend
 description: 'Cria a estrutura de um portal "wiki frontend" Angular com nome dinâmico (ex.: XPTO-wiki-frontend), a partir do template da skill, para publicar documentação SDD em Markdown, Mermaid, DDL e textos legados. Coleta nome da wiki, diretório de destino, aplicações documentadas, camadas, rótulos do menu e porta; gera o projeto parametrizado por wiki.config.json, sem incluir pastas de documentação (_<sigla>_sdd), e orienta a validação por testes, indexação, build e health check.'
-argument-hint: 'Nome da wiki, diretório pai e aplicações documentadas (ex.: XPTO-wiki-frontend; C:\dev ou ~/dev; XPTO,XPTO Mobile)'
+argument-hint: 'Nome da wiki, pasta do projeto e aplicações documentadas (ex.: XPTO-wiki-frontend; C:\dev\XPTO-wiki-frontend ou ~/dev/XPTO-wiki-frontend; XPTO,XPTO Mobile)'
 user-invocable: true
 ---
 
@@ -9,7 +9,15 @@ user-invocable: true
 
 Todos os valores (sistema, organização, menu, pastas, pacote, título, wiki) são sempre informados pelo usuário. `XPTO-wiki-frontend` é apenas um exemplo; nunca invente nomes, siglas ou rótulos que o usuário não informou.
 
-Gera um portal Angular independente para navegar pela documentação SDD de uma ou mais aplicações. O conteúdo do portal vem do diretório [template/](template/). O script [scripts/new-wiki-frontend.ps1](scripts/new-wiki-frontend.ps1) copia esse template e o parametriza.
+Gera um portal Angular independente para navegar pela documentação SDD de uma ou mais aplicações. O conteúdo do portal vem do diretório [template/](template/), que é copiado e parametrizado por um destes scripts equivalentes (mesmos parâmetros, validações e saída):
+
+| Sistema | Script |
+| --- | --- |
+| Windows | [scripts/new-wiki-frontend.ps1](scripts/new-wiki-frontend.ps1) (PowerShell) |
+| macOS e Linux | [scripts/new-wiki-frontend.sh](scripts/new-wiki-frontend.sh), que chama [scripts/new-wiki-frontend.mjs](scripts/new-wiki-frontend.mjs) |
+| Qualquer sistema com Node | `node scripts/new-wiki-frontend.mjs` |
+
+Detecte o sistema operacional do usuário antes de executar. No macOS e no Linux, nunca dependa do PowerShell (`pwsh` não vem instalado).
 
 Stack do template: Angular 19.2, TypeScript 5.8, Vitest 4 (`@analogjs/vitest-angular`, jsdom, cobertura v8 ≥ 80%), marked, mermaid e DOMPurify. Os pacotes `npm` são pinados em `package-lock.json`, com `packageManager` npm@11.8.0.
 
@@ -64,12 +72,12 @@ Pergunte ao usuário, usando a ferramenta de perguntas, **todos** os itens obrig
 4. **Nome do grupo do menu** (`-MenuGroup`).
 5. **Nome do subgrupo do menu** (`-MenuSubgroup`).
 6. **Pasta completa do projeto** (`-Destination`) — caminho completo da pasta a ser criada. Ao perguntar, apresentar exemplos nos três formatos: Windows `C:\dev\<nome-da-wiki>`, Linux `/home/<usuario>/dev/<nome-da-wiki>`, macOS `/Users/<usuario>/dev/<nome-da-wiki>`. É usada exatamente como informada; o script não anexa o nome da wiki. O script aborta, sem gravar nada, se o destino já contiver arquivos do template. Não apague nem sobrescreva arquivos sem confirmação.
-7. **Pacote npm / projeto Angular** (`-PackageName`) — minúsculas, números, ponto e hífen.
-8. **Título do portal** (`-PortalTitle`).
-9. **Nome da wiki** (`-WikiName`) — letras sem acento, números e hífen.
+7. **Título do portal** (`-PortalTitle`).
+8. **Nome da wiki** (`-WikiName`) — letras sem acento, números e hífen. Também é o padrão do pacote npm, em minúsculas.
 
 **Opcionais:**
 
+9. **Pacote npm / projeto Angular** (`-PackageName`) — minúsculas, números, ponto e hífen. Padrão: o nome da wiki em minúsculas (ex.: `XPTO-wiki-frontend` → `xpto-wiki-frontend`). Pergunte só se o usuário quiser outro nome.
 10. **Aplicações documentadas** (`-Applications`), na ordem do menu. A primeira é a padrão. Cada item pode ser `ROTULO` ou `ROTULO=pasta`. Sem pasta, o padrão é `_<id>_sdd`. Se não informadas, usa-se o nome do sistema.
 11. Demais parâmetros, com padrão:
 
@@ -99,12 +107,25 @@ Os tokens `__PROJECT_NAME__`, `__PORTAL_TITLE__` e `__DEV_PORT__` são substitu�
 
 ## 3. Execução
 
+**Windows (PowerShell):**
+
 ```powershell
 & '<skill>\scripts\new-wiki-frontend.ps1' -WikiName '<nome-da-wiki>' -SystemName '<sistema>' `
-  -Destination '<pasta-completa-do-projeto>' -PackageName '<pacote-npm>' -PortalTitle '<titulo>' `
+  -Destination '<pasta-completa-do-projeto>' -PortalTitle '<titulo>' `
   -Organization '<organizacao>' -MenuGroup '<grupo>' -MenuSubgroup '<subgrupo>' `
   -Applications '<app1>','<app2>' -Port 4201
 ```
+
+**macOS e Linux (sh + Node):**
+
+```bash
+'<skill>/scripts/new-wiki-frontend.sh' --wiki-name '<nome-da-wiki>' --system-name '<sistema>' \
+  --destination '<pasta-completa-do-projeto>' --portal-title '<titulo>' \
+  --organization '<organizacao>' --menu-group '<grupo>' --menu-subgroup '<subgrupo>' \
+  --application '<app1>' --application '<app2>' --port 4201
+```
+
+Correspondência dos parâmetros: `-PackageName` → `--package-name`, `-Subtitle` → `--subtitle`, `-BrandMark` → `--brand-mark`; `-Applications` e `-Layers` (listas) viram `--application` e `--layer` repetidos. O `.sh` só verifica o Node e repassa os argumentos ao `.mjs`; em qualquer sistema também vale `node '<skill>/scripts/new-wiki-frontend.mjs' ...`.
 
 No projeto gerado:
 
@@ -113,7 +134,9 @@ No projeto gerado:
 3. Peça ao usuário para copiar as pastas de documentação para a raiz, no formato `<source>/<camada>/...`.
 4. Execute `npm run index:content`. Ele gera `public/<base><camada>/{catalog.json,link-report.json,content/}`.
 5. Execute `npm run build` para gerar o build de produção em `dist/`.
-6. Execute `npm start` e valide com `curl.exe --noproxy "*" -m 15 http://localhost:<porta>/`, que deve retornar HTTP 200. Valide também `/favicon.ico` e `/<camada>/catalog.json` (HTTP 200).
+6. Execute `npm start` e valide que `http://localhost:<porta>/` retorna HTTP 200. Valide também `/favicon.ico` e `/<camada>/catalog.json` (HTTP 200):
+   - Windows: `curl.exe --noproxy "*" -m 15 -o NUL -w "%{http_code}" http://localhost:<porta>/`
+   - macOS e Linux: `curl --noproxy '*' -m 15 -o /dev/null -w '%{http_code}' http://localhost:<porta>/`
 7. Se houver fontes CA GEN/mainframe, confirme no catálogo que aparecem legíveis (ex.: `IDENTIFICATION DIVISION`), e não como `@@@@`.
 
 ## 4. Estrutura gerada
@@ -122,6 +145,7 @@ No projeto gerado:
 wiki.config.json          # fonte única: marca, menu, aplicações e camadas
 angular.json, package.json, package-lock.json, tsconfig*.json, vitest.config.mjs
 sonar-project.properties, .editorconfig, .prettierrc, .gitignore, .gitattributes, README.md
+                          # .gitignore vem de template/gitignore (o npm descarta .gitignore ao publicar)
 .s2i/bin/{assemble,run}   # LF obrigatório (garantido por .gitattributes)
 .vscode/{extensions,launch,tasks}.json
 public/favicon.ico        # binário: copiado sem substituição de tokens
@@ -148,3 +172,5 @@ Para incluir uma aplicação depois, adicione um item em `applications[]` no arq
 | Fonte CA GEN exibida como `@@@@…ÉÄÅÕ` | Arquivo EBCDIC fora do padrão (não múltiplo de 80 bytes ou com CR/LF). Reexportar em registros fixos de 80 colunas ou converter para UTF-8 |
 | `^M` / `bad interpreter` no S2I | `.s2i/bin/*` com CRLF. Manter `.gitattributes` e normalizar com `git add --renormalize .` |
 | `localhost` trava no `Invoke-WebRequest` | Usar `curl.exe --noproxy "*"` |
+| `pwsh: command not found` no macOS/Linux | Usar `scripts/new-wiki-frontend.sh` (ou `node scripts/new-wiki-frontend.mjs`); não é preciso instalar o PowerShell |
+| `Permission denied` ao rodar o `.sh` | `chmod +x '<skill>/scripts/new-wiki-frontend.sh'` ou rodar `sh '<skill>/scripts/new-wiki-frontend.sh' ...` |

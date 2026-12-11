@@ -8,7 +8,7 @@ user-invocable: true
 
 # Desenvolvimento Incremental de Novas Funcionalidades em Microsserviços Quarkus
 
-Esta skill guia e executa o desenvolvimento de **novas funcionalidades** de forma incremental em projetos de microsserviços Java com Quarkus criados a partir do padrão arquitetural de referência do **`solucao-quarkus-microservice`**.
+Esta skill guia e executa o desenvolvimento de **novas funcionalidades** de forma incremental em projetos de microsserviços Java com Quarkus criados a partir do padrão arquitetural de referência do **`solucao-microservice-quarkus`**.
 
 ## Logging obrigatório
 
@@ -18,7 +18,7 @@ Toda classe com método explicitamente declarado deve importar `utils.Constantes
 
 ## Quando Utilizar Esta Skill
 
-- Quando o projeto base já existe (criado ou alinhado com a skill `solucao-quarkus-microservice`).
+- Quando o projeto base já existe (criado ou alinhado com a skill `solucao-microservice-quarkus`).
 - Quando o usuário solicitar:
   - *"Criar nova funcionalidade no projeto"*
   - *"Adicionar novo endpoint / recurso REST"*

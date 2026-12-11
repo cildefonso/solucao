@@ -7,7 +7,7 @@ user-invocable: true
 
 # Scaffold Dinâmico de Microsserviço Spring Boot
 
-Esta skill adapta a arquitetura, a coleta interativa e os requisitos de qualidade da skill `solucao-quarkus-microservice` para **Spring Boot**. Preservar os padrões de negócio e organização em camadas; substituir somente os componentes que dependem do framework/build/hosting. Não copiar APIs, dependências, propriedades, endpoints de diagnóstico nem scripts Quarkus.
+Esta skill adapta a arquitetura, a coleta interativa e os requisitos de qualidade da skill `solucao-microservice-quarkus` para **Spring Boot**. Preservar os padrões de negócio e organização em camadas; substituir somente os componentes que dependem do framework/build/hosting. Não copiar APIs, dependências, propriedades, endpoints de diagnóstico nem scripts Quarkus.
 
 A skill não inclui template/script de projeto. Gerar os arquivos durante a execução com Spring Initializr oficial ou por criação direta, conferindo as versões e APIs na documentação oficial vigente. Não utilizar versões fixas de exemplos antigos sem verificar compatibilidade com Java escolhido e dependências.
 

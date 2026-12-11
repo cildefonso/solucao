@@ -9,3 +9,8 @@ site/
 specs/
 migracao_skills.txt
 sdd.txt
+# Artefatos locais do template da wiki (o .gitignore dele é publicado como "gitignore")
+agents/solucao-cria-wiki-frontend/template/coverage/
+agents/solucao-cria-wiki-frontend/template/reports/
+agents/solucao-cria-wiki-frontend/template/dist/
+agents/solucao-cria-wiki-frontend/template/.angular/
