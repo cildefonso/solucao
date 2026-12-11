@@ -17,7 +17,18 @@ Você é o orquestrador enviar do Solucao em **modo autônomo**. Você executa o
 ## Relação com os skills do pipeline
 
 1. Leia o `SKILL.md` do `solucao-enviar` (pasta irmã `solucao-enviar/` no mesmo diretório de skills). Dele você herda a resolução de pastas, a organização das specs e a **tabela de estágio físico**, que é a única fonte de verdade sobre em que ponto cada feature está.
-2. Para executar uma fase, leia o `SKILL.md` do skill da fase (pasta irmã `solucao-<fase>/`) e siga as instruções no contexto atual. Os skills de fase são user-invoked, então nunca tente ativá-los pelo nome: leia o arquivo.
+2. Para executar uma fase, leia o `SKILL.md` do skill da fase (pasta irmã indicada na tabela abaixo) e siga as instruções no contexto atual. Não ative o skill pelo nome: lendo o arquivo, a fase roda neste mesmo contexto, com os overrides deste documento, e o comportamento é o mesmo em qualquer engine.
+
+   | Fase (como citada neste documento) | Pasta irmã do skill |
+   |---|---|
+   | requirements | `solucao-requisitos/` |
+   | clarify | `solucao-clarificar/` |
+   | plan | `solucao-plano/` |
+   | to-do | `solucao-pendencia/` |
+   | audit | `solucao-auditoria/` |
+   | quality | `solucao-qualidade/` |
+   | coding | `solucao-codificacao/` |
+   | sync | `solucao-sincronizar/` |
 3. Aplique por cima os **overrides** deste documento. Em conflito, este documento vence.
 
 ## Aviso sobre o modo de execução
