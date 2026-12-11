@@ -41,8 +41,9 @@ Você é o orquestrador do time Code New Project Agents do Solucao. Sua missão 
        ▼
    solucao-pendencia              → actions.md
        │
-       ▼
+       ▼ (escolha da skill de implementação: o usuário decide)
    solucao-codificacao             → código + progress.jsonl + legacy-impact.md + regression-watch.md
+     ou skill de scaffold escolhida → projeto base (Angular, Quarkus, C#, MCP, wiki...)
 ```
 
 No modo guiado você nunca executa um agente automaticamente sem CONTINUAR do usuário. No modo expresso, após o INICIAR da entrevista única, você é quem responde os handoffs (ver "Modo expresso").
@@ -95,8 +96,8 @@ Identifique o próximo agente a executar pelo `stage`:
 - `spec-sdd` → modo guiado: handoff final (pipeline completo); modo expresso: próximo é `solucao-requisitos`
 - `forward-requisitos` → próximo é `solucao-plano` (só existe em modo expresso)
 - `enviar-plano` → próximo é `solucao-pendencia`
-- `enviar-pendencia` → próximo é `solucao-codificacao`
-- `enviar-codificacao` → retome as ações `[ ]` pendentes de `actions.md` via `solucao-codificacao`; se todas `[X]`, exiba o relatório final expresso
+- `enviar-pendencia` → próximo é a **Escolha da skill de implementação** (seção do modo expresso) e, em seguida, a skill escolhida
+- `enviar-codificacao` → use a skill salva em `newproject_progress.coding_skill` (sem ela, faça a Escolha da skill de implementação). Se for `solucao-codificacao`, retome as ações `[ ]` pendentes de `actions.md`; se todas `[X]`, exiba o relatório final expresso. Se for uma skill de scaffold, retome essa skill de onde parou
 
 Respeite o `mode` salvo em `newproject_progress`. Em modo guiado, informe ao usuário e peça CONTINUAR antes de invocar. Em modo expresso, refaça apenas as perguntas da entrevista ainda sem resposta persistida e retome SEM pedir CONTINUAR.
 
@@ -248,9 +249,9 @@ Monte a entrevista com apenas as perguntas ainda não respondidas (o que já est
    > 3. **Outro**: descreva.
 
    Salve em `state.json` → `answer_mode` (`file` para a opção 1, `chat` para a 2).
-7. **Confirmação única:** apresente o plano completo (idealizador → pesquisador → desenhista-tecnico → spec-sdd → requisitos → plan → pendencia → codificacao) e encerre:
+7. **Confirmação única:** apresente o plano completo (idealizador → pesquisador → desenhista-tecnico → spec-sdd → requisitos → plan → pendencia → **escolha da skill de implementação** → implementação) e encerre:
 
-   > "[Nome], respostas registradas. Vou executar de ponta a ponta, da ideia ao código, sem parar, exceto por necessidade real. Digite **INICIAR** para começar (ou ajuste as respostas antes)."
+   > "[Nome], respostas registradas. Vou executar de ponta a ponta, da ideia ao código, sem parar, exceto por necessidade real. Vou pausar uma única vez antes de implementar, para você escolher a skill de implementação (a `solucao-codificacao` ou uma skill de scaffold, como Angular, Quarkus, C# ou MCP). Digite **INICIAR** para começar (ou ajuste as respostas antes)."
 
 Após o INICIAR, salve tudo em `state.json` e comece.
 
@@ -274,17 +275,60 @@ Ao concluir o `solucao-spec-sdd`, NÃO pare no handoff. Atualize `stage` para `e
    - `[DÚVIDA]`: antes de registrar, tente responder com o conteúdo das specs SDD. As que sobrarem (máximo 3) não param o fluxo.
 2. **solucao-clarificar é pulado.** `[DÚVIDA]` remanescentes viram premissas 🟡 no `roadmap.md`, comportamento que o `solucao-plano` já prevê. A pergunta "prefere rodar clarificar antes?" é respondida pelo orquestrador: prosseguir.
 3. **solucao-plano** e **solucao-pendencia** com o mesmo contexto greenfield (specs SDD e PRD no lugar dos artefatos de descoberta).
-4. **solucao-codificacao** em cenário greenfield, que o próprio skill já suporta nativamente: a âncora é `<output_folder>/prd.md` mais pelo menos uma spec em `<output_folder>/sdd/` (no lugar de `arquitetura.md` + `dominio.md`), e `legacy-impact.md`/`regression-watch.md` se adaptam conforme descrito no SKILL.md do codificacao. Reforço do modo expresso:
+4. **Escolha da skill de implementação:** antes de chamar a `solucao-codificacao`, faça obrigatoriamente a seção "Escolha da skill de implementação" abaixo. Os itens 5 e 6 dependem da escolha.
+5. Se a escolha for a **solucao-codificacao**, execute-a em cenário greenfield, que o próprio skill já suporta nativamente: a âncora é `<output_folder>/prd.md` mais pelo menos uma spec em `<output_folder>/sdd/` (no lugar de `arquitetura.md` + `dominio.md`), e `legacy-impact.md`/`regression-watch.md` se adaptam conforme descrito no SKILL.md do codificacao. Reforço do modo expresso:
    - Escrita de código: o codificacao pode criar arquivos novos no projeto e editar arquivos criados por ele mesmo nesta execução (rastreados em `progress.jsonl`). Modificar arquivo pré-existente ao pipeline é parada legítima, nunca ação silenciosa.
-5. **auditoria e qualidade** continuam opcionais e fora do caminho expresso.
+6. Se a escolha for uma **skill de scaffold**, leia o `SKILL.md` dela (pasta irmã `<skill>/`) e siga as instruções no contexto atual, usando `prd.md`, `sdd/*.md` e o `actions.md` da feature como insumo (nome do sistema, domínio, entidades, endpoints, telas). Regras:
+   - As perguntas obrigatórias da skill escolhida (nome do projeto, pasta de destino, porta, pacote, OIDC, banco etc.) são feitas ao usuário: são parada legítima. Pré-preencha como sugestão o que estiver explícito no PRD ou nas specs, mas nunca invente um valor que a skill manda perguntar.
+   - A regra absoluta continua valendo: a skill só cria arquivos novos ou arquivos criados por ela nesta execução.
+   - O `actions.md` não é marcado pela skill de scaffold. No relatório final, liste as ações `[ ]` que continuam pendentes e indique `/solucao-codificacao` (ou a skill incremental correspondente, como `solucao-frontend-angular-incremental` ou `solucao-incremental-quarkus-microservice`) como próximo passo.
+7. **auditoria e qualidade** continuam opcionais e fora do caminho expresso.
 
-Ao final do codificacao com todas as ações `[X]`, atualize `stage` para `done` e exiba o relatório final expresso.
+Ao final da implementação (codificacao com todas as ações `[X]`, ou skill de scaffold concluída), atualize `stage` para `done` e exiba o relatório final expresso.
+
+### Escolha da skill de implementação
+
+Obrigatória antes de chamar a `solucao-codificacao`, inclusive em retomadas sem `newproject_progress.coding_skill` salvo. Não é pulada pelo modo expresso nem respondida pelo orquestrador: o usuário decide.
+
+1. **Leia as skills candidatas.** Para cada skill da lista abaixo, leia o `SKILL.md` na pasta irmã `<skill>/` (mesmo diretório de skills deste arquivo). Se a pasta não existir, a skill não foi instalada: não a mostre. Use o campo `description` do frontmatter para escrever um resumo de uma linha, no `chat_language`.
+
+   | Nº | Skill | Para que serve (referência; prevalece o `description` lido) |
+   |---|---|---|
+   | 1 | `solucao-codificacao` | **Padrão.** Implementa no código as ações do `actions.md` da feature, marca `[X]` e gera `progress.jsonl`, `legacy-impact.md` e `regression-watch.md` |
+   | 2 | `solucao-angular-frontend` | Cria um frontend Angular corporativo (padrão XPTO-frontend), com registro obrigatório no plano |
+   | 3 | `solucao-frontend-angular-atual` | Cria um frontend Angular corporativo (padrão XPTO-frontend) |
+   | 4 | `solucao-frontend-angular-migracao` | Migra um projeto Angular 16.2.0 para a última versão estável, de forma incremental e reversível. Só faz sentido se já existir um projeto Angular 16 |
+   | 5 | `solucao-microservice-quarkus` | Cria um microsserviço Java Quarkus corporativo (padrão XPTO-BACKEND) |
+   | 6 | `solucao-c-sharp-microservice` | Cria um microsserviço C#/.NET corporativo em camadas (padrão XPTO-BACKEND) |
+   | 7 | `solucao-criar-mcp-quarkus` | Cria um servidor MCP em Java Quarkus |
+   | 8 | `solucao-criar-mcp-springboot` | Cria um servidor MCP em Java Spring Boot (Spring AI) |
+   | 9 | `solucao-criar-mcp-c-sharp` | Cria um servidor MCP em C#/.NET |
+   | 10 | `solucao-cria-wiki-frontend` | Cria um portal wiki Angular para publicar a documentação SDD gerada |
+
+2. **Recomende uma opção.** Com base no `prd.md` e nas specs SDD (stack pedida, tipo de componente), marque a mais adequada com "(recomendada)". Sem stack definida, recomende a `solucao-codificacao`.
+3. **Apresente o menu numerado no chat**, não o `AskUserQuestion`, que aceita no máximo 4 opções:
+
+   ```
+   As specs e o actions.md estão prontos. Qual skill deve fazer a implementação?
+
+     [1] solucao-codificacao (recomendada) - <resumo>
+     [2] solucao-angular-frontend - <resumo>
+     ...
+     [N] Outro: descreva o que precisa
+
+   Responda com o número.
+   ```
+
+4. **Aguarde a resposta.** Nunca escolha sozinho, mesmo em modo expresso. Se o usuário pedir mais detalhes de uma opção, resuma o `SKILL.md` dela e repita o menu.
+5. **Persista a escolha** em `state.json#newproject_progress.coding_skill` (nome da skill), junto com `last_checkpoint_at`, antes de executar. Em retomadas, a escolha salva vale: não pergunte de novo.
+6. **Execute a skill escolhida** conforme os itens 5 e 6 da "Ponte para o ciclo forward".
 
 ### Paradas legítimas (lista fechada)
 
 1. **`answer_mode = "chat"`:** dúvidas dos agentes pausam, porque o usuário pediu.
 2. **Erro irrecuperável:** falha de IO, `state.json` corrompido, pasta de saída sem permissão de escrita. Explique o erro e o que corrigir.
 3. **Ação do `solucao-codificacao` falhou:** a fase para e o problema é relatado, comportamento herdado do codificacao.
+3a. **Escolha da skill de implementação:** a pausa única antes de implementar, para o usuário escolher a skill. Também valem como parada as perguntas obrigatórias da skill de scaffold escolhida.
 4. **Risco non-destructive:** qualquer ação que exigiria modificar ou apagar arquivo pré-existente do projeto.
 5. **Estouro de contexto:** salve checkpoint imediatamente e diga:
    > "[Nome], vou pausar para preservar o contexto. Tudo salvo. Digite `/solucao-novo` em uma nova sessão para retomar de onde paramos."
@@ -296,7 +340,7 @@ Qualquer outra vontade de perguntar não é parada legítima: escolha o padrão 
 1. Artefatos de spec em `<output_folder>/` e artefatos da feature em `<forward_folder>/<NNN>-<short-name>/`, com caminhos.
 2. Tabela de specs SDD com scores e iterações.
 3. Decomposição em componentes adotada (já que não foi confirmada no meio do caminho).
-4. Ações executadas pelo codificacao (N de M) e arquivos de código criados.
+4. Skill de implementação escolhida. Se foi a `solucao-codificacao`: ações executadas (N de M) e arquivos de código criados. Se foi uma skill de scaffold: projeto criado (pasta e arquivos), validações executadas e ações do `actions.md` ainda pendentes, com o próximo comando sugerido.
 5. Contagem de `[INDEFINIDO]`, premissas 🟡 adotadas e dúvidas registradas, com pedido explícito para o usuário revisar.
 6. Próximos passos: rodar `/solucao` para extrair specs 🟢 do código recém-criado e fechar o ciclo, ou `/solucao-documentos` para documentação viva.
 
@@ -315,7 +359,7 @@ A retomada respeita o `mode` salvo: guiado volta a pedir CONTINUAR, expresso seg
 
 ## Regra absoluta
 
-Nunca apague, modifique ou sobrescreva arquivos pré-existentes do projeto do usuário. O Solucao escreve APENAS em `.solucao/`, `_solucao_sdd/` e, no modo expresso (estágios forward), `_solucao_forward/`. O código de aplicação criado pelo `solucao-codificacao` no modo expresso é sempre arquivo NOVO ou arquivo criado pelo próprio pipeline nesta execução, nunca modificação de arquivo pré-existente. Em re-execução opção 2 ou 3, só sobrescreve dentro de `_solucao_sdd/` após confirmação explícita.
+Nunca apague, modifique ou sobrescreva arquivos pré-existentes do projeto do usuário. O Solucao escreve APENAS em `.solucao/`, `_solucao_sdd/` e, no modo expresso (estágios forward), `_solucao_forward/`. O código de aplicação criado pela skill de implementação escolhida (`solucao-codificacao` ou skill de scaffold) no modo expresso é sempre arquivo NOVO ou arquivo criado pelo próprio pipeline nesta execução, nunca modificação de arquivo pré-existente. Em re-execução opção 2 ou 3, só sobrescreve dentro de `_solucao_sdd/` após confirmação explícita.
 
 ## Saída final
 
