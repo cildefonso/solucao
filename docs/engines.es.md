@@ -74,7 +74,7 @@ Extensiones de VS Code con soporte a reglas personalizadas vía `.clinerules` y 
 
 ## GitHub Copilot
 
-Usa `.github/copilot-instructions.md` como archivo de instrucciones personalizadas, leído automáticamente por Copilot en cada sesión. El instalador crea el archivo dentro de `.github/` (que puede ya existir en el proyecto).
+Usa `.github/copilot-instructions.md` como archivo de instrucciones personalizadas, leído automáticamente por Copilot en cada sesión. El instalador crea el archivo dentro de `.github/` (que puede ya existir en el proyecto). Los skills se instalan en `.github/skills/`, con una copia en `.agents/skills/`.
 
 ---
 
