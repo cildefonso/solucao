@@ -409,6 +409,7 @@ Every statement in the specs is marked with:
 ```bash
 npx solucao install      # Instala o Solução no projeto
 npx solucao status       # Exibe o estado atual da análise
+npx solucao doctor       # Verifica se as skills estão instaladas e válidas (--fix reinstala as ausentes)
 npx solucao update       # Atualiza os agentes para a versão mais recente
 npx solucao add-agent    # Adiciona um agente ao projeto
 npx solucao add-engine   # Adiciona suporte a um novo motor

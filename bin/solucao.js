@@ -15,6 +15,7 @@ const commands = {
   install:            () => import('../lib/commands/install.js'),
   update:             () => import('../lib/commands/update.js'),
   status:             () => import('../lib/commands/status.js'),
+  doctor:             () => import('../lib/commands/doctor.js'),
   uninstall:          () => import('../lib/commands/uninstall.js'),
   'add-agent':        () => import('../lib/commands/add-agent.js'),
   'add-engine':       () => import('../lib/commands/add-engine.js'),
@@ -33,6 +34,8 @@ if (!command || command === '--help' || command === '-h') {
     install            Instala o Solucao no projeto atual
     update             Atualiza os agentes para a última versão
     status             Mostra o estado atual da análise
+    doctor             Verifica se as skills estão instaladas e válidas
+                       Opções: --fix (reinstala as ausentes)  --verbose
     uninstall          Remove o Solucao do projeto
     add-agent          Adiciona um agente ao projeto
     add-engine         Adiciona suporte a uma engine
