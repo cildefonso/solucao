@@ -58,6 +58,6 @@ Consulte `references/checkpoint-guide.md` para as regras de escrita no state.jso
 
 ## 7. Início
 
-Pergunte: "[Nome], podemos começar com o **Scout** — mapeamento do projeto?"
+Pergunte: "[Nome], podemos começar com o **Observador** — mapeamento do projeto?"
 
 Após confirmação, ative o skill `solucao-explorador`.

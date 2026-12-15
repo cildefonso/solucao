@@ -1,8 +1,16 @@
 ---
 name: solucao-angular-frontend
-description: 'Cria dinamicamente a estrutura de desenvolvimento de uma aplicação frontend Angular baseada nos padrões do XPTO-frontend. Solicita obrigatoriamente o nome do novo projeto quando não informado, parametriza identificadores Angular, diretórios, seletor, metadados, ambientes e documentação, e orienta a validação por build, testes e health check.'
+description: Cria a estrutura inicial (scaffold) de uma nova aplicação frontend Angular com base na organização, nas configurações e nas práticas do projeto de referência XPTO-frontend, sem replicar nomes, endpoints, credenciais ou regras de negócio da referência. Coleta obrigatoriamente o nome do projeto, o diretório de destino e a versão do Angular, além das configurações públicas de API e SSO, da primeira funcionalidade, dos perfis de acesso e da DDL, quando houver. Parametriza identificadores, seletor, ambientes e documentação. Implementa a primeira funcionalidade com modelos, serviço, componente, rota, traduções e testes, e aplica as regras corporativas de ESLint, TypeScript e Sonar. Registra todo o histórico da execução na pasta plano e valida o resultado por lint, build, testes com cobertura e health check. Deve ser utilizada quando o usuário solicitar a criação de um novo frontend Angular segundo o padrão corporativo de referência.
 argument-hint: 'Nome ou sigla do novo projeto Angular (ex.: XPTO-frontend)'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Scaffold Dinâmico de Frontend Angular (Referência XPTO-frontend)

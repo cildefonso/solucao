@@ -1,14 +1,28 @@
 ---
 name: solucao-frontend-angular-atual
 description: >
-  Gera dinamicamente a estrutura inicial de uma aplicação frontend Angular,
-  em conformidade com os padrões arquiteturais do XPTO-frontend. Solicita obrigatoriamente o
-  nome do novo projeto quando este não for informado; parametriza os identificadores Angular,
-  a estrutura de diretórios, o prefixo de seletor, os metadados do projeto, as configurações de
-  ambiente e a documentação; e orienta a validação da aplicação gerada por meio de build, execução
-  dos testes automatizados e verificação de disponibilidade (health check).
+  Cria a estrutura inicial (scaffold) de uma nova aplicação frontend Angular com base na organização,
+  nas configurações e nas práticas do projeto de referência XPTO-frontend, sem replicar nomes, endpoints,
+  credenciais, textos de negócio ou configurações exclusivas da referência. Coleta obrigatoriamente o nome
+  do projeto e o diretório de destino e confirma a versão do Angular. Coleta também as configurações públicas
+  de API e SSO (endpoint, url, realm e clientId), a primeira funcionalidade com especificações e integração
+  backend ou OpenAPI, o item de menu e os perfis de acesso, sem presumir valores nem gravar segredos.
+  Parametriza identificadores npm e Angular, prefixo de seletor, título, ambientes, ESLint, Sonar e
+  documentação. Cria a autenticação Keycloak quando confirmada, o enum de perfis e as rotas com data.roles
+  ativo apenas para perfis autorizados (ou comentado como referência). Implementa a primeira funcionalidade
+  com modelos, serviço, componente, rota, traduções pt/en/es e testes com cobertura de linhas e branches,
+  aplicando as regras Sonar e ESLint corporativas. Valida o resultado por build, lint, testes, cobertura,
+  execução e health check e lista os critérios de aceite pendentes. Deve ser utilizada quando o usuário solicitar a criação de um novo frontend Angular segundo o padrão corporativo XPTO-frontend.
 argument-hint: 'Nome ou sigla do novo projeto Angular (ex.: SIXPT-frontend)'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Scaffold Dinâmico de Frontend Angular (Referência XPTO-frontend)

@@ -45,10 +45,10 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 - **Tipo de ambiguidade**: ⚠️ AMBÍGUA | 🔴 GAP | dependência de stakeholder
 - **Descrição**: <regra>
 - **Opções**: <opções claras>
-- **Recomendação do Curator**: <opção sugerida e por quê>
+- **Recomendação do Curador**: <opção sugerida e por quê>
 - **Status**: PENDENTE | RESOLVIDA (escolha + decisor + data)
 
 <repetir por item>
 
 ## Notas
-<Observações gerais do Curator. Itens que serão consolidados em `ambiguity_log.md`.>
+<Observações gerais do Curador. Itens que serão consolidados em `ambiguity_log.md`.>

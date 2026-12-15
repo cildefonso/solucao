@@ -1,8 +1,16 @@
 ---
 name: solucao-criar-mcp-quarkus
-description: 'Cria a estrutura completa de um servidor MCP (Model Context Protocol) em Java Quarkus 3.38 + quarkus-mcp-server 1.12, baseada na arquitetura de referência do backend-mcp-server-sixpto (src, .mvn, certs, .dockerignore, .gitignore, catalog-info.yaml, Dockerfile, .iml, mvnw, mvnw.cmd, pom.xml e README.md). Pergunta sempre o diretório de plano escolhido pelo usuário e registra nele o histórico da conversa e o passo a passo da construção. Coleta sigla, sistema consumidor, destino, pacote base/groupId, porta HTTP, URL do realm OIDC, client OIDC e versão do Java; gera dto/enums/exception/utils com testes. As classes Resource e Tools são geradas somente a partir das pastas de specs, Swagger e DDL informadas pelo usuário; sem elas, o projeto é criado sem funcionalidade.'
+description: Cria a estrutura completa de um servidor MCP (Model Context Protocol) independente em Java Quarkus 3.38 com quarkus-mcp-server 1.12, a partir do template e do script PowerShell da própria skill, segundo a arquitetura de referência do backend-mcp-server-sixpto. O objetivo é expor APIs corporativas (via APIM) como tools para agentes de IA. Pergunta primeiro o diretório do plano e encerra sem alterações se o destino já tiver conteúdo. Coleta a sigla, o sistema consumidor, o destino, o pacote base e groupId (sempre explícito), a porta HTTP, a URL do realm OIDC, o Client ID e a versão do Java (17, 21 ou 25), sem solicitar ou versionar segredos. Gera dto, enums, exception e utils com testes de cobertura total, certificados públicos, Dockerfile, catalog-info.yaml e scripts de inicialização e parada. Cria as classes Resource e Tools apenas a partir das specs, do Swagger/OpenAPI e da DDL informados e confirmados; sem esses insumos, o projeto é gerado sem funcionalidade. Registra todo o histórico no plano e valida por testes, cobertura JaCoCo, empacotamento e health check. Deve ser utilizada quando o usuário solicitar a criação de um novo servidor MCP em Java Quarkus.
 argument-hint: 'Diretório do plano, pasta de destino, sigla, sistema consumidor, pacote base/groupId, porta HTTP, URL do realm OIDC, client OIDC, Java e pastas de specs, Swagger e DDL'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Scaffold de servidor MCP Quarkus

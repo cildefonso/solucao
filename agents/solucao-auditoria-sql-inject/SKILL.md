@@ -1,6 +1,14 @@
 ---
 name: solucao-auditoria-sql-inject
-description: auditar código-fonte de qualquer linguagem em busca de sql injection, rastreando entradas controláveis até sinks de banco, distinguindo vulnerabilidades confirmadas, riscos potenciais e falsos positivos, e propondo correções e testes. usar quando o usuário solicitar revisão de dao, repository, persistência, queries dinâmicas, jdbc, jpa, orm, stored procedures, acesso a banco ou avaliação cwe-89/owasp de código, arquivos, pastas ou repositórios.
+description: Executa uma auditoria estática de SQL Injection (CWE-89/OWASP) em código-fonte de qualquer linguagem, seja um trecho, um arquivo, uma pasta ou um repositório. Rastreia cada entrada controlável (parâmetros HTTP, headers, cookies, arquivos, filas, APIs e argumentos públicos) por meio de análise interprocedural, desde a origem e a propagação até a construção do comando SQL e o sink de execução. Abrange JDBC, JPA/Hibernate, Spring JDBC, MyBatis, Entity Framework, Dapper, SQLAlchemy, Django ORM, PDO, drivers Node e Go e stored procedures. Usa um scanner heurístico apenas para levantar candidatos. Classifica cada ocorrência como vulnerabilidade confirmada, risco potencial, falso positivo ou caso que requer análise adicional, sem confirmar falhas sem uma cadeia demonstrável. Propõe a correção mínima segura (bind variables ou allowlist para identificadores) e testes de regressão sem payloads destrutivos, e entrega um relatório padronizado. Deve ser utilizada quando o usuário solicitar a revisão de DAO, repository, queries dinâmicas, SQL nativo, ORM ou acesso a banco quanto a SQL Injection.
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Objetivo

@@ -1,4 +1,4 @@
-# Política de extração de dados (Mapper)
+# Política de extração de dados (Mapeador)
 
 Define quando invocar scripts de extração vs reusar cache em `_solucao_documentos/assets/data/`.
 
@@ -17,11 +17,11 @@ Use o JSON existente quando **todas** as condições forem verdadeiras:
 Em qualquer outro caso, invoque o script Python correspondente:
 
 ```bash
-python templates/documentation/scripts/extract_modules.py \
+python .solucao/templates/documentation/scripts/extract_modules.py \
     --root . \
     --out _solucao_documentos/assets/data/modules.json
 
-python templates/documentation/scripts/extract_deps.py \
+python .solucao/templates/documentation/scripts/extract_deps.py \
     --modules _solucao_documentos/assets/data/modules.json \
     --out _solucao_documentos/assets/data/deps.json
 ```
@@ -39,6 +39,6 @@ Faça extração inline na engine de IA:
 
 Se o usuário passar `--force-extract` ao `/solucao-documentos-mapeador`, ignore o cache e regenere. Backup do JSON anterior em `.backup-<timestamp>/assets/data/`.
 
-## Quando o Analyst invoca isolado
+## Quando o Analista invoca isolado
 
-Se o `Analyst` rodar antes do Mapper ou em modo isolado e não encontrar `modules.json`/`deps.json`, ele deve invocar os **mesmos scripts** seguindo esta mesma política. O resultado é compartilhado: Mapper subsequente vai usar o cache.
+Se o `Analista` rodar antes do Mapeador ou em modo isolado e não encontrar `modules.json`/`deps.json`, ele deve invocar os **mesmos scripts** seguindo esta mesma política. O resultado é compartilhado: Mapeador subsequente vai usar o cache.

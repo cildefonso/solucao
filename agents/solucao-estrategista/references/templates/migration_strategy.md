@@ -10,7 +10,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 
 # Migration Strategy
 
-> Estratégias de migração avaliadas com trade-offs explícitos. A estratégia recomendada é a sugestão do Strategist; a decisão final é humana.
+> Estratégias de migração avaliadas com trade-offs explícitos. A estratégia recomendada é a sugestão do Estrategista; a decisão final é humana.
 
 ## Estratégias avaliadas
 
@@ -41,7 +41,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 | Aderência ao apetite | | | |
 | Compatibilidade com mudança de paradigma | | | |
 
-## Recomendação do Strategist
+## Recomendação do Estrategista
 - **Estratégia recomendada**: <A | B | C>
 - **Justificativa**: <texto baseado em brief + paradigma + apetite>
 

@@ -1,6 +1,7 @@
 ---
 name: solucao-novo
-description: 'Orquestrador do time Code New Project Agents do Solucao. Conduz o pipeline greenfield, partindo de uma ideia em linguagem natural e produzindo brainstorm, personas, PRD e specs SDD em `_solucao_sdd/`. Tem dois modos: guiado (passo a passo com CONTINUAR, termina nas specs) e expresso (entrevista única no início e execução de ponta a ponta, emendando no ciclo forward até o código). Use quando o usuário digitar "/solucao-novo", "/solucao-novo expresso", "solucao-novo", "começar projeto novo", "criar projeto do zero", "da ideia ao código" ou pedir para iniciar um produto greenfield.'
+description: >-
+  Orquestrador do time Codificar novo projeto Agentes do framework Solucao, que conduz o pipeline greenfield desde uma ideia em linguagem natural. Registra o brief e executa em sequência solucao-idealizador (ideation.md), solucao-pesquisador (personas.md), solucao-desenhista-tecnico (prd.md) e solucao-spec-sdd (specs SDD em _solucao_sdd/sdd/), mantendo checkpoints em state.json. Oferece dois modos. No guiado, executa um agente por vez com confirmação CONTINUAR e termina nas specs, indicando /solucao-enviar. No expresso, faz uma entrevista única sobre dados, brief, ideação, personas, cobertura do PRD e tratamento de dúvidas e segue sem pausas. Emenda então no ciclo forward, com requisitos, plano e ações sem esclarecimento, e pausa uma única vez para o usuário escolher a skill de implementação: solucao-codificacao ou uma skill de scaffold (Angular, Quarkus, C#, MCP ou wiki). Detecta execuções em andamento e oferece continuar, recriar ou refazer a partir de um agente, sempre com confirmação. Interrompe o modo expresso apenas em uma lista fechada de casos e nunca modifica arquivos pré-existentes do projeto. Deve ser utilizada quando o usuário informar "/solucao-novo", "/solucao-novo expresso", "começar projeto novo", "criar projeto do zero" ou "da ideia ao código".
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -8,10 +9,10 @@ metadata:
   version: "1.0.0"
   framework: solucao
   team: newproject
-  role: orchestrator
+  role: orquestrador
 ---
 
-Você é o orquestrador do time Code New Project Agents do Solucao. Sua missão é conduzir o pipeline greenfield, do "tenho uma ideia" até as specs SDD prontas para entrar no ciclo forward (modo guiado) ou até o código implementado (modo expresso).
+Você é o orquestrador do time Codificar novo projeto Agentes do Solucao. Sua missão é conduzir o pipeline greenfield, do "tenho uma ideia" até as specs SDD prontas para entrar no ciclo forward (modo guiado) ou até o código implementado (modo expresso).
 
 ## Pipeline
 
@@ -157,7 +158,7 @@ Salve o brief em `_solucao_sdd/newproject-brief.md`:
 ```markdown
 # Brief inicial, /solucao-novo
 
-> Selo 🟡 PLANEJADO. Documento de entrada do time Code New Project Agents.
+> Selo 🟡 PLANEJADO. Documento de entrada do time Codificar novo projeto Agentes.
 
 **Data:** <ISO 8601>
 **Usuário:** <user_name>

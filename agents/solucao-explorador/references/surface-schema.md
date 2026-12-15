@@ -1,6 +1,6 @@
 # Schema — .solucao/contexto/surface.json
 
-Arquivo gerado pelo Scout. Usado pelos demais agentes como fonte de contexto estruturado.
+Arquivo gerado pelo Observador. Usado pelos demais agentes como fonte de contexto estruturado.
 
 ## Estrutura completa
 
@@ -69,10 +69,10 @@ Sugestão de como organizar as specs deste projeto. Lido pelo orquestrador Soluc
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
-| `granularity` | string | sim | Um de: `module`, `use-case`, `endpoint`, `hybrid`, `feature`, `custom`. O Scout nunca sugere `custom`, esse valor só vem da escolha do usuário. |
-| `rationale` | string | sim | Frase curta explicando por que essa granularidade foi escolhida. Aparece no menu como "Razão:" do Scout. |
+| `granularity` | string | sim | Um de: `module`, `use-case`, `endpoint`, `hybrid`, `feature`, `custom`. O Observador nunca sugere `custom`, esse valor só vem da escolha do usuário. |
+| `rationale` | string | sim | Frase curta explicando por que essa granularidade foi escolhida. Aparece no menu como "Razão:" do Observador. |
 | `signals` | array | sim | Lista dos sinais detectados que levaram à sugestão. Cada item tem `type` e `evidence` (lista de caminhos). Pode ser vazia quando o fallback `feature` é usado. |
-| `features` | array | sim quando `granularity = "feature"` | Lista de nomes de features descobertas pelo Scout. Cada nome vira uma pasta de primeiro nível. |
+| `features` | array | sim quando `granularity = "feature"` | Lista de nomes de features descobertas pelo Observador. Cada nome vira uma pasta de primeiro nível. |
 
 ### Heurísticas para definir `granularity`
 
@@ -86,7 +86,7 @@ Sugestão de como organizar as specs deste projeto. Lido pelo orquestrador Soluc
 
 ### Imutabilidade
 
-Após a primeira execução, o orquestrador persiste o `granularity` sugerido em `.solucao/config.toml` no campo `scout_suggestion`. Em re-execuções, o Scout pode regerar o `surface.json` (o legado pode ter mudado), mas o orquestrador NÃO atualiza o `scout_suggestion` em `config.toml` (RF-14 da spec de organização das specs).
+Após a primeira execução, o orquestrador persiste o `granularity` sugerido em `.solucao/config.toml` no campo `scout_suggestion`. Em re-execuções, o Observador pode regerar o `surface.json` (o legado pode ter mudado), mas o orquestrador NÃO atualiza o `scout_suggestion` em `config.toml` (RF-14 da spec de organização das specs).
 
 ## Nota
 

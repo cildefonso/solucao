@@ -1,6 +1,6 @@
 ---
 name: solucao
-description: Constitui o ponto de entrada principal do Solucao. Orquestra a análise completa de sistemas legados e gera especificações técnicas passíveis de execução por agentes de IA. Deve ser utilizada quando o usuário informar os comandos "/solucao", "solucao", "iniciar análise" ou "engenharia solucao". Trata-se da primeira skill a ser acionada em qualquer sessão.
+description: Ponto de entrada e orquestrador central do framework Solucao, destinado à engenharia reversa de sistemas legados e à geração de especificações técnicas (SDD) executáveis por agentes de IA. Inicia ou retoma a análise a partir do estado persistido em `.solucao/state.json` e conduz, de forma sequencial, os agentes do plano (Observador, Archaeologist, Detetive, Architect, Writer e Reviewer), com checkpoints salvos entre as etapas, escolha do nível de documentação (Essencial, Completo ou Detalhado), definição da organização das specs e verificação de regressão semântica em re-extrações. Classifica as informações extraídas como confirmadas, inferidas ou lacunas e não modifica arquivos pré-existentes do projeto. Deve ser acionada como primeira skill de qualquer sessão, quando o usuário informar "/solucao", "solucao", "iniciar análise" ou "engenharia solucao", ou quando solicitar a retomada de uma análise interrompida.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -27,20 +27,20 @@ Execute as tarefas do plano **sequencialmente, uma por vez**:
 3. Após conclusão: salve checkpoint em `.solucao/state.json` seguindo `references/checkpoint-guide.md` e marque a tarefa com ✅ em `.solucao/plano.md`.
 4. Apresente resumo breve do que foi gerado.
 
-**Ação especial após o Scout:**
+**Ação especial após o Observador:**
 
 1. Leia `.solucao/context/surface.json` e atualize a Fase 2 de `.solucao/plano.md` substituindo o item genérico por uma tarefa por módulo identificado. Exemplo:
 ```
-- [ ] **Archaeologist** — Análise do módulo `auth`
-- [ ] **Archaeologist** — Análise do módulo `orders`
-- [ ] **Archaeologist** — Análise do módulo `payments`
+- [ ] **Arqueólogo** — Análise do módulo `auth`
+- [ ] **Arqueólogo** — Análise do módulo `orders`
+- [ ] **Arqueólogo** — Análise do módulo `payments`
 ```
 
-2. **🛑 Checkpoint bloqueante — não prossiga para o Archaeologist sem a resposta do usuário.**
+2. **🛑 Checkpoint bloqueante — não prossiga para o Arqueólogo sem a resposta do usuário.**
 
-Apresente ao usuário um resumo do que o Scout encontrou e as três opções de nível de documentação. Use exatamente este formato:
+Apresente ao usuário um resumo do que o Observador encontrou e as três opções de nível de documentação. Use exatamente este formato:
 
-> "[Nome], o Scout concluiu o mapeamento. Aqui está o que encontrei:
+> "[Nome], o Observador concluiu o mapeamento. Aqui está o que encontrei:
 > - **[N] módulos** identificados: [lista resumida]
 > - **Linguagem principal:** [linguagem]
 > - **[N] integrações externas** detectadas (ou: nenhuma)
@@ -63,9 +63,9 @@ Aguarde a resposta do usuário. Se o usuário pressionar Enter sem digitar nada 
 
 Após receber a resposta, salve em `.solucao/state.json` → campo `doc_level`.
 
-**Em seguida, antes de ativar o Archaeologist, execute o passo de organização das specs.** Leia e siga `references/step-03-specs-organization.md`. Esse passo apresenta um menu com 6 opções de organização (módulo, caso de uso, endpoint, híbrida, por features, customizada), aceita a escolha do usuário e persiste em `.solucao/config.toml`, seção `[specs]`. Em re-execuções com a seção já decidida, o passo é pulado automaticamente.
+**Em seguida, antes de ativar o Arqueólogo, execute o passo de organização das specs.** Leia e siga `references/step-03-specs-organization.md`. Esse passo apresenta um menu com 6 opções de organização (módulo, caso de uso, endpoint, híbrida, por features, customizada), aceita a escolha do usuário e persiste em `.solucao/config.toml`, seção `[specs]`. Em re-execuções com a seção já decidida, o passo é pulado automaticamente.
 
-Só ative o Archaeologist depois que a decisão de organização estiver persistida.
+Só ative o Arqueólogo depois que a decisão de organização estiver persistida.
 
 **Sobre paralelismo:** executar etapas do plano sequencialmente é orquestração normal — não requer autorização. O que **não** deve ocorrer sem pedido explícito do usuário: execução simultânea de múltiplos agentes, spawn de subagentes em background, ou desvio da sequência do plano aprovado.
 
@@ -84,8 +84,8 @@ Se o contexto estiver se esgotando:
 
 Não espere o contexto estourar. Em marcos discretos do plano, ofereça uma pausa proativa para o usuário recomeçar limpo. Os marcos são:
 
-- Após cada agente concluído (Scout, Archaeologist, Detective, Architect, Writer, Reviewer e os agentes independentes) **nesta sessão**
-- Antes de iniciar um agente pesado quando o anterior já consumiu sessão longa (Archaeologist, Writer, Reviewer com revisão cruzada)
+- Após cada agente concluído (Observador, Arqueólogo, Detetive, Arquiteto, Escritor, Avaliador e os agentes independentes) **nesta sessão**
+- Antes de iniciar um agente pesado quando o anterior já consumiu sessão longa (Arqueólogo, Escritor, Avaliador com revisão cruzada)
 
 **🚫 Nunca ofereça este prompt logo após uma retomada (`/solucao` em sessão nova).** A sessão de retomada já está limpa, sugerir `/clear` + `/solucao` ali é redundante e confunde. O prompt só vale depois que algum agente terminou trabalho real **dentro da sessão atual**.
 
@@ -113,7 +113,7 @@ Sempre usar nas specs geradas:
 
 ## Verificação de regressão semântica (re-extrações)
 
-Após o **último agente do plano** concluir e antes de declarar a extração finalizada, leia e siga `references/step-04-regression-check.md`. O gatilho é posição (último item do plano.md), não nome de agente, porque agentes como Reviewer são opcionais e podem não estar instalados. Esse passo só executa trabalho real quando o projeto já tem `_solucao_forward/` com pelo menos um `regression-watch.md`, ou seja, quando uma feature do ciclo forward já foi codada antes desta re-extração. Em projetos sem ciclo forward executado, o passo é silencioso e não atrapalha a primeira extração.
+Após o **último agente do plano** concluir e antes de declarar a extração finalizada, leia e siga `references/step-04-regression-check.md`. O gatilho é posição (último item do plano.md), não nome de agente, porque agentes como Avaliador são opcionais e podem não estar instalados. Esse passo só executa trabalho real quando o projeto já tem `_solucao_forward/` com pelo menos um `regression-watch.md`, ou seja, quando uma feature do ciclo forward já foi codada antes desta re-extração. Em projetos sem ciclo forward executado, o passo é silencioso e não atrapalha a primeira extração.
 
 A verificação compara cada watch item declarado em `_solucao_forward/<feature>/regression-watch.md` contra os artefatos recém-gerados em `_solucao_sdd/`, atribui veredito 🟢 / 🟡 / 🔴 a cada um, e atualiza o histórico de re-extrações no próprio `regression-watch.md`. Se houver vermelho, apresente alerta destacado ao usuário no relatório final.
 

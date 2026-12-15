@@ -1,8 +1,17 @@
 ---
 name: solucao-microservice-quarkus
-description: 'Cria dinamicamente a estrutura de desenvolvimento de novos projetos de microsserviços Java com Quarkus corporativo baseado na arquitetura de referência do XPTO-BACKEND. Solicita interativamente ao usuário o nome desejado do projeto, a versão do Java (ex: 21 LTS, 24 ou 17), o prefixo do pacote corporativo (ex: br.com.imac.), a porta HTTP (quarkus.http.port, ex: 8083), a URL do servidor OIDC (quarkus.oidc.auth-server-url), a secret do client OIDC (quarkus.oidc.credentials.secret), a URL JDBC do banco (quarkus.datasource.jdbc.url), o dialect do Hibernate (quarkus.hibernate-orm.dialect) o driver JDBC (quarkus.datasource.jdbc.driver) e o caminho da JDK local (JAVA_HOME), substituindo todas as ocorrências de XPTO-BACKEND e XPTO (pacotes ${PACKAGE_PREFIX}.${PROJECT_ID}.api, artifactId, schemas de banco, OIDC, scripts start.ps1/stop.ps1 com PIDs/logs customizados e cobertura de testes 100%).'
+description: >-
+  Cria a estrutura completa de um novo microsserviço Java Quarkus 3.30+ segundo a arquitetura corporativa de referência do XPTO-BACKEND, em camadas: resource, service, DAO, model, DTOs em records, envelope ApiResponse, enums, exception mappers e utils. Valida antes uma pasta de destino inexistente ou vazia e nunca sobrescreve conteúdo. Coleta interativamente o nome do projeto, a versão do Java (17, 21 ou 24), o prefixo de pacote, a porta HTTP, o caminho da JDK, o domínio inicial, a documentação e a DDL. Coleta também, como perguntas obrigatórias de resposta opcional, o datasource (tipo, URL JDBC, driver, usuário e senha), o dialect e o pacote Hibernate e o OIDC de intranet e de internet. Segredos são pedidos só no chat e gravados apenas em application-local.properties, nunca em arquivos versionados. Substitui todas as referências a XPTO no pom.xml (com dependências OIDC e DB2 condicionais), em pacotes, schemas e application.properties. Gera os scripts start.ps1 e stop.ps1 com PID e logs próprios, além de .gitignore, Dockerfile, README e coleção Postman. Aplica logging SLF4J padronizado e as regras Sonar e exige 100% de cobertura de testes. Valida o resultado por build Maven, execução e health check. Deve ser utilizada quando o usuário solicitar a criação de um novo microsserviço Quarkus no padrão XPTO-BACKEND.
 argument-hint: 'Nome do projeto (ex: XPTO-BACKEND), versão do Java (ex: 21, 24, 17), prefixo do pacote (ex: br.com.imac.), porta HTTP (ex: 8083), URL OIDC (ex: https://www.des.xpto/auth/realms/intranet), secret OIDC, URL JDBC (ex: jdbc:postgresql://host:5432/BANCO:currentSchema=SCHEMA;), dialect Hibernate (ex: org.hibernate.dialect.PostgreSQLDialect), driver JDBC (ex: org.postgresql.Driver) e caminho da JDK (ex: C:\\software\\jdk-21)'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  role: arquitetura
+  team: newproject
 ---
 
 

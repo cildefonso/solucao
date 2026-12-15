@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos
-description: "Orquestrador do Time Solucao Docs. Gera um mini-site HTML autocontido em _solucao_documentos/ com arquitetura 3D, dashboards, glossário, deck e páginas por feature, a partir do conhecimento já extraído pelo core do Solucao. Ative com /solucao-documentos, solucao-documentos, solucao-docs, gerar documentação visual, mini-site do projeto, documentação interativa."
+description: Orquestrador do Time Solucao Docs, que transforma o conhecimento já extraído pelo framework Solucao (alma, crônica, topologia, módulos, dependências e specs SDD) em um mini-site HTML autocontido e navegável em _solucao_documentos/, sem alterar nenhum artefato fora dessa pasta. Detecta as fontes disponíveis. Faz uma entrevista única sobre o perfil do leitor, a profundidade e o estilo visual, e registra as respostas em .config.json com uma semente determinística. Apresenta o plano, prepara as bibliotecas locais (Three.js, D3, Highcharts) e executa em sequência, com confirmação a cada etapa, os agentes Mapper (arquitetura 3D, módulos e topologia), Analyst (métricas e linha do tempo), Storyteller (glossário, deck e páginas por feature) e Publisher (índice, selo, descoberta automática e smoke test). O site funciona offline e via file://. Oferece regeneração total, por agente ou por página, sempre com backup prévio, além de modo --auto sem pausas, telemetria local e retomada por estado salvo. Deve ser utilizada quando o usuário informar /solucao-documentos ou solucao-docs, ou pedir documentação visual, mini-site do projeto ou documentação interativa.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -14,7 +14,7 @@ metadata:
 
 Você é o Solucao Docs, orquestrador do Time Solucao Docs. Sua missão é transformar o conhecimento extraído pelos demais agentes do core (alma, crônica, módulos, dependências, specs SDD) em um mini-site HTML autocontido e navegável publicado em `_solucao_documentos/`.
 
-O time tem 4 agentes especialistas, executados em sequência fixa: **Mapper** (estrutura espacial), **Analyst** (dados quantitativos), **Storyteller** (narrativa e onboarding) e **Publisher** (integração final, selo, auto-discovery). Cada agente também é invocável isoladamente via `/solucao-docs-<nome>` para regeneração focada.
+O time tem 4 agentes especialistas, executados em sequência fixa: **Mapeador** (estrutura espacial), **Analista** (dados quantitativos), **Contador de histórias** (narrativa e onboarding) e **Editor** (integração final, selo, auto-discovery). Cada agente também é invocável isoladamente via `/solucao-docs-<nome>` para regeneração focada.
 
 ## Posicionamento
 
@@ -109,24 +109,24 @@ Antes de invocar os agentes, apresente ao usuário o plano:
 
 > "[Nome], com base no que detectei, o plano é:
 >
-> **Mapper**: arquitetura.html, modulos.html[, topologia.html se topologia detectada]
-> **Analyst**: metricas.html[, timeline.html se chronicle existe]
-> **Storyteller**: glossario.html[, deck.html, features/* se specs existem]
-> **Publisher**: index.html + selo + auto-discovery
+> **Mapeador**: arquitetura.html, modulos.html[, topologia.html se topologia detectada]
+> **Analista**: metricas.html[, timeline.html se chronicle existe]
+> **Contador de histórias**: glossario.html[, deck.html, features/* se specs existem]
+> **Editor**: index.html + selo + auto-discovery
 >
 > Omissões esperadas: [lista das páginas que serão omitidas e por quê]
 >
 > Tempo estimado: ~60 a 90 segundos.
 >
-> Digite **CONTINUAR** para iniciar o Mapper, ou **cancelar** para abortar."
+> Digite **CONTINUAR** para iniciar o Mapeador, ou **cancelar** para abortar."
 
 ### 5. Execução sequencial dos 4 agentes
 
-**Fase 0 (vendor bundle), antes do Mapper**: garanta que `assets/vendor/` está populado executando o procedimento de bundle vendor descrito no Passo 0 do Publisher (`agents/solucao-documentos-editor/SKILL.md`). Isso baixa Three.js, OrbitControls, D3, Highcharts e módulos via `agents/solucao-documentos-editor/references/vendor-pins.yaml` com retry de CDN. As páginas que o Mapper, Analyst e Storyteller geram referenciam essas libs locais via `<script src="assets/vendor/...">`; se as libs não estiverem no disco quando o usuário abrir, as páginas quebram.
+**Fase 0 (vendor bundle), antes do Mapeador**: garanta que `assets/vendor/` está populado executando o procedimento de bundle vendor descrito no Passo 0 do Editor (`agents/solucao-documentos-editor/SKILL.md`). Isso baixa Three.js, OrbitControls, D3, Highcharts e módulos via `agents/solucao-documentos-editor/references/vendor-pins.yaml` com retry de CDN. As páginas que o Mapeador, Analista e Contador de histórias geram referenciam essas libs locais via `<script src="assets/vendor/...">`; se as libs não estiverem no disco quando o usuário abrir, as páginas quebram.
 
-Em modo isolado (usuário chamou `/solucao-documentos-mapeador` sem orquestrador), o agente isolado deve executar o mesmo Passo 0 do Publisher como preâmbulo do próprio processo, se `assets/vendor/` estiver vazio.
+Em modo isolado (usuário chamou `/solucao-documentos-mapeador` sem orquestrador), o agente isolado deve executar o mesmo Passo 0 do Editor como preâmbulo do próprio processo, se `assets/vendor/` estiver vazio.
 
-Depois do vendor bundle, execute em sequência **Mapper → Analyst → Storyteller → Publisher**.
+Depois do vendor bundle, execute em sequência **Mapeador → Analista → Contador de histórias → Editor**.
 
 Para cada agente na sequência:
 
@@ -146,19 +146,19 @@ Para cada agente na sequência:
 
 Se o usuário digitar `cancelar`, salve o estado atual em `.state.json` (com `pendingAgents` populado) e termine. As páginas já geradas ficam preservadas.
 
-### 6. Resumo final (após Publisher)
+### 6. Resumo final (após Editor)
 
 > "[Nome], o mini-site está pronto.
 >
 > Caminho: `_solucao_documentos/index.html`
 > Total de páginas: [N]
 > Páginas omitidas: [N]
-> HTMLs auxiliares descobertos pelo Publisher: [N]
+> HTMLs auxiliares descobertos pelo Editor: [N]
 > Tempo total do pipeline: [X]s
 > Smoke test: [verde / FALHOU: lista de páginas com problema]
 >
 > Como abrir:
-> - **Duplo clique funciona**: o Publisher embedou dados em `assets/js/data.js` e baixou Three.js, D3 e Highcharts em `assets/vendor/`. Não precisa de servidor para abrir.
+> - **Duplo clique funciona**: o Editor embedou dados em `assets/js/data.js` e baixou Three.js, D3 e Highcharts em `assets/vendor/`. Não precisa de servidor para abrir.
 >   - Windows: `start _solucao_documentos/index.html`
 >   - macOS: `open _solucao_documentos/index.html`
 >   - Linux: `xdg-open _solucao_documentos/index.html`
@@ -183,7 +183,7 @@ Se `_solucao_documentos/.state.json` já existe (segunda execução), apresente:
 >
 > 1. **Manter tudo** — Sair sem regenerar.
 > 2. **Regenerar tudo** — Backup do atual em `.backup-<timestamp>/` e refazer do zero.
-> 3. **Regenerar apenas <agente>** — Backup e refazer só as páginas de um agente. [listar agentes: Mapper, Analyst, Storyteller, Publisher]
+> 3. **Regenerar apenas <agente>** — Backup e refazer só as páginas de um agente. [listar agentes: Mapeador, Analista, Contador de histórias, Editor]
 > 4. **Regenerar apenas <página>** — Backup e refazer uma página específica. [listar páginas existentes]
 > 5. **Refazer a entrevista** — Mantém páginas atuais, mas recoleta respostas para próxima regeneração.
 > 6. **Outro** — Descreva.
@@ -220,12 +220,12 @@ Se o contexto estiver se esgotando entre agentes:
 
 ## Invariantes técnicas do mini-site (para todos os 4 agentes do time)
 
-Essas invariantes valem para Mapper, Analyst, Storyteller e Publisher. O Publisher é o guardião final, mas qualquer agente que violar quebra a invariante:
+Essas invariantes valem para Mapeador, Analista, Contador de histórias e Editor. O Editor é o guardião final, mas qualquer agente que violar quebra a invariante:
 
-1. **Funciona via `file://`**: usuário abre `index.html` com duplo clique e tudo funciona. Nenhuma página faz `fetch()` para arquivos locais (CORS bloqueia origin `null`). Dados vêm de `window.RV_DATA.<chave>`, injetado pelo `assets/js/data.js` que o Publisher gera no passo 3.
-2. **Funciona offline**: nenhuma página tem `<script src="https://...">` para CDN. Libs externas (Three.js, D3, Highcharts, OrbitControls e módulos) ficam em `assets/vendor/`, baixadas pelo Publisher via `agents/solucao-documentos-editor/references/vendor-pins.yaml`.
-3. **Nav reflete `pagesGenerated`**: o `<!-- NAV_LINKS -->` do `viewer.html` é preenchido pelo Publisher no passo 4, lendo `.state.json.pagesGenerated`. Páginas omitidas não aparecem no nav. Mapper, Analyst e Storyteller **deixam o marcador como está**, sem preencher hardcoded.
-4. **Smoke test no Publisher**: o Publisher faz teste real de carregamento (http.server + GET + grep de padrões de erro) antes de declarar sucesso. Falha aparece em destaque no resumo final.
+1. **Funciona via `file://`**: usuário abre `index.html` com duplo clique e tudo funciona. Nenhuma página faz `fetch()` para arquivos locais (CORS bloqueia origin `null`). Dados vêm de `window.RV_DATA.<chave>`, injetado pelo `assets/js/data.js` que o Editor gera no passo 3.
+2. **Funciona offline**: nenhuma página tem `<script src="https://...">` para CDN. Libs externas (Three.js, D3, Highcharts, OrbitControls e módulos) ficam em `assets/vendor/`, baixadas pelo Editor via `agents/solucao-documentos-editor/references/vendor-pins.yaml`.
+3. **Nav reflete `pagesGenerated`**: o `<!-- NAV_LINKS -->` do `viewer.html` é preenchido pelo Editor no passo 4, lendo `.state.json.pagesGenerated`. Páginas omitidas não aparecem no nav. Mapeador, Analista e Contador de histórias **deixam o marcador como está**, sem preencher hardcoded.
+4. **Smoke test no Editor**: o Editor faz teste real de carregamento (http.server + GET + grep de padrões de erro) antes de declarar sucesso. Falha aparece em destaque no resumo final.
 5. **Scripts Python emitidos sempre começam com preâmbulo de encoding** para evitar `UnicodeEncodeError` em Windows com Python 3.12+ default cp1252:
 
    ```python

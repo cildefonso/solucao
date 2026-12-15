@@ -1,8 +1,17 @@
 ---
 name: solucao-implementar-acao-botao-com-redirecionamento
-description: Implementa, em um frontend Angular existente, a ação de um botão que valida pré-condições e redireciona o usuário para outra tela, seja uma rota já existente ou uma nova rota criada para esse fim, transportando os dados necessários de forma segura. Antes de iniciar a implementação, solicita ao usuário: o arquivo da tela de origem; a identificação do botão que receberá a ação; a tela de destino; os dados a serem transportados; e as regras de habilitação do botão, de confirmação da ação e de permissão de acesso. A implementação compreende: (1) as regras de habilitação, que mantêm o botão desabilitado enquanto as pré-condições não forem atendidas; (2) a validação das pré-condições no momento do clique, com mensagem ao usuário em caso de falha; (3) a caixa de diálogo de confirmação, quando exigida; (4) a verificação de permissão, aplicada também na rota de destino por meio de guard, de modo que o acesso direto pela URL respeite a mesma regra; (5) a criação da rota de destino, quando inexistente, seguindo as convenções de roteamento do projeto; e (6) o transporte dos dados pelo mecanismo mais adequado à sua natureza: identificadores em parâmetros de rota, filtros não sensíveis em parâmetros de consulta e objetos ou dados sensíveis em estado de navegação ou serviço compartilhado, sem exposição na URL. A tela de destino trata a ausência dos dados transportados, como ocorre na recarga da página ou no acesso direto, recuperando-os a partir do identificador ou redirecionando o usuário de forma controlada. A entrega inclui os testes automatizados da ação do botão, das regras de habilitação e permissão e do comportamento da tela de destino, preservando os padrões e as convenções já adotados no projeto. Deve ser utilizada quando o usuário mencionar ação de botão, clique que navega, redirecionar, ir para outra tela, abrir detalhe, botão Avançar/Continuar/Detalhar ou navegação entre telas.
+description: >-
+  Implementa, em um frontend Angular existente, a ação de um botão que valida pré-condições e redireciona o usuário para uma tela de destino, existente ou criada como esqueleto mínimo, transportando os dados de forma tipada e segura. Altera apenas a navegação entre telas: funcionalidades de negócio no destino cabem a /solucao-frontend-angular-incremental. Antes de editar, solicita e valida a tela de origem, o botão, o destino, os dados a transportar (indicando os sensíveis), as pré-condições e a restauração de estado no retorno. Escolhe o mecanismo de transporte conforme a natureza dos dados: parâmetro de rota para identificadores, query params para filtros não sensíveis e state ou serviço para dados sensíveis, nunca expostos na URL. Implementa habilitação condicional, bloqueio de duplo clique, confirmação, ação prévia, tratamento de navegação bloqueada e guard no destino, para que o acesso direto respeite a permissão. A tela de destino trata a ausência dos dados após recarga ou acesso direto. Garante acessibilidade, entrega testes de todos os cenários e valida por testes, lint e build, seguindo as convenções do projeto. Deve ser utilizada quando o usuário mencionar ação de botão, clique que navega, redirecionamento, abrir detalhe, botões Avançar, Continuar ou Detalhar, ou navegação entre telas.
 argument-hint: 'Caminho da tela de origem e texto do botão (ex.: src/app/features/consulta/consulta.component.html, botão "Detalhar")'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  stage: botao
 ---
 
 # Angular: implementar ação de botão com redirecionamento

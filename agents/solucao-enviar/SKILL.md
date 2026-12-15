@@ -1,6 +1,7 @@
 ---
 name: solucao-enviar
-description: Orquestrador do pipeline de evolução do Solucao. Detecta o estágio físico da feature ativa em `_solucao_forward/` e sugere o próximo agente do ciclo forward (requisitos, clarificar, plano, pendencia, auditoria, qualidade, codificacao, sincronizar). Use quando o usuário digitar "/solucao-enviar", "solucao-enviar", "iniciar evolução", "iniciar pipeline forward" ou pedir para conduzir o ciclo de uma feature do zero ao código. Não escreve artefatos de feature por conta própria, apenas roteia.
+description: >-
+  Orquestrador do ciclo forward de evolução do framework Solucao, que conduz uma feature desde a ideia até o código. Lê o estado do projeto em .solucao/state.json e identifica o cenário de evolução de legado, ancorado na extração em <output_folder>/, ou o greenfield, criando nesse caso apenas as pastas ausentes, sem bloquear. Quando a organização das specs ainda não foi decidida, apresenta o menu de granularidade e a persiste em .solucao/config.toml. Detecta o estágio da feature ativa pelos artefatos presentes (requisitos.md, roadmap.md, actions.md, marcadores [DÚVIDA], ações concluídas e adendos de convergência), considerando também as features pausadas. Sugere o próximo agente do pipeline conforme uma matriz de roteamento: /solucao-requisitos, /solucao-clarificar, /solucao-plano, /solucao-pendencia, /solucao-codificacao, /solucao-sincronizar ou /solucao-resumo. Indica /solucao-auditoria e /solucao-qualidade apenas a pedido do usuário ou diante de inconsistências. Expõe a ambiguidade quando há feature ativa e uma nova ideia, sem decidir pelo usuário. Apenas roteia: não grava artefatos de feature e nunca executa o próximo agente sem CONTINUAR. Deve ser utilizada quando o usuário informar "/solucao-enviar", "iniciar evolução" ou "iniciar pipeline forward", ou pedir para conduzir o ciclo de uma feature.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -50,7 +51,7 @@ Princípios herdados do `/solucao` original (não viole):
 
 ## Organização das specs
 
-Mesmo no caminho greenfield, o pipeline precisa saber como as specs serão organizadas. Essa decisão é a mesma que o `/solucao` original toma logo após o Scout, e fica persistida em `.solucao/config.toml`, seção `[specs]`. Se já estiver decidida (legado com `/solucao` já executado), pule este passo. Caso contrário, faça o menu agora.
+Mesmo no caminho greenfield, o pipeline precisa saber como as specs serão organizadas. Essa decisão é a mesma que o `/solucao` original toma logo após o Observador, e fica persistida em `.solucao/config.toml`, seção `[specs]`. Se já estiver decidida (legado com `/solucao` já executado), pule este passo. Caso contrário, faça o menu agora.
 
 ### 1. Verificar estado da decisão
 
@@ -61,7 +62,7 @@ Mesmo no caminho greenfield, o pipeline precisa saber como as specs serão organ
 
 ### 2. Apresentar o menu
 
-No caminho greenfield NÃO há `surface.json` (Scout não rodou). Apresente o menu sem pré-marcar opção. Se for legado e existir `.solucao/contexto/surface.json` com `organization_suggestion.granularity`, pré-marque a sugestão e mostre a `rationale`.
+No caminho greenfield NÃO há `surface.json` (Observador não rodou). Apresente o menu sem pré-marcar opção. Se for legado e existir `.solucao/contexto/surface.json` com `organization_suggestion.granularity`, pré-marque a sugestão e mostre a `rationale`.
 
 Use exatamente este formato (idioma seguindo `chat_language`):
 

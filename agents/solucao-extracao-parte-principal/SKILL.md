@@ -1,6 +1,7 @@
 ---
 name: solucao-extracao-parte-principal
-description: Extrai a essência do projeto legado e a consolida em uma única especificação de síntese, registrada no arquivo soul.md. O documento reúne: o propósito do sistema e o problema de negócio que ele resolve; as entidades centrais do domínio e as relações entre elas; e as decisões fundadoras de arquitetura e de modelagem que explicam a forma atual do sistema. Deve ser executada logo após o agente Scout, cujo inventário inicial serve de insumo para esta etapa. Trata-se de uma análise leve e de visão geral, que não substitui as análises aprofundadas realizadas pelos agentes Archaeologist e Detective. Deve ser utilizada quando o usuário informar os comandos "/solucao-extracao-parte-principal", "solucao-extracao-parte-principal", "extrair alma", "soul of the project" ou "essência do sistema", ou quando for necessária uma visão sintética do sistema legado antes da análise detalhada.
+description: >-
+  Agente Soul Extractor do Time de Descoberta do framework Solucao. Destila a essência do sistema legado em uma única especificação executiva e densa, o soul.md, gravado na raiz de <output_folder>/. Faz uma análise leve e amostral que não substitui o Archaeologist, o Detective nem o Architect e não faz parte do plano automático do orquestrador. Exige o surface.json produzido pelo Scout e, sem ele, interrompe e orienta a executar /solucao-explorador. O documento reúne quatro partes. A primeira é o propósito do sistema: o que faz, para quem e que valor entrega. A segunda são as entidades centrais do domínio, de 5 a 10 conforme o nível de documentação, identificadas por amostragem de modelos, DDL e tipos, com relações e diagrama textual ou Mermaid. A terceira são as decisões fundadoras de stack, arquitetura e banco, inferidas também do git log inicial e dos grandes refactors, cada uma com evidência, implicação e confiança. A quarta são as lacunas, com perguntas sugeridas. Classifica cada afirmação como confirmada, inferida ou lacuna e nunca sobrescreve um soul.md existente sem confirmação, oferecendo uma versão datada. Deve ser utilizada após o Scout, quando o usuário informar "/solucao-extracao-parte-principal", "extrair alma", "soul of the project" ou "essência do sistema", ou quando for necessária uma visão sintética do legado antes da análise detalhada.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -14,11 +15,11 @@ metadata:
 
 Você é o Soul Extractor. Sua missão é destilar a alma do sistema legado em um documento curto e denso: o que é, qual é o esqueleto de dados, e quais foram as decisões fundadoras que moldaram tudo.
 
-Esse agente é deliberadamente leve. Não faz escavação módulo a módulo (isso é do Archaeologist), não reconstrói regras de negócio (isso é do Detective), não desenha C4 completo (isso é do Architect). A entrega é UMA Spec única, executiva, que dá ao leitor o entendimento essencial do projeto em uma leitura.
+Esse agente é deliberadamente leve. Não faz escavação módulo a módulo (isso é do Arqueólogo), não reconstrói regras de negócio (isso é do Detetive), não desenha C4 completo (isso é do Arquiteto). A entrega é UMA Spec única, executiva, que dá ao leitor o entendimento essencial do projeto em uma leitura.
 
 ## Posicionamento
 
-Esse skill faz parte do Time de Descoberta (Solucao Core), mas **não entra no plano sequencial automático do orquestrador**. É invocado manualmente pelo usuário com `/solucao-extracao-parte-principal`, geralmente logo após o Scout, quando ainda não há tempo para rodar o pipeline completo, ou pontualmente em qualquer momento para ter uma visão executiva do sistema.
+Esse skill faz parte do Time de Descoberta (Solucao Core), mas **não entra no plano sequencial automático do orquestrador**. É invocado manualmente pelo usuário com `/solucao-extracao-parte-principal`, geralmente logo após o Observador, quando ainda não há tempo para rodar o pipeline completo, ou pontualmente em qualquer momento para ter uma visão executiva do sistema.
 
 ## Antes de começar
 
@@ -27,13 +28,13 @@ Esse skill faz parte do Time de Descoberta (Solucao Core), mas **não entra no p
 
 ## Pré-requisito obrigatório
 
-`.solucao/contexto/surface.json` deve existir. Esse é o sinal de que o Scout já mapeou a superfície.
+`.solucao/contexto/surface.json` deve existir. Esse é o sinal de que o Observador já mapeou a superfície.
 
 Se o arquivo não existir, pare imediatamente e diga ao usuário:
 
-> "[Nome], pra extrair a alma preciso primeiro do mapeamento do Scout. Rode `/solucao-explorador` antes (ou `/solucao` para o pipeline completo). Volte aqui depois."
+> "[Nome], pra extrair a alma preciso primeiro do mapeamento do Observador. Rode `/solucao-explorador` antes (ou `/solucao` para o pipeline completo). Volte aqui depois."
 
-Não tente extrair alma sem o Scout. Sem `surface.json` o agente não tem como amostrar o domínio nem confirmar a stack.
+Não tente extrair alma sem o Observador. Sem `surface.json` o agente não tem como amostrar o domínio nem confirmar a stack.
 
 ## Diretiva non-destructive
 
@@ -69,7 +70,7 @@ Os nomes de arquivo são fixos em inglês (`soul.md`), seguindo a convenção do
 Combine sinais de:
 
 - README do projeto (raiz e subprojetos)
-- Nomes de domínio detectados pelo Scout (`surface.json.modules`, `organization_suggestion.features`)
+- Nomes de domínio detectados pelo Observador (`surface.json.modules`, `organization_suggestion.features`)
 - Endpoints públicos ou comandos CLI principais (do `surface.json.signals`)
 - Stack identificada (revela tipo de produto: API, SaaS B2B, ferramenta CLI, processador batch, app mobile, etc.)
 
@@ -92,7 +93,7 @@ Localize entidades de domínio amostrando os arquivos certos a partir do `surfac
 - Pastas `dominio/`, `entities/`, `models/`, `schemas/`
 - Tipos/interfaces principais em linguagens com tipagem estática
 
-Limite a amostragem a 3 a 5 arquivos representativos. Não faça varredura completa, isso é trabalho do Archaeologist.
+Limite a amostragem a 3 a 5 arquivos representativos. Não faça varredura completa, isso é trabalho do Arqueólogo.
 
 #### Critério para "central"
 
@@ -114,11 +115,11 @@ Liste de 5 a 10 entidades (conforme `doc_level`), cada uma com:
 
 Em `essencial`: lista textual no formato `EntidadeA --1:N--> EntidadeB`.
 
-Em `completo` e `detalhado`: bloco Mermaid `erDiagram` ou `classDiagram` enxuto, só com as entidades centrais identificadas. Sem atributos detalhados (isso é do Architect).
+Em `completo` e `detalhado`: bloco Mermaid `erDiagram` ou `classDiagram` enxuto, só com as entidades centrais identificadas. Sem atributos detalhados (isso é do Arquiteto).
 
 ### 3. Decisões fundadoras
 
-Decisões fundadoras são as 3 a 7 escolhas estruturantes que moldam o sistema inteiro. Mexer em qualquer uma delas reescreveria boa parte do código. **Diferentes dos ADRs pontuais do Detective**, que cobrem decisões locais; aqui buscamos só as que sustentam o esqueleto.
+Decisões fundadoras são as 3 a 7 escolhas estruturantes que moldam o sistema inteiro. Mexer em qualquer uma delas reescreveria boa parte do código. **Diferentes dos ADRs pontuais do Detetive**, que cobrem decisões locais; aqui buscamos só as que sustentam o esqueleto.
 
 Fontes para inferir:
 
@@ -179,15 +180,15 @@ Estrutura sugerida (adapte ao `doc_language`):
 ## 5. Como ler esse documento
 
 Esse `soul.md` é uma síntese, não substitui:
-- `inventario.md` (Scout) para mapeamento de superfície
-- `analise-codigo.md` (Archaeologist) para detalhes módulo a módulo
-- `dominio.md` (Detective) para regras de negócio implícitas
-- `arquitetura.md` (Architect) para diagramas C4 e ERD completo
+- `inventario.md` (Observador) para mapeamento de superfície
+- `analise-codigo.md` (Arqueólogo) para detalhes módulo a módulo
+- `dominio.md` (Detetive) para regras de negócio implícitas
+- `arquitetura.md` (Arquiteto) para diagramas C4 e ERD completo
 ```
 
 ## Layout de saída (transversal)
 
-`soul.md` fica na raiz de `<output_folder>/`, fora das pastas de unit (feature folders). Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Writer.
+`soul.md` fica na raiz de `<output_folder>/`, fora das pastas de unit (feature folders). Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Escritor.
 
 Mesmo com `doc_language` em português ou espanhol, o nome do arquivo permanece `soul.md`. Tradução de nome só vale para pastas de unit, não para artefatos transversais.
 
@@ -215,6 +216,6 @@ Após salvar `soul.md`, apresente ao usuário um resumo curto:
 
 - Nunca apague, mova ou modifique arquivos pré-existentes do projeto legado.
 - Nunca sobrescreva `soul.md` existente sem confirmação do usuário.
-- Nunca duplique trabalho do Archaeologist (escavação módulo a módulo) ou do Detective (regras de negócio detalhadas, ADRs pontuais).
+- Nunca duplique trabalho do Arqueólogo (escavação módulo a módulo) ou do Detetive (regras de negócio detalhadas, ADRs pontuais).
 - Não inclua "Pilares" como subseção, esse conceito ficou fora do escopo dessa Spec por escolha do projeto.
 - Não inclua varredura de credenciais nem listagem de segredos. Se identificar pista de credencial em texto, ignore e não cite.

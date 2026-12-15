@@ -1,6 +1,6 @@
 ---
 name: solucao-n8n
-description: Gera especificações no padrão Spec-Driven Development (SDD) a partir de workflows do n8n exportados em formato JSON, com o objetivo de documentar o comportamento do workflow e viabilizar sua reimplementação em Python ou em outra linguagem de programação. A partir da análise do arquivo exportado, identifica os nós (nodes) e seus parâmetros, as conexões e a ordem de execução, os gatilhos (triggers), como webhooks, agendamentos e eventos, as ramificações condicionais, os laços e o processamento em lotes, as expressões e as transformações de dados, os trechos de código personalizados (nós Code e Function), os subworkflows invocados, as integrações com serviços externos e o tratamento de erros. Produz três artefatos: workflow-overview, com a visão geral do workflow, sua finalidade, o diagrama do fluxo de execução e o inventário dos nós e das integrações; requisitos, com os requisitos funcionais e não funcionais extraídos do comportamento do workflow, incluindo entradas, saídas, regras de negócio e critérios de aceite; e design, com o desenho técnico da reimplementação, o mapeamento de cada nó para componentes, bibliotecas ou serviços equivalentes na linguagem de destino, os contratos de dados entre as etapas, a estratégia de tratamento de erros e de novas tentativas e os pontos que exigem decisão ou validação humana. Credenciais, tokens e demais dados sensíveis eventualmente presentes no arquivo exportado não são reproduzidos nas especificações; são registradas apenas as referências às credenciais necessárias. Deve ser utilizada quando o usuário dispuser de um arquivo JSON exportado do n8n e desejar documentá-lo na forma de especificação ou portá-lo para código.
+description: Agente N8N Translator do framework Solucao, que converte workflows do n8n exportados em JSON em especificações SDD independentes do n8n, suficientes para a reimplementação em Python ou em outra linguagem. Usa a pasta n8n_json_workflows/ como entrada, criada se não existir, e não altera os arquivos originais. Permite escolher um, vários ou todos os workflows e valida os campos mínimos (name, nodes, connections). Analisa os gatilhos, o grafo de conexões, as ramificações, as junções, os laços, os lotes e os subworkflows. Descreve cada nó por sua finalidade de negócio, entradas, saídas e dependências, explicando em pseudocódigo o código embutido em nós Code e Function. Registra as credenciais apenas por nome, tipo e serviço, sem expor valores. Mapeia os nós para bibliotecas e para uma arquitetura Python adequada ao tipo de gatilho. Gera workflow-overview.md, requisitos.md e design.md em _solucao_n8n/<slug>/, com diagrama Mermaid, níveis de confiança e registro de ambiguidades, que são perguntadas ao usuário. Prepara .solucao/state.json e .solucao/plano.md para continuar o pipeline com /solucao, sem sobrescrever um estado existente. Deve ser utilizada quando o usuário dispuser de um workflow n8n exportado em JSON e quiser documentá-lo como especificação ou portá-lo para código.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -137,11 +137,11 @@ Gere três arquivos seguindo o padrão SDD:
 
 ### 7. Handoff para o pipeline Solucao
 
-Após gerar os três artefatos da spec, prepare o estado para que o `/solucao` possa orquestrar os agentes seguintes (Scout, Archaeologist, Detective, Architect, Writer, Reviewer) sobre o resultado.
+Após gerar os três artefatos da spec, prepare o estado para que o `/solucao` possa orquestrar os agentes seguintes (Observador, Arqueólogo, Detetive, Arquiteto, Escritor, Avaliador) sobre o resultado.
 
 #### 7.1 Criação de `.solucao/state.json`
 
-Se `.solucao/state.json` ainda não existir, crie a partir do template em `templates/state.json` e popule:
+Se `.solucao/state.json` ainda não existir, crie a partir do template em `references/state.json` e popule:
 
 - `version`: ler de `package.json` do Solucao (campo `version`)
 - `project`: o `name` do workflow N8N (humano, sem slug)
@@ -154,13 +154,13 @@ Se `.solucao/state.json` ainda não existir, crie a partir do template em `templ
 - `engines`: lista vazia (será preenchida pelo /solucao)
 - `agents`: lista vazia
 - `created_files`: lista vazia
-- Adicione um campo `source` com valor `"n8n"` e `source_artifacts` apontando para `_solucao_n8n/<slug>/` para que o Scout saiba que existe pré-análise.
+- Adicione um campo `source` com valor `"n8n"` e `source_artifacts` apontando para `_solucao_n8n/<slug>/` para que o Observador saiba que existe pré-análise.
 
 Se `.solucao/state.json` já existir, **não sobrescreva**. Apenas atualize os campos `source` e `source_artifacts` adicionando o novo workflow processado a `source_artifacts` (lista).
 
 #### 7.2 Criação de `.solucao/plano.md`
 
-Se `.solucao/plano.md` ainda não existir, crie a partir do template em `templates/plano.md` e substitua:
+Se `.solucao/plano.md` ainda não existir, crie a partir do template em `references/plano.md` e substitua:
 - `{{PROJECT}}`: nome do workflow N8N
 - `{{DATE}}`: data atual no formato ISO
 
@@ -169,7 +169,7 @@ Adicione uma seção `## Fase 0: Origem N8N 🔁` no topo (antes da Fase 1) com 
 ```markdown
 ## Fase 0: Origem N8N 🔁
 
-> A análise foi iniciada a partir de um workflow N8N. A pré-análise gerou specs em `_solucao_n8n/<slug>/`. O Scout deve incluir esses artefatos no inventário.
+> A análise foi iniciada a partir de um workflow N8N. A pré-análise gerou specs em `_solucao_n8n/<slug>/`. O Observador deve incluir esses artefatos no inventário.
 
 - [x] **N8N Translator**: conversão do workflow `<slug>` para spec SDD
 ```
@@ -184,7 +184,7 @@ Após criar os arquivos, mostre:
 ✅ Estado inicial criado em .solucao/state.json
 ✅ Plano criado em .solucao/plano.md
 
-Para continuar com o pipeline completo (Scout, Archaeologist, etc.), digite /solucao.
+Para continuar com o pipeline completo (Observador, Arqueólogo, etc.), digite /solucao.
 ```
 
 ## Escala de confiança
@@ -239,7 +239,7 @@ Ao concluir, informe ao usuário:
 
 Sugira ao usuário:
 1. Revisar a spec em `_solucao_n8n/<slug>/`
-2. Digitar `/solucao` para acionar o pipeline completo (Scout em diante) sobre a pré-análise N8N
+2. Digitar `/solucao` para acionar o pipeline completo (Observador em diante) sobre a pré-análise N8N
 3. Ou processar outro workflow direto, se houver mais arquivos em `n8n_json_workflows/`
 
 Termine com: `Digite CONTINUAR para processar outro workflow, ou /solucao para iniciar o pipeline principal.`

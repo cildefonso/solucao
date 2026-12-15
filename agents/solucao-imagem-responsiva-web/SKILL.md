@@ -1,6 +1,15 @@
 ---
 name: solucao-imagem-responsiva-web
-description: Converte uma única imagem ou captura de tela de interface em um pacote ZIP completo, contendo o código HTML, as folhas de estilo CSS, os scripts JavaScript e os assets correspondentes. A execução compreende: (1) a análise da imagem, com a identificação da estrutura de layout, dos componentes de interface, da tipografia, das cores e dos espaçamentos; (2) a confirmação, junto ao usuário, dos pontos que não puderem ser determinados com segurança a partir da imagem, como o comportamento de elementos interativos ou o conteúdo de áreas parcialmente visíveis; e (3) a geração do código. Entrega: a reprodução visual responsiva da tela, adaptada a diferentes tamanhos de tela; os componentes de interface funcionais, como campos, botões, menus, abas e caixas de diálogo, com seus estados de interação; a validação estrutural do código gerado, com a verificação da sintaxe e das referências aos assets; e uma revisão orientada a riscos antes da entrega, que aponta as divergências em relação à imagem de origem, os elementos não reproduzidos e os pontos que exigem validação humana. Deve ser utilizada quando houver apenas uma tela a ser reproduzida; para fluxos compostos por duas ou mais telas navegáveis, deve-se utilizar a skill de conversão de sequência de imagens.
+description: >-
+  Converte uma única imagem ou captura de tela de interface (PNG, JPG, JPEG ou WEBP) em um projeto web executável e editável, entregue em um pacote ZIP com HTML5 semântico, CSS responsivo, JavaScript local, assets tratados, README e RISK-REVIEW.md. Por padrão, usa tecnologias sem frameworks e sem dependências externas. Registra todo o histórico da execução na pasta plano. Exige e valida o caminho da imagem e o diretório de destino, sem escolher substitutos. Analisa layout, componentes, tipografia, cores e espaçamentos, planeja breakpoints para desktop, tablet e celular e confirma com o usuário o que não puder ser determinado pela imagem. Recorta apenas fotografias, logotipos e elementos reutilizáveis e recria o restante em HTML e CSS, com acessibilidade, foco visível e prefers-reduced-motion. Implementa os componentes interativos compatíveis com a imagem, sem backend nem chamadas externas: menu móvel, validação e máscara de formulários, abas, acordeões, filtros, modais e mensagens. Valida a estrutura, os links, os IDs, a sintaxe JavaScript, as imagens e o ZIP por script e faz uma revisão de risco classificada em alto, médio e baixo, corrigindo e revalidando antes da entrega. Deve ser utilizada quando houver apenas uma tela a reproduzir; para fluxos com duas ou mais telas, deve-se usar a skill solucao-multi-imagens-responsiva-web.
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  stage: web
 ---
 
 # Image to Responsive Web ZIP

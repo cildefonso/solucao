@@ -1,8 +1,16 @@
 ---
 name: solucao-criar-mcp-incremental-quarkus
-description: 'Adiciona incrementalmente novas funcionalidades MCP (Tools e Resources REST de diagnóstico) a um servidor Java Quarkus MCP existente. Inspeciona o projeto e suas convenções antes de alterar, implementa somente o escopo confirmado com rastreabilidade a specs, Swagger/OpenAPI e DDL, cria testes para as classes novas, atualiza Postman e README preservando conteúdo existente, e valida sem refazer o scaffold nem prejudicar funcionalidades atuais.'
+description: Adiciona, de forma incremental e uma funcionalidade por vez, novas Tools MCP e Resources REST de diagnóstico a um servidor MCP Java Quarkus existente, em geral criado pela skill solucao-criar-mcp-quarkus, sem recriar o scaffold. Pergunta primeiro o diretório do plano e inspeciona o projeto, as convenções, as classes compartilhadas e o estado Git antes de qualquer alteração. Coleta o domínio, a documentação, o Swagger/OpenAPI, a DDL e as operações desejadas, e exige confirmação de cada tool e de qualquer operação de escrita, implementando apenas leitura por padrão. Implementa somente o escopo confirmado, com rastreabilidade a specs, Swagger e DDL e com alterações mínimas em arquivos compartilhados. Preserva tools, endpoints, configurações OIDC/APIM, coleções Postman e o README existentes. Cria testes com cobertura de linhas e branches nas classes novas e atualiza o Postman e a seção de tools do README. Registra todo o histórico no plano e valida por testes focados, suíte completa, build, revisão do diff e smoke test. Deve ser utilizada quando o usuário solicitar a inclusão de uma nova tool ou funcionalidade em um servidor MCP Quarkus existente.
 argument-hint: 'Descreva a nova funcionalidade MCP e informe a documentação de referência'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Implementação incremental de funcionalidades MCP em Quarkus

@@ -1,8 +1,16 @@
 ---
 name: solucao-cria-wiki-frontend
-description: 'Cria a estrutura de um portal "wiki frontend" Angular com nome dinâmico (ex.: XPTO-wiki-frontend), a partir do template da skill, para publicar documentação SDD em Markdown, Mermaid, DDL e textos legados. Coleta nome da wiki, diretório de destino, aplicações documentadas, camadas, rótulos do menu e porta; gera o projeto parametrizado por wiki.config.json, sem incluir pastas de documentação (_<sigla>_sdd), e orienta a validação por testes, indexação, build e health check.'
+description: Cria, a partir do template da própria skill, um portal wiki frontend Angular com nome dinâmico (por exemplo, XPTO-wiki-frontend) para publicar e navegar pela documentação SDD de uma ou mais aplicações, organizada por aplicação e camada, em Markdown, Mermaid, DDL e fontes legadas, inclusive CA GEN/mainframe em EBCDIC. Coleta, sem valores presumidos, o sistema, a organização, o caminho da pasta plano, o grupo e o subgrupo do menu, o diretório de destino, o título do portal e o nome da wiki, além de aplicações, camadas, pacote npm e porta opcionais. Gera o projeto parametrizado por wiki.config.json com o script adequado ao sistema operacional (PowerShell no Windows; shell e Node no macOS e no Linux), sem incluir pastas de documentação (_<sigla>_sdd). Registra todo o histórico na pasta plano e orienta a validação por testes Vitest com cobertura mínima de 80%, indexação do conteúdo, build e health check. Deve ser utilizada quando o usuário solicitar a criação de uma wiki, um portal ou um visualizador de documentação SDD.
 argument-hint: 'Nome da wiki, pasta do projeto e aplicações documentadas (ex.: XPTO-wiki-frontend; C:\dev\XPTO-wiki-frontend ou ~/dev/XPTO-wiki-frontend; XPTO,XPTO Mobile)'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Scaffold de Wiki Frontend

@@ -1,6 +1,7 @@
 ---
 name: solucao-agents-help
-description: Apresenta uma explicação didática de cada agente que compõe o Solucao, recorrendo a analogias para facilitar a compreensão. Para cada agente, descreve sua finalidade, suas responsabilidades e os cenários em que deve ser acionado, de modo a orientar o usuário na escolha do agente adequado a cada etapa da análise. Deve ser utilizada quando o usuário informar o comando "/solucao-agents-help" ou solicitar esclarecimentos sobre a função ou o uso dos agentes do Solucao.
+description: >-
+  Guia de referência dos agentes e times que compõem o framework Solucao. Apresenta, por meio de analogias didáticas, a finalidade, as responsabilidades e os cenários de uso de cada agente: orquestrador Solucao, Observador, Soul Extractor, Archaeologist, Detective, Architect, Writer, Reviewer, Visor, Data Master, Design System e Solucao New. Também expõe o menu de comandos por objetivo (análise de legado, projeto novo, implementação, migração, documentação visual, Corporate Stack, Pricing e Translators) e a sequência recomendada de execução. Assim, orienta o usuário na escolha do agente adequado a cada etapa. Reproduz o conteúdo do guia na íntegra, sem resumos nem alterações. Deve ser acionada quando o usuário informar "/solucao-agents-help" ou perguntar qual agente usar, para que serve um agente, como os agentes se relacionam ou qual é a ordem correta de execução no Solucao.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -43,7 +44,7 @@ O time Corporate Stack é acionado diretamente pela skill desejada: Angular (`/s
 
 O fundador começa com uma ideia ainda bruta, investiga o problema, entende para quem o produto existe, consolida um PRD e transforma tudo em especificações prontas para implementação.
 
-> Use o Solucao New para projetos greenfield. Ele conduz `Ideator → Researcher → Drafter → Spec SDD` e entrega o resultado ao `/solucao-enviar`.
+> Use o Solucao New para projetos greenfield. Ele conduz `Idealizador → Pesquisador → Desenhista Técnico → Spec SDD` e entrega o resultado ao `/solucao-enviar`.
 
 ---
 
@@ -56,66 +57,66 @@ Um regente de orquestra não toca nenhum instrumento. Ele conhece a partitura in
 
 ---
 
-## 🗺️ Scout — o corretor de imóveis
+## 🗺️ Observador — o corretor de imóveis
 **Comando:** `/solucao-explorador`
 
 O corretor faz o primeiro tour no imóvel. Não abre gavetas, não lê documentos, não mexe em nada. Só mapeia: quantos cômodos, qual o bairro, que instalações existem, qual o estado geral.
 
-> Use o Scout no começo. Ele gera o inventário do projeto — linguagens, frameworks, módulos, dependências — sem entrar no código.
+> Use o Observador no começo. Ele gera o inventário do projeto — linguagens, frameworks, módulos, dependências — sem entrar no código.
 
 ---
 
 ## 🧬 Soul Extractor: o biógrafo expresso
 **Comando:** `/solucao-extracao-parte-principal`
 
-O biógrafo expresso visita o personagem, lê as anotações do corretor (Scout), folheia rapidamente alguns álbuns de família e o histórico de cartas (git log), e produz uma biografia de uma página: quem é, o que faz, e as decisões fundadoras que moldaram a vida toda. Não é a história completa, é a alma destilada.
+O biógrafo expresso visita o personagem, lê as anotações do corretor (Observador), folheia rapidamente alguns álbuns de família e o histórico de cartas (git log), e produz uma biografia de uma página: quem é, o que faz, e as decisões fundadoras que moldaram a vida toda. Não é a história completa, é a alma destilada.
 
-> Use o Soul Extractor logo após o Scout, quando quiser uma síntese executiva do sistema (propósito, entidades centrais e decisões fundadoras) numa única Spec, sem esperar todo o pipeline. Não substitui Archaeologist nem Detective.
+> Use o Soul Extractor logo após o Observador, quando quiser uma síntese executiva do sistema (propósito, entidades centrais e decisões fundadoras) numa única Spec, sem esperar todo o pipeline. Não substitui Arqueólogo nem Detetive.
 
 ---
 
-## ⛏️ Archaeologist — o escavador
+## ⛏️ Arqueólogo — o escavador
 **Comando:** `/solucao-arqueologo`
 
 O arqueólogo escava o terreno com paciência, camada por camada. Cataloga cada artefato encontrado: tamanho, material, localização, forma. Ele não interpreta a civilização, só descreve com precisão o que está lá.
 
-> Use o Archaeologist para analisar o código módulo a módulo. Ele extrai funções, algoritmos, estruturas de dados e fluxos de controle. **Roda um módulo por sessão** para economizar tokens.
+> Use o Arqueólogo para analisar o código módulo a módulo. Ele extrai funções, algoritmos, estruturas de dados e fluxos de controle. **Roda um módulo por sessão** para economizar tokens.
 
 ---
 
-## 🔍 Detective — o Sherlock Holmes
+## 🔍 Detetive — o Sherlock Holmes
 **Comando:** `/solucao-detetive`
 
 Sherlock Holmes chega depois do arqueólogo. Olha para os artefatos catalogados e pergunta: *"Mas por que isso está aqui? Quem colocou? O que isso revela sobre quem viveu aqui?"* Ele não escava. Ele interpreta.
 
-> Use o Detective após o Archaeologist. Ele extrai regras de negócio implícitas, lê o histórico git como um diário e reconstrói decisões que ninguém documentou.
+> Use o Detetive após o Arqueólogo. Ele extrai regras de negócio implícitas, lê o histórico git como um diário e reconstrói decisões que ninguém documentou.
 
 ---
 
-## 📐 Architect — o cartógrafo
+## 📐 Arquiteto — o cartógrafo
 **Comando:** `/solucao-arquiteto`
 
 O cartógrafo visita um território e produz mapas formais: planta baixa, mapa de elevação, planta estrutural. Alguém que nunca pisou lá consegue entender tudo olhando para os mapas.
 
-> Use o Architect após o Detective. Ele sintetiza tudo em diagramas C4, ERD completo e mapa de integrações.
+> Use o Arquiteto após o Detetive. Ele sintetiza tudo em diagramas C4, ERD completo e mapa de integrações.
 
 ---
 
-## 📝 Writer — o tabelião
+## 📝 Escritor — o tabelião
 **Comando:** `/solucao-escritor`
 
 O tabelião transforma o que foi descoberto em contratos formais, precisos e rastreáveis. Cada cláusula tem grau de certeza declarado. O documento vale como contrato: um agente de IA pode reimplementar o sistema a partir dele.
 
-> Use o Writer após o Architect. Ele gera as specs SDD, OpenAPI e user stories com rastreabilidade de código.
+> Use o Escritor após o Arquiteto. Ele gera as specs SDD, OpenAPI e user stories com rastreabilidade de código.
 
 ---
 
-## ⚖️ Reviewer — o revisor de specs
+## ⚖️ Avaliador — o revisor de specs
 **Comando:** `/solucao-avaliador`
 
-O Reviewer pega os contratos do Writer e tenta furar: *"Isso é contradição. Esse ponto não tem prova. Essa regra some se o usuário fizer X."* Ele não quer destruir, quer garantir que o que ficou de pé seja sólido.
+O Avaliador pega os contratos do Escritor e tenta furar: *"Isso é contradição. Esse ponto não tem prova. Essa regra some se o usuário fizer X."* Ele não quer destruir, quer garantir que o que ficou de pé seja sólido.
 
-> Use o Reviewer após o Writer. Ele revisa criticamente as specs, reclassifica confiança e levanta perguntas para validação humana.
+> Use o Avaliador após o Escritor. Ele revisa criticamente as specs, reclassifica confiança e levanta perguntas para validação humana.
 
 ---
 
@@ -154,7 +155,7 @@ Projeto novo:   /solucao-novo → PRD e specs → /solucao-enviar
 Migração:       /solucao → /solucao-migrar → /solucao-enviar
 
 Pipeline legado manual:
-Scout → Archaeologist (N sessões) → Detective → Architect → Writer → Reviewer
+Observador → Arqueólogo (N sessões) → Detetive → Arquiteto → Escritor → Avaliador
 
 Opcionais em qualquer fase:
 Soul Extractor · Visor · Data Master · Design System · Solucao Docs

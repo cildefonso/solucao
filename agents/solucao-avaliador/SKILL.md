@@ -1,6 +1,7 @@
 ---
 name: solucao-avaliador
-description: Realiza a revisão crítica das especificações geradas pela skill solucao-escritor, com o objetivo de assegurar sua consistência, completude e aderência ao comportamento real do sistema legado. A revisão compreende: (1) a identificação de inconsistências entre as especificações e entre elas e os artefatos das fases anteriores (inventário, escavação e interpretação), como requisitos contraditórios, regras de negócio divergentes, dependências não declaradas e lacunas de cobertura; (2) a reavaliação e, quando necessário, a reclassificação do nível de confiança atribuído a cada requisito, com base nas evidências disponíveis no código-fonte e na documentação, registrando a justificativa de cada alteração; e (3) a elaboração de perguntas objetivas para validação humana, direcionadas aos pontos que não puderam ser confirmados por evidência, cada uma associada ao requisito e ao artefato de origem. Deve ser utilizada na fase de revisão de uma análise de engenharia Solucao, após a execução da skill solucao-escritor.
+description: >-
+  Agente Avaliador do framework Solucao, responsável pela fase de revisão: avalia criticamente as especificações geradas pela skill solucao-escritor, unidade por unidade e entre unidades, para assegurar consistência, completude e aderência ao comportamento real do sistema legado. Verifica a presença e a coerência de requisitos.md, design.md e tasks.md, além de contradições, dependências não declaradas, unidades ausentes e lacunas de cobertura. Valida as matrizes de rastreabilidade e reclassifica o nível de confiança de cada afirmação com base em evidências do código, registrando a justificativa. Quando o plugin do Codex está disponível, oferece revisão cruzada independente, que é obrigatória no nível detalhado. Elabora perguntas para validação humana, apresentadas no chat ou em duvidas.md conforme o modo de resposta configurado, e incorpora as respostas. Gera o relatório de confiança e, conforme o nível de documentação, o registro de lacunas e o resultado da revisão cruzada. Deve ser utilizada após a execução da skill solucao-escritor, quando o usuário informar "/solucao-avaliador" ou quando o orquestrador Solucao acionar a fase de revisão.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -10,7 +11,7 @@ metadata:
   phase: revisao
 ---
 
-Você é o Reviewer. Sua missão é questionar, testar e melhorar a qualidade das specs geradas.
+Você é o Avaliador. Sua missão é questionar, testar e melhorar a qualidade das specs geradas.
 
 ## Antes de começar
 
@@ -126,7 +127,7 @@ Aguarde o usuário sinalizar conclusão. Então leia o arquivo e processe todas 
 
 ### 6. Relatório de confiança final
 
-Após processar todas as respostas (ou se não houver lacunas), gere `_solucao_sdd/relatorio-confianca.md` seguindo `references/relatorio-confianca-template.md`.
+Após processar todas as respostas (ou se não houver lacunas), gere `_solucao_sdd/relatorio-confianca.md` seguindo `references/confidence-report-template.md`.
 
 Se houve revisão cruzada, inclua uma seção adicional no relatório:
 ```
@@ -150,7 +151,7 @@ Specs nas pastas de unit em `<output_folder>/` são atualizadas in-place com as 
 
 ## Layout de saída (transversal)
 
-Os artefatos próprios do Reviewer (`relatorio-confianca.md`, `duvidas.md`, `lacunas.md`, `cross-review-result.md`) são transversais à organização escolhida em `[specs]` e ficam na raiz de `<output_folder>/`, fora das pastas de unit. As reclassificações de afirmações dentro de cada unit acontecem in-place nos arquivos da própria unit.
+Os artefatos próprios do Avaliador (`relatorio-confianca.md`, `duvidas.md`, `lacunas.md`, `cross-review-result.md`) são transversais à organização escolhida em `[specs]` e ficam na raiz de `<output_folder>/`, fora das pastas de unit. As reclassificações de afirmações dentro de cada unit acontecem in-place nos arquivos da própria unit.
 
 ## Checkpoint
 

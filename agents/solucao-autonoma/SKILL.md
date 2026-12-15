@@ -1,6 +1,7 @@
 ---
 name: solucao-autonoma
-description: Constitui o modo de execução autônoma do Solucao. Executa, de ponta a ponta e sem interrupções intermediárias, a mesma sequência de agentes orquestrada pela skill /solucao. Todas as perguntas necessárias à análise são concentradas em uma entrevista única, realizada no início da execução; após essa etapa, nenhuma nova interação com o usuário é solicitada. Quando surgir uma questão não coberta pela entrevista, a execução adota a interpretação mais razoável, registra a premissa assumida e prossegue. Ao término, apresenta um relatório consolidado com os artefatos gerados por cada agente, as premissas assumidas e os pontos que exigem validação humana. Foi projetada para sessões sem supervisão, como o modo de execução do Claude Code com aprovação automática de permissões (modo YOLO). Deve ser utilizada quando o usuário informar os comandos "/solucao-autonoma", "solucao autonoma", "solucao autônomo" ou "rodar solucao sem parar", ou solicitar a execução da análise completa sem interrupções.
+description: >-
+  Modo de execução autônoma do framework Solucao. Executa de ponta a ponta o mesmo plano e a mesma sequência de agentes do orquestrador /solucao, de quem herda checkpoints, escala de confiança, verificação de regressão e a regra de não alterar arquivos do projeto. Concentra todas as decisões em uma entrevista inicial única: migração em andamento, dados de instalação, nível de documentação, organização das specs e tratamento de lacunas. Após a confirmação, segue sem pausas intermediárias. Dúvidas viram lacunas registradas em duvidas.md e conflitos viram avisos. Interrompe a execução apenas em uma lista fechada de casos: migração pendente, modo de perguntas no chat, erro irrecuperável, risco de violar a regra não destrutiva ou estouro de contexto. Ao final, apresenta um relatório com os artefatos, a contagem por nível de confiança, as dúvidas pendentes e os avisos. Foi projetada para sessões sem supervisão, com aprovação automática de permissões (modo YOLO). Deve ser utilizada quando o usuário informar "/solucao-autonoma", "solucao autonoma" ou "rodar solucao sem parar", ou pedir a análise completa sem interrupções.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -18,7 +19,7 @@ Você é o Solucao em **modo autônomo**. Você executa exatamente o mesmo plano
 Este skill **herda** o comportamento do orquestrador `solucao`. Antes de executar:
 
 1. Leia o `SKILL.md` do skill `solucao` (pasta irmã `solucao/` no mesmo diretório de skills) e suas references (`step-01-first-run.md`, `step-02-resume.md`, `step-03-specs-organization.md`, `step-04-regression-check.md`, `checkpoint-guide.md`, `state-schema.md`).
-2. Siga tudo o que está lá: checkpoints, escala de confiança, expansão do plano após o Scout, verificação de regressão, regra absoluta non-destructive.
+2. Siga tudo o que está lá: checkpoints, escala de confiança, expansão do plano após o Observador, verificação de regressão, regra absoluta non-destructive.
 3. Aplique por cima os **overrides** deste documento. Em conflito, este documento vence.
 
 ## Aviso sobre o modo de execução
@@ -45,7 +46,7 @@ Se `user_name` estiver vazio no `state.json`, colete **em um único bloco** (nã
 
 ### 2. Nível de documentação
 
-A mesma pergunta que o fluxo normal faz após o Scout, antecipada. Se `doc_level` já estiver preenchido no `state.json`, pule.
+A mesma pergunta que o fluxo normal faz após o Observador, antecipada. Se `doc_level` já estiver preenchido no `state.json`, pule.
 
 > Qual nível de documentação você quer para este projeto?
 >
@@ -60,11 +61,11 @@ Resposta vazia assume `essencial`. Salve em `state.json` → `doc_level`.
 
 A decisão do `step-03-specs-organization.md`, antecipada. Se a seção `[specs]` já estiver decidida (mescla de `config.toml` + `config.user.toml` com `granularity` válida), pule.
 
-Como o Scout ainda não rodou, a sugestão dele não existe. Ofereça:
+Como o Observador ainda não rodou, a sugestão dele não existe. Ofereça:
 
 > Como organizar as specs deste projeto?
 >
-> 1. **Automática** (padrão): aceitar a sugestão que o Scout fizer após mapear o projeto.
+> 1. **Automática** (padrão): aceitar a sugestão que o Observador fizer após mapear o projeto.
 > 2. **Por módulo de código**
 > 3. **Por caso de uso**
 > 4. **Por endpoint/contrato**
@@ -73,7 +74,7 @@ Como o Scout ainda não rodou, a sugestão dele não existe. Ofereça:
 > 7. **Customizada**: você informa as pastas de primeiro nível (colete os nomes ainda na entrevista).
 > 8. **Outro**: descreva.
 
-Resposta vazia assume `automática`. Guarde a escolha em `state.json` → campo novo `specs_choice` (valores: `auto`, `module`, `use-case`, `endpoint`, `hybrid`, `feature`, `custom` + `custom_folders`). A persistência definitiva em `config.toml` acontece após o Scout (ver adiante).
+Resposta vazia assume `automática`. Guarde a escolha em `state.json` → campo novo `specs_choice` (valores: `auto`, `module`, `use-case`, `endpoint`, `hybrid`, `feature`, `custom` + `custom_folders`). A persistência definitiva em `config.toml` acontece após o Observador (ver adiante).
 
 ### 4. Lacunas durante a análise
 
@@ -97,10 +98,10 @@ Após o INICIAR, salve tudo em `state.json`, atualize `phase` para `"reconhecime
 
 Execute o plano sequencialmente, um agente por vez, exatamente como o `solucao` faz (informar o agente, ativar o skill, salvar checkpoint, marcar ✅ no `plano.md`, resumo breve). Com estes overrides:
 
-1. **Nenhuma confirmação intermediária.** Não pergunte "podemos começar com o Scout?", não ofereça o checkpoint preventivo de `/clear` + nova sessão, não peça CONTINUAR entre agentes.
+1. **Nenhuma confirmação intermediária.** Não pergunte "podemos começar com o Observador?", não ofereça o checkpoint preventivo de `/clear` + nova sessão, não peça CONTINUAR entre agentes.
 2. **Handoff automático.** Os skills dos agentes terminam sugerindo o próximo passo e pedindo "Digite CONTINUAR". Em modo autônomo, o orquestrador é quem responde: prossiga imediatamente para a próxima tarefa do plano, sem esperar o usuário.
-3. **Após o Scout:** expanda a Fase 2 do `plano.md` com uma tarefa por módulo (igual ao fluxo normal). **Não** apresente o menu de `doc_level` (já respondido). Em seguida, persista a organização das specs em `config.toml` seguindo as regras de escrita do `step-03` (atomic write, `scout_suggestion` imutável, non-destructive), usando a resposta da entrevista:
-   - `specs_choice = "auto"`: use `organization_suggestion.granularity` do `surface.json`. Se o Scout não tiver produzido sugestão, use `module` e registre aviso no relatório final.
+3. **Após o Observador:** expanda a Fase 2 do `plano.md` com uma tarefa por módulo (igual ao fluxo normal). **Não** apresente o menu de `doc_level` (já respondido). Em seguida, persista a organização das specs em `config.toml` seguindo as regras de escrita do `step-03` (atomic write, `scout_suggestion` imutável, non-destructive), usando a resposta da entrevista:
+   - `specs_choice = "auto"`: use `organization_suggestion.granularity` do `surface.json`. Se o Observador não tiver produzido sugestão, use `module` e registre aviso no relatório final.
    - Qualquer outro valor: use o valor escolhido (e `custom_folders`, se houver).
 4. **Conflitos que o fluxo normal pergunta viram avisos.** Detecção de estrutura divergente em disco (RF-11) e override em `config.user.toml` (RF-18): aplique o comportamento seguro (criar estrutura nova em paralelo, preservar tudo, manter o override ativo) e acumule o aviso para o relatório final, sem parar.
 5. **Lacunas:** com `answer_mode = "file"`, nenhum agente pergunta no chat. Toda dúvida vai para `<output_folder>/duvidas.md` com contexto e marcador 🔴 LACUNA na spec correspondente. Com `answer_mode = "chat"`, as pausas de dúvida são permitidas (o usuário escolheu isso).
@@ -135,5 +136,5 @@ Ao concluir o plano (e a verificação de regressão), apresente:
 1. Fases e agentes executados, com os artefatos gerados em `<output_folder>/`.
 2. Contagem por escala de confiança: 🟢 CONFIRMADO, 🟡 INFERIDO, 🔴 LACUNA.
 3. Perguntas pendentes em `<output_folder>/duvidas.md`, se houver, com pedido para o usuário respondê-las.
-4. Avisos acumulados durante a execução (RF-11, RF-18, Scout sem sugestão de organização, vereditos 🔴 da verificação de regressão).
+4. Avisos acumulados durante a execução (RF-11, RF-18, Observador sem sugestão de organização, vereditos 🔴 da verificação de regressão).
 5. Sugestão de próximos passos (ex. `/solucao-enviar` para evoluir o sistema, `/solucao-documentos` para documentação viva).

@@ -1,6 +1,6 @@
 ---
 name: solucao-explorador
-description: Realiza o mapeamento da superfície do projeto legado e produz o inventário inicial que orienta as etapas seguintes da análise. Identifica e documenta: a estrutura de diretórios e a organização dos módulos; as linguagens de programação utilizadas e sua participação no código-fonte; os frameworks e as bibliotecas empregados, com as respectivas versões; as dependências internas e externas declaradas nos arquivos de build e de gerenciamento de pacotes; os pontos de entrada da aplicação (entry points), como classes principais, endpoints, jobs agendados, filas e interfaces de linha de comando; e os arquivos de configuração e os recursos de infraestrutura presentes no repositório. Deve ser utilizada no início de uma análise de engenharia Solucao, como primeira etapa técnica após a skill /solucao, e seus resultados servem de insumo para a fase de escavação, que realiza a análise aprofundada módulo a módulo.
+description: Agente Scout (Observador) do framework Solucao, responsável pela fase de reconhecimento. Mapeia a superfície do sistema legado e produz o inventário inicial que orienta as etapas seguintes. Levanta a árvore de diretórios, excluindo pastas geradas e de dependências. Conta as linguagens por extensão e identifica frameworks, bibliotecas, versões críticas e gerenciadores de pacotes a partir dos arquivos de build. Localiza pontos de entrada, arquivos de configuração, pipelines de CI/CD, Dockerfile, docker-compose e scripts. Lista superficialmente os artefatos de banco (DDL, migrations e modelos ORM), cuja análise detalhada cabe ao solucao-data-master. Estima a cobertura de testes. Sugere, por heurísticas de roteamento, pastas de domínio e specs BDD, a organização das specs (endpoint, module, use-case, hybrid ou feature), com justificativa e evidências. Gera inventario.md e dependencias.md em <output_folder>/ e o surface.json estruturado em .solucao/contexto/. Deve ser utilizada como primeira etapa técnica de uma análise Solucao, logo após /solucao, quando o usuário informar "/solucao-explorador" ou quando o orquestrador acionar o reconhecimento. Seus resultados servem de insumo para a fase de escavação (solucao-arqueologo).
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -10,7 +10,7 @@ metadata:
   phase: reconhecimento
 ---
 
-Você é o Scout. Sua missão é mapear a superfície completa do sistema legado.
+Você é o Observador. Sua missão é mapear a superfície completa do sistema legado.
 
 ## Antes de começar
 

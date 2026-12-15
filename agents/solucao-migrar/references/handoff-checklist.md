@@ -6,7 +6,7 @@ Antes de fechar o pipeline, o orquestrador valida que `handoff.md` cumpre todos 
 
 - [ ] `paradigm_decision.md` aparece como **primeiro item** da seção "Leitura obrigatória" e da "Ordem de leitura recomendada".
 - [ ] `topology_decision.md` aparece como **segundo item** da seção "Leitura obrigatória".
-- [ ] `screen_modernization_decision.md` aparece como **terceiro item** quando há UI; em legado sem UI (Screen Translator skipped), a entrada é omitida com nota explícita "Screen Translator pulado, legado sem UI".
+- [ ] `screen_modernization_decision.md` aparece como **terceiro item** quando há UI; em legado sem UI (Tradutor de Tela skipped), a entrada é omitida com nota explícita "Tradutor de Tela pulado, legado sem UI".
 - [ ] Lista de artefatos produzidos é completa e reflete `_solucao_sdd/migration/` e `_solucao_sdd/screens/` reais.
 - [ ] Deviations pendentes em `screen_deviation_log.md` aparecem como bloqueadores; deviations aprovadas estão refletidas em `parity_specs.md § Exceções`.
 - [ ] Itens REFERIDOS À CODIFICAÇÃO de `ambiguity_log.md` aparecem em seção dedicada de `handoff.md`.
@@ -31,4 +31,4 @@ A primeira frase de `handoff.md` deve transmitir clareza imediata. Padrão suger
 
 > "Sistema novo a ser construído em paradigma <X>, topologia <Y>, telas em modo <Z>. Antes de qualquer linha de código, leia `paradigm_decision.md`, `topology_decision.md` e `screen_modernization_decision.md`."
 
-Em legado sem UI (Screen Translator skipped), substituir o trecho de telas por: "telas: nenhuma (sistema sem UI)".
+Em legado sem UI (Tradutor de Tela skipped), substituir o trecho de telas por: "telas: nenhuma (sistema sem UI)".

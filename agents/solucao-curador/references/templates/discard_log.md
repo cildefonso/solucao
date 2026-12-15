@@ -34,4 +34,4 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 | BR-DESCARTAR-XXX | <ref> | <ex: lock pessimista síncrono> | <ex: idempotência via event ID> |
 
 ## Notas
-<Observações finais do Curator sobre o conjunto descartado.>
+<Observações finais do Curador sobre o conjunto descartado.>

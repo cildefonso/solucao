@@ -1,5 +1,8 @@
 ---
 name: solucao-highcharts-visualizer
+description: >
+ Skill compartilhada do framework Solucao que gera visualizações de dados interativas e de qualidade profissional com Highcharts.js (versão fixada 11.4.8), entregues como arquivos HTML autônomos, completos e funcionais. Recebe dados inline na conversa, em CSV, JSON, tabelas, planilhas ou URLs, ou dados de exemplo, e os injeta diretamente no HTML, sem scripts Python intermediários. Analisa dimensões, escala, relações e volume para sugerir de dois a três tipos adequados. O catálogo inclui mais de 40 tipos: linhas, áreas, barras, colunas, pizza, rosca, dispersão, bolhas, histograma, box plot, heatmap, treemap, sunburst, gauge, stock chart, mapas, Gantt, Sankey, funil, organograma e grafos de rede. Os gráficos são animados, responsivos e acessíveis (módulo de acessibilidade obrigatório), com tooltips formatados, zoom, drill-down, exportação em PNG, SVG, PDF e CSV, tema coeso, modo escuro opcional, layout em grid para dashboards e módulo boost acima de 10 mil pontos. No Time Solucao Docs, usa bibliotecas locais em assets/vendor/ e lê os dados de window.RV_DATA, sem CDN nem fetch local, para funcionar via file://; isoladamente, aceita CDN como fallback. Deve ser utilizada quando o usuário solicitar gráficos, charts, dashboards ou visualizações de dados numéricos ou categóricos, mencionar Highcharts ou um tipo de gráfico, ou fornecer dados e pedir sua representação visual.
+ license: MIT
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -8,8 +11,6 @@ metadata:
   framework: solucao
   team: shared-skills
   role: charts-renderer
-description: >
- Gera visualizações de dados interativas e de qualidade profissional com a biblioteca Highcharts.js, entregues como arquivos HTML autônomos (standalone), completos e funcionais. As visualizações produzidas são animadas, responsivas, adaptando-se a diferentes tamanhos de tela, e acessíveis, com suporte a leitores de tela e navegação por teclado por meio do módulo de acessibilidade do Highcharts. Oferecem tooltips, drill-down, zoom e exportação nos formatos PNG, SVG, PDF e CSV, quando aplicáveis. Contemplam, entre outros, os seguintes tipos de gráfico: linhas, áreas, barras, colunas, pizza, dispersão (scatter), mapa de calor (heatmap), treemap, medidor (gauge), séries financeiras (stock chart), mapas geográficos, cronogramas (Gantt), diagramas de Sankey e funil (funnel). Como entrada, aceita dados informados diretamente na solicitação, em formato CSV ou JSON, em tabelas ou em arquivos de dados e planilhas. Deve ser utilizada sempre que o usuário solicitar a criação de gráficos, charts, dashboards, visualizações de dados ou qualquer representação visual de dados numéricos ou categóricos. Deve ser acionada quando o usuário mencionar termos como "gráfico", "chart", "dashboard", "highcharts", "visualização de dados", "gráfico de linhas", "barras", "pizza", "scatter", "heatmap", "treemap", "gauge", "stock chart", "mapa", "gantt", "sankey" ou "funnel"; quando fornecer dados (CSV, JSON, tabela ou planilha) e solicitar sua representação visual; ou quando pedir gráficos com características específicas, como visualmente atraentes, interativos, animados, com tooltip, com drill-down ou exportáveis.
 ---
 
 # Highcharts Visualizer
@@ -70,7 +71,7 @@ Consultar `references/HIGHCHARTS_PATTERNS.md` para padrões de código testados.
 
 **Regras fundamentais:**
 
-1. **HTML standalone**: arquivo único `.html`. Quando rodada pelo Time Solucao Docs, Highcharts vem de `assets/vendor/` (baixado pelo Publisher via `vendor-pins.yaml`). Quando rodada isoladamente, aceita CDN como fallback mas o caminho preferido é local.
+1. **HTML standalone**: arquivo único `.html`. Quando rodada pelo Time Solucao Docs, Highcharts vem de `assets/vendor/` (baixado pelo Editor via `vendor-pins.yaml`). Quando rodada isoladamente, aceita CDN como fallback mas o caminho preferido é local.
 2. **Versão pinada**: `highcharts@11.4.8`. Core e módulos precisam ser da mesma versão.
 3. **Módulos por demanda**: só incluir scripts extras quando necessário (ver tabela de módulos).
 4. **Accessibility sempre**: sempre incluir `assets/vendor/highcharts-accessibility.js`.
@@ -98,7 +99,7 @@ Consultar `references/HIGHCHARTS_PATTERNS.md` para padrões de código testados.
 | Gantt | adicionar em `vendor-pins.yaml` antes de usar | `.../gantt/11.4.8/highcharts-gantt.js` |
 
 > Se uma página precisa de módulo que **ainda não está** em `vendor-pins.yaml`, o caminho correto é:
-> 1. Pedir ao Publisher que adicione o pin (commit nessa skill ou abrir issue), com URL primária + fallbacks.
+> 1. Pedir ao Editor que adicione o pin (commit nessa skill ou abrir issue), com URL primária + fallbacks.
 > 2. Só depois usar o módulo.
 > Apontar diretamente para CDN nas páginas finais é ruptura da invariante "funciona via `file://` sem internet".
 

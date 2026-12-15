@@ -1,8 +1,17 @@
 ---
 name: solucao-frontend-angular-incremental
-description: 'Implementa funcionalidades incrementais em aplicações Angular existentes. O processo compreende: análise das especificações funcionais e da arquitetura vigente do projeto; solicitação do caminho (path) do backend quando houver integração com APIs; validação do contrato da API junto ao usuário; e entrega dos artefatos necessários (componente, serviço, modelos de dados, configuração de rotas, itens de navegação, arquivos de tradução e testes automatizados). Deve ser utilizada para a inclusão de novas funcionalidades, telas, fluxos ou consultas no XPTO-frontend ou em outro frontend Angular existente.'
+description: >-
+  Implementa uma funcionalidade incremental (tela, consulta, formulário, fluxo de usuário ou integração com API) em uma aplicação Angular existente, como o XPTO-frontend, sem criar um novo workspace e sem replicar regras de outras funcionalidades. Antes de editar, analisa o projeto: rotas, módulos, features de referência, serviços, modelos, testes e navegação. Coleta, com perguntas padronizadas, a definição da funcionalidade, o HTML de referência ou o fluxo e os critérios de aceite, a integração com API, o item de menu, os perfis de acesso e o diretório de especificações. Quando há integração, exige o caminho do backend ou da classe Resource/Controller, ou o contrato OpenAPI, e implementa exatamente o contrato confirmado. Entrega componente, serviço, modelos, rota, menu, traduções pt/en/es e testes com cobertura de linhas e branches, reutilizando componentes compartilhados e o padrão visual existente. Preserva políticas de acesso existentes e aplica data.roles apenas com perfis autorizados. Segue as regras corporativas de Sonar e ESLint e valida por build, lint, testes, cobertura, execução local e health check. Deve ser utilizada quando o usuário solicitar a adição ou evolução de uma funcionalidade em um frontend Angular existente.
 argument-hint: 'Descreva a funcionalidade a ser implementada e os respectivos critérios de aceite. Em caso de integração com APIs, informe o caminho (path) do projeto backend ou da classe Resource/Controller correspondente.'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Implementação Incremental de Funcionalidade Angular

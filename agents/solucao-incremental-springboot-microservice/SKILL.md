@@ -1,8 +1,16 @@
 ---
 name: solucao-incremental-springboot-microservice
-description: 'Adiciona funcionalidades incrementais a um microsserviço Java Spring Boot existente. Inspeciona estrutura, versões e convenções atuais, coleta documentação e requisitos, implementa controllers, DTOs, services e persistência conforme necessário, cria testes JUnit, atualiza a coleção Postman e valida build, execução e endpoint.'
+description: Adiciona funcionalidades incrementais a um microsserviço Java Spring Boot existente, em geral criado ou alinhado à skill solucao-springboot-microservice, adaptando o fluxo de solucao-incremental-quarkus-microservice sem reestruturar o projeto nem copiar APIs, configurações ou dependências Quarkus. Antes de alterar qualquer arquivo, identifica o build Maven ou Gradle, as versões, o pacote base, as camadas, a configuração, a segurança (SecurityFilterChain e OIDC), a persistência, os testes e os contratos Postman/OpenAPI, tratando as convenções existentes como fonte de verdade. Exige o nome do recurso e o caminho absoluto da documentação; pergunta também pela DDL e pelo frontend relacionado, que são opcionais. Coleta operação, contrato, regras de negócio e integrações sem inventar comportamento ou schema. Implementa, apenas no escopo solicitado, DTOs com Bean Validation, mapeamentos, repositórios parametrizados e sem migrations automáticas, services transacionais, RestControllers e documentação OpenAPI. Usa logging SLF4J, segue as regras Sonar e nunca expõe segredos. Cria testes JUnit de service, API, persistência e segurança com cobertura JaCoCo medida e mescla a funcionalidade à coleção Postman existente sem sobrescrevê-la. Valida por build, testes, reinício controlado, health check e chamada ao endpoint. Deve ser utilizada quando o usuário solicitar a inclusão de endpoint ou regra de negócio em um microsserviço Spring Boot existente; para criar um projeto do zero, deve-se usar solucao-springboot-microservice.
 argument-hint: 'Descreva a nova funcionalidade e, se disponíveis, os caminhos absolutos da documentação, DDL e frontend relacionado'
 user-invocable: true
+license: IMAC
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Desenvolvimento Incremental de Funcionalidades em Microsserviços Spring Boot

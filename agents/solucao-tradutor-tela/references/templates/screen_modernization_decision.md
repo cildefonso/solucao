@@ -13,13 +13,13 @@ targetPlatform: <slug ou null quando mode=skipped>
 hash: "sha256:<hash do corpo abaixo do front-matter>"
 ---
 
-> Quando `mode: skipped`, esta decisão **não passou por humano**: foi emitida automaticamente pelo Screen Translator porque o legado não tem UI. Apenas as seções "Contexto" e "Decisão" são preenchidas, com a razão da omissão; as demais ficam como N/A. O Inspector lê `mode: skipped` no front-matter e pula a paridade visual sem perguntar.
+> Quando `mode: skipped`, esta decisão **não passou por humano**: foi emitida automaticamente pelo Tradutor de Tela porque o legado não tem UI. Apenas as seções "Contexto" e "Decisão" são preenchidas, com a razão da omissão; as demais ficam como N/A. O Inspetor lê `mode: skipped` no front-matter e pula a paridade visual sem perguntar.
 
 
 # Decisão de Modernização de Telas
 
 > Decisão consciente sobre como traduzir as telas do sistema legado: paridade observável byte-a-byte, redesign idiomático para a plataforma alvo, ou combinação tela-a-tela.
-> Este artefato é leitura obrigatória do próprio Screen Translator (para gerar `target_screens.md`), do Inspector (para construir parity tests adequados ao modo) e do agente de codificação.
+> Este artefato é leitura obrigatória do próprio Tradutor de Tela (para gerar `target_screens.md`), do Inspetor (para construir parity tests adequados ao modo) e do agente de codificação.
 
 ## Contexto
 
@@ -93,7 +93,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 | Tokens do sistema-design | <implicação> | <ação esperada> |
 | Conteúdo textual | Preservar literal salvo aprovação explícita de revisão linguística | <ação esperada> |
 
-## Implicações para o Inspector
+## Implicações para o Inspetor
 
 - **Estratégia de paridade**:
   - Modo literal → paridade observável byte-a-byte / pixel-equivalente, validada por golden files quando o oráculo executa.
@@ -103,4 +103,4 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 
 ## Notas
 
-<Pontos adicionais que o codificador, o Inspector e o agente precisam saber para honrar a decisão. Inclui, por exemplo, aprovação explícita de revisão linguística, tolerância a renderização aproximada, ou marcação de telas que não admitem modernização por exigência regulatória.>
+<Pontos adicionais que o codificador, o Inspetor e o agente precisam saber para honrar a decisão. Inclui, por exemplo, aprovação explícita de revisão linguística, tolerância a renderização aproximada, ou marcação de telas que não admitem modernização por exigência regulatória.>

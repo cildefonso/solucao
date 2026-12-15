@@ -1,7 +1,8 @@
 ---
 name: solucao-auditoria-codigo
-description: Executa auditoria estática e contextual de segurança de código de alta precisão em qualquer stack tecnológica (Java Quarkus/Spring, Node.js/TypeScript, Python, C#, PHP, Go, frontends React/Angular/Vue e infraestrutura Docker/Helm/Terraform). Analisa cinco categorias críticas: Banco Sem Tranca (isolamento de inquilino/dono/RLS), Permissão Definida no Navegador (autorização somente no cliente), IDOR (referência insegura a objetos diretos sem checagem de posse), Chaves Expostas e Defaults Inseguros (hardcode/credenciais/falta de validação no startup) e Inputs Sem Tratamento (XSS e injeções). Gera relatório executivo e técnico em PDF (A4) com gráficos de rosca e barras, pontos fortes, tabela linha a linha e pacote completo de issues prontas para o GitHub com checklists acionáveis.'
-argument-hint: 'Caminho do repositório ou módulos a auditar (opcional, padrão: workspace atual)
+description: >-
+  Executa uma auditoria estática e contextual de segurança, orientada a evidências, sobre o código-fonte, as configurações e a infraestrutura de qualquer stack: Java (Quarkus/Spring), Node.js/TypeScript, Python, C#, PHP, Go, frontends React, Angular e Vue, e Docker, Helm, Terraform e pipelines de CI. Detecta a stack, mapeia cinco dimensões críticas e relata apenas falhas comprovadas no código: Banco Sem Tranca (isolamento de inquilino, dono e RLS), Permissão Definida no Navegador, IDOR, Chaves Expostas e Defaults Inseguros, e Inputs Sem Tratamento (XSS e injeções). Classifica cada achado por severidade, com localização, evidência, vetor de exploração e remediação, e registra também os pontos fortes. Gera, em ambiente Python isolado, um relatório executivo e técnico em PDF A4 com gráficos, plano de remediação priorizado e issues prontas para o GitHub com checklists de aceite. Deve ser utilizada quando o usuário solicitar auditoria de segurança, revisão de vulnerabilidades, pentest estático ou relatório de segurança do código.
+argument-hint: 'Caminho do repositório ou módulos a auditar (opcional, padrão: workspace atual)'
 user-invocable: true
 ---
 

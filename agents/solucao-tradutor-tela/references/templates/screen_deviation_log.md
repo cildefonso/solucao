@@ -11,8 +11,8 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 
 # Screen Deviation Log
 
-> Registro de toda divergência entre o legado e a spec gerada em `target_screens.md`. Append-only. Deviations pendentes bloqueiam o handoff ao Inspector.
-> Deviations aprovadas são propagadas para `parity_specs.md § Exceções` quando o Inspector rodar.
+> Registro de toda divergência entre o legado e a spec gerada em `target_screens.md`. Append-only. Deviations pendentes bloqueiam o handoff ao Inspetor.
+> Deviations aprovadas são propagadas para `parity_specs.md § Exceções` quando o Inspetor rodar.
 
 ## Convenções
 
@@ -24,7 +24,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
   - `correcao`: bug visual do legado que o alvo corrige (ex: typo em label).
 - **Aprovação**: `pendente` | `aprovado` | `rejeitado`.
 - Deviation `aprovado` → também listada em `parity_specs.md § Exceções`.
-- Deviation `pendente` → bloqueia handoff ao Inspector.
+- Deviation `pendente` → bloqueia handoff ao Inspetor.
 - Deviation `rejeitado` → arquivada com nota explícita; agente regenera a tela em modo conformante.
 
 ## Resumo

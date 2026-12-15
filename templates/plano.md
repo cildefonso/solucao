@@ -8,19 +8,19 @@
 
 ## Fase 1: Reconhecimento 🔍
 
-- [ ] **Scout** — Mapeamento de estrutura de pastas e tecnologias
-- [ ] **Scout** — Análise de dependências e gerenciadores de pacotes
-- [ ] **Scout** — Identificação de entry points, CI/CD e configurações
+- [ ] **Observador** — Mapeamento de estrutura de pastas e tecnologias
+- [ ] **Observador** — Análise de dependências e gerenciadores de pacotes
+- [ ] **Observador** — Identificação de entry points, CI/CD e configurações
 
 ## Decisão de organização das specs 🗂️
 
-> Entre o Scout e o Arqueólogo, o Solucao pergunta como você quer organizar as specs (por módulo, caso de uso, endpoint, híbrida, por features ou customizada). A escolha fica persistida em `.solucao/config.toml` na seção `[specs]` e não será reperguntada em execuções futuras. Para reapresentar o menu, remova manualmente a seção.
+> Entre o Observador e o Arqueólogo, o Solucao pergunta como você quer organizar as specs (por módulo, caso de uso, endpoint, híbrida, por features ou customizada). A escolha fica persistida em `.solucao/config.toml` na seção `[specs]` e não será reperguntada em execuções futuras. Para reapresentar o menu, remova manualmente a seção.
 
 ## Fase 2: Escavação 🏗️
 
-> O Solucao preenche esta seção com os módulos reais após o Scout concluir o reconhecimento.
+> O Solucao preenche esta seção com os módulos reais após o Observador concluir o reconhecimento.
 
-- [ ] **Arqueólogo** — Análise dos módulos identificados pelo Scout
+- [ ] **Arqueólogo** — Análise dos módulos identificados pelo Observador
 
 ## Fase 3: Interpretação 🧠
 
@@ -33,10 +33,10 @@
 
 ## Fase 4: Geração 📝
 
-- [ ] **Redator** — Specs SDD por componente
-- [ ] **Redator** — OpenAPI (se aplicável)
-- [ ] **Redator** — User Stories (se aplicável)
-- [ ] **Redator** — Code/Spec Matrix
+- [ ] **Escritor** — Specs SDD por componente
+- [ ] **Escritor** — OpenAPI (se aplicável)
+- [ ] **Escritor** — User Stories (se aplicável)
+- [ ] **Escritor** — Code/Spec Matrix
 
 ## Fase 5: Revisão ✅
 
@@ -61,5 +61,5 @@
 
 Após o Time de Descoberta concluir e o `_solucao_sdd/` estar populado, você pode disparar um dos fluxos seguintes:
 
-- `/solucao-migrar`: orquestrador do **Time de Migração** (Paradigm Advisor → Curator → Strategist → Designer → Screen Translator → Inspector). Gera as specs do sistema novo. Saída em `_solucao_sdd/migration/` e `_solucao_sdd/screens/`.
+- `/solucao-migrar`: orquestrador do **Time de Migração** (Consultor de Paradigma → Curador → Estrategista → Designer → Tradutor de Tela → Inspetor). Gera as specs do sistema novo. Saída em `_solucao_sdd/migration/` e `_solucao_sdd/screens/`.
 - `/solucao-reconstrutor`: gera plano bottom-up para reimplementar o software a partir das specs do legado (uma tarefa por sessão).

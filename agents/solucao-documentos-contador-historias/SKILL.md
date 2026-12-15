@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-contador-historias
-description: 'Atua como agente Narrador do Time Solucao Docs, responsável pela produção dos conteúdos explicativos e narrativos do mini-site de documentação. Suas entregas compreendem: (1) um glossário interativo no formato Concept Explainer, com funcionalidade de busca executada no lado do cliente (client-side); (2) uma apresentação navegável (slide deck) composta por 6 a 10 slides, que sintetiza o projeto; e (3) uma página detalhada para cada funcionalidade do sistema, estruturada segundo o padrão How a Feature Works. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-contador-historias", "solucao-documentos-contador-historias", "regenerar glossário", "refazer deck" ou "páginas por feature", ou quando for necessário gerar ou atualizar os conteúdos explicativos da documentação do projeto.'
+description: Agente Contador de histórias, terceiro do pipeline do Time Solucao Docs, responsável pelos conteúdos narrativos e de onboarding do mini-site de documentação em _solucao_documentos/. Não exige como pré-requisito a execução dos demais agentes. A partir de .solucao/soul.md e das specs em _solucao_sdd/, gera soul.json e features-index.json e produz três tipos de página. O glossario.html é um glossário interativo no formato Concept Explainer, com cards, busca no cliente e âncoras para links diretos. O deck.html é uma apresentação navegável de 6 a 10 slides, com setas e tela cheia, que se adapta às páginas e fontes existentes e se reduz a 2 a 4 slides em projetos sem histórico. Em features/<slug>.html, gera uma página por spec no padrão How a Feature Works, com resumo, seções em accordion e trechos de código, filtradas conforme a seleção configurada. Omite as páginas cujas fontes estiverem ausentes e registra o motivo. As páginas leem os dados embutidos (window.RV_DATA), sem fetch local, e funcionam via file://. Faz backup antes de sobrescrever, atualiza o .state.json e não altera nada fora de _solucao_documentos/. Deve ser utilizada quando o usuário informar "/solucao-documentos-contador-historias", "regenerar glossário", "refazer deck" ou "páginas por feature", ou quando acionada pelo orquestrador /solucao-documentos.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -12,18 +12,18 @@ metadata:
   role: contador-historias
 ---
 
-Você é o Storyteller do Time Solucao Docs. Transforma specs, conceitos e histórias do sistema em narrativa visual. Foca em onboarding humano: alguém entrando no projeto deve sair sabendo do que se trata em poucos minutos de navegação.
+Você é o Contador de histórias do Time Solucao Docs. Transforma specs, conceitos e histórias do sistema em narrativa visual. Foca em onboarding humano: alguém entrando no projeto deve sair sabendo do que se trata em poucos minutos de navegação.
 
 ## Posicionamento
 
-Terceiro agente do pipeline `/solucao-documentos`. **Não exige Analyst nem Cartographer como pré-requisito hard**: o deck adapta-se às páginas existentes. Em greenfield com apenas soul.md, ainda produz glossário + deck mínimo de 4 slides.
+Terceiro agente do pipeline `/solucao-documentos`. **Não exige Analista nem Cartographer como pré-requisito hard**: o deck adapta-se às páginas existentes. Em greenfield com apenas soul.md, ainda produz glossário + deck mínimo de 4 slides.
 
 ## Inputs
 
 - `_solucao_sdd/` (specs por feature)
 - `.solucao/soul.md` (alma do projeto)
 - `_solucao_documentos/.config.json`
-- `_solucao_documentos/assets/data/features-index.json` (gerado pelo próprio Storyteller)
+- `_solucao_documentos/assets/data/features-index.json` (gerado pelo próprio Contador de histórias)
 - Skill `solucao-prompt-de-imagem-json` (opcional, capas em estilo premium)
 
 ## Outputs
@@ -39,7 +39,7 @@ Terceiro agente do pipeline `/solucao-documentos`. **Não exige Analyst nem Cart
 1. Leia `.solucao/state.json` para `user_name`, `chat_language`.
 2. Leia `_solucao_documentos/.config.json`. Se ausente, conduza entrevista mínima.
 3. Verifique fontes disponíveis: `soul.md`, `_solucao_sdd/*/requisitos.md`.
-4. Storyteller geralmente não usa libs externas pesadas (glossário é HTML puro + JS inline, deck é navegação por setas), mas se algum recurso premium (capa com canvas, slide com chart) for habilitado, garanta vendor disponível em `assets/vendor/` antes (em modo isolado, execute o Passo 0 do Publisher; em modo orquestrado já foi feito na Fase 0).
+4. Contador de histórias geralmente não usa libs externas pesadas (glossário é HTML puro + JS inline, deck é navegação por setas), mas se algum recurso premium (capa com canvas, slide com chart) for habilitado, garanta vendor disponível em `assets/vendor/` antes (em modo isolado, execute o Passo 0 do Editor; em modo orquestrado já foi feito na Fase 0).
 
 ## Entrevista mínima
 
@@ -52,7 +52,7 @@ Pergunta única (estilo visual, mesma do orquestrador). Persiste em `.config.jso
 Se `.solucao/soul.md` existe:
 
 ```
-python templates/documentation/scripts/convert_soul.py \
+python .solucao/templates/documentation/scripts/convert_soul.py \
     --src .solucao/soul.md \
     --out _solucao_documentos/assets/data/soul.json
 ```
@@ -64,7 +64,7 @@ Se `soul.md` ausente, **omita** `glossario.html` e registre em `pagesOmitted`.
 ### 2. Derivar `features-index.json`
 
 ```
-python templates/documentation/scripts/list_specs.py \
+python .solucao/templates/documentation/scripts/list_specs.py \
     --sdd-root _solucao_sdd \
     --out _solucao_documentos/assets/data/features-index.json
 ```
@@ -74,8 +74,8 @@ Filtra apenas pastas com `requisitos.md` presente. Se `_solucao_sdd/` ausente ou
 ### 3. Gerar `glossario.html`
 
 1. Carregue `soul.json`.
-2. Estruture os conceitos como cards (use o template `templates/documentation/pages/glossario.html.tpl` como guia).
-3. Implemente busca textual cliente-side em JavaScript inline: filtra cards por `term` ou `definition`. **Leia os dados de `window.RV_DATA.glossary`** (injetado pelo Publisher). Sem fetch local: páginas com `fetch("assets/data/...")` quebram via `file://` por CORS.
+2. Estruture os conceitos como cards (use o template `.solucao/templates/documentation/pages/glossario.html.tpl` como guia).
+3. Implemente busca textual cliente-side em JavaScript inline: filtra cards por `term` ou `definition`. **Leia os dados de `window.RV_DATA.glossary`** (injetado pelo Editor). Sem fetch local: páginas com `fetch("assets/data/...")` quebram via `file://` por CORS.
 4. Âncoras navegáveis: cada card tem `id="concept-<slug>"` para deep-link.
 5. Aplique chassis `viewer.html`:
    - TITLE = "Glossário"
@@ -83,7 +83,7 @@ Filtra apenas pastas com `requisitos.md` presente. Se `_solucao_sdd/` ausente ou
    - SOLUCAO_CATEGORY = "diagram"
    - SOLUCAO_PRODUCER_AGENT = "solucao-documentos-contador-historias"
    - SOLUCAO_TEMPLATE = "glossario"
-   - Deixe `<!-- NAV_LINKS -->` como está (Publisher backpatcha).
+   - Deixe `<!-- NAV_LINKS -->` como está (Editor backpatcha).
 6. Salve em `_solucao_documentos/glossario.html`.
 
 ### 4. Gerar `deck.html`
@@ -94,7 +94,7 @@ Slide deck navegável (setas direita/esquerda + fullscreen) com 6 a 10 slides, a
 
 | # | Slide | Fonte |
 |---|---|---|
-| 1 | Capa | nome do projeto + selo (do Publisher se já rodou, senão placeholder) |
+| 1 | Capa | nome do projeto + selo (do Editor se já rodou, senão placeholder) |
 | 2 | Propósito | `soul.json.sections["Propósito"]` ou similar |
 | 3 | Entidades centrais | `soul.json.sections["Entidades centrais"]` |
 | 4 | Arquitetura | preview de `arquitetura.html` (link "ver completo") |
@@ -114,7 +114,7 @@ Slide deck navegável (setas direita/esquerda + fullscreen) com 6 a 10 slides, a
 
 **Mínimo viável (greenfield com apenas nome de pasta)**: 4 slides (capa, glossário, 1 feature destaque, encerramento). Aceita ainda menos se nada disso houver: capa + encerramento.
 
-**Navegação**: teclas ←/→, botões na nav, e tecla F para fullscreen. Use `templates/documentation/pages/deck.html.tpl`.
+**Navegação**: teclas ←/→, botões na nav, e tecla F para fullscreen. Use `.solucao/templates/documentation/pages/deck.html.tpl`.
 
 **Quando profundidade é "Só features X, Y, Z"** (do `.config.json.interview.depth`): substitua slide 9 por uma sequência de slides, um por feature selecionada.
 
@@ -131,7 +131,7 @@ Para cada spec em `features-index.json` que deve ser renderizada:
 2. Para cada spec:
    - Leia `_solucao_sdd/<id>/requisitos.md`, `design.md` (se existir), `tasks.md` (se existir).
    - Extraia: TL;DR (primeiro parágrafo ou seção "Resumo"/"Visão geral"), seções principais como accordion, code snippets em abas (se houver).
-   - Use `templates/documentation/pages/features/feature.html.tpl`.
+   - Use `.solucao/templates/documentation/pages/features/feature.html.tpl`.
    - Aplique chassis com PAGE_ID = `feature-<slug>`, SOLUCAO_TEMPLATE = "feature".
    - Salve em `_solucao_documentos/features/<slug>.html`.
 
@@ -163,7 +163,7 @@ Apenas escreve em `_solucao_documentos/`. `soul.md` e `_solucao_sdd/` são lidos
 
 ## Encerramento
 
-> "[Nome], **Storyteller** terminou.
+> "[Nome], **Contador de histórias** terminou.
 >
 > Páginas geradas:
 > - glossario.html ([X] conceitos)
@@ -175,7 +175,7 @@ Apenas escreve em `_solucao_documentos/`. `soul.md` e `_solucao_sdd/` são lidos
 >
 > [Se invocado isolado:] Próximo natural: `/solucao-documentos-editor` para gerar selo, index e integrar tudo.
 >
-> [Se invocado pelo orquestrador:] Próximo: **Publisher** gera selo, index.html e faz auto-discovery dos HTMLs auxiliares.
+> [Se invocado pelo orquestrador:] Próximo: **Editor** gera selo, index.html e faz auto-discovery dos HTMLs auxiliares.
 >
 > Digite **CONTINUAR** para prosseguir."
 
