@@ -3,7 +3,7 @@ name: solucao-springboot-microservice
 description: Cria a estrutura inicial (scaffold) de um novo microsserviço Java Spring Boot segundo a arquitetura corporativa em camadas derivada do XPTO-BACKEND, adaptada da skill solucao-microservice-quarkus sem reaproveitar APIs, dependências ou scripts Quarkus. Antes de fixar versões e APIs, consulta a documentação oficial vigente. Valida antes uma pasta de destino inexistente ou vazia, sem sobrescrever conteúdo. Coleta o nome, a versão do Java, o pacote base e groupId, a porta HTTP, o issuer OIDC (intranet e, se houver, internet), o fluxo Resource Server ou OAuth2 Client, o banco (URL JDBC, driver e dialect), o JDK local, o domínio inicial, a documentação, a DDL e o OpenAPI. Nunca solicita nem grava segredos, que ficam em variáveis seguras. Gera controllers REST, services transacionais, DAOs ou repositórios Spring Data, entidades, DTOs, ApiResponse e handlers de exceção. Inclui configuração Spring com ddl-auto none, segurança com SecurityFilterChain e mapeamento explícito de roles, além de Actuator, springdoc, JaCoCo, Dockerfile, README e coleção Postman. Gera os scripts start.ps1 e stop.ps1, aplica logging SLF4J e as regras Sonar e cria testes JUnit, MockMvc e de segurança com cobertura medida. Valida o resultado por build, cobertura, execução e health check. Deve ser utilizada quando o usuário solicitar a criação de um novo microsserviço Spring Boot no padrão XPTO-BACKEND.
 argument-hint: 'Nome do projeto, Java, pacote base, porta HTTP, issuer OIDC, banco/DDL, caminho da JDK e documentação da funcionalidade'
 user-invocable: true
-license: IMAC
+license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso

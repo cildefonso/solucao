@@ -1,7 +1,7 @@
 ---
 name: solucao-frontend-angular-migracao
 description: Conduz a migração incremental, auditável e reversível de aplicações Angular 16.2.0 para a última versão estável oficial, preservando regras de negócio, segurança, testes, build, pipeline e capacidade de rollback. Registra todo o histórico da execução na pasta plano. Preserva o estado do repositório com branch e tag de backup, sem operações Git destrutivas. Diagnostica dependências, configurações, testes, Material/CDK, SSR, PWA, Module Federation, builders, Docker, nginx, pipeline e ferramentas de qualidade e segurança. Confirma em fontes oficiais a versão de destino e a matriz de compatibilidade de Angular, Node.js, TypeScript, RxJS e Zone.js. Avança uma major por vez, com as migrations oficiais do Angular CLI. Não avança diante de erros de instalação, compilação, lint, testes ou build. Não usa contornos como --force ou --legacy-peer-deps, não remove testes, não reduz o rigor de tipagem e não introduz any. Preserva .npmrc, registry, proxy, certificados e secrets e separa as atualizações obrigatórias das modernizações opcionais. Valida instalação limpa, lint, testes, cobertura, E2E, builds, execução, pipeline e deploy, e documenta evidências e rollback. Deve ser utilizada quando o usuário solicitar a atualização ou migração de um projeto Angular 16 para a versão mais recente.
-license: IMAC
+license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso

@@ -15,7 +15,7 @@ description: >
   execução e health check e lista os critérios de aceite pendentes. Deve ser utilizada quando o usuário solicitar a criação de um novo frontend Angular segundo o padrão corporativo XPTO-frontend.
 argument-hint: 'Nome ou sigla do novo projeto Angular (ex.: SIXPT-frontend)'
 user-invocable: true
-license: IMAC
+license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso

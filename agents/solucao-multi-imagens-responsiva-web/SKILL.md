@@ -1,7 +1,7 @@
 ---
 name: solucao-multi-imagens-responsiva-web
 description: Converte uma sequência de imagens ou capturas de tela de interface (PNG, JPG, JPEG ou WEBP), na ordem do fluxo de navegação, em um protótipo web navegável e editável, entregue em um pacote ZIP. O pacote contém uma página HTML por tela (index.html para a primeira), CSS responsivo e JavaScript compartilhados, assets tratados, README e RISK-REVIEW.md. Por padrão, usa tecnologias sem frameworks e sem dependências externas. Antes de gerar qualquer arquivo, pergunta a quantidade de imagens e abre um campo para o caminho de cada uma, na ordem, além do diretório de destino. Identifica em cada tela o objeto que aciona a transição para a seguinte (botão, link, aba, menu ou card) e confirma com o usuário os casos ambíguos, se a tela seguinte é uma página nova ou um estado da mesma página e se há retorno. Apresenta o mapa de navegação para confirmação. Reproduz cada tela com HTML semântico, acessibilidade e breakpoints e implementa apenas os componentes interativos visíveis nas imagens, sem backend. Valida estrutura, links entre páginas, alcançabilidade, IDs, sintaxe e assets na pasta e no ZIP e faz uma revisão de risco com até três ciclos de correção. Deve ser utilizada para gerar protótipos navegáveis a partir de duas ou mais imagens que representem um fluxo; para uma única tela, deve-se usar solucao-imagem-responsiva-web.
-license: IMAC
+license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso

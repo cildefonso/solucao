@@ -3,7 +3,7 @@ name: solucao-criar-mcp-c-sharp
 description: Cria um servidor MCP (Model Context Protocol) independente em C#/.NET, com o SDK MCP oficial para .NET e o host ASP.NET Core oficialmente compatível, para expor APIs corporativas (por exemplo, via APIM) como tools para agentes de IA. Antes de gerar, consulta a documentação oficial vigente para confirmar pacotes, versões, APIs e transporte. Pergunta primeiro o diretório do plano e valida um destino vazio, sem mesclar nem sobrescrever projetos existentes. Coleta a sigla, o sistema consumidor, o namespace, o target framework, a porta, o fluxo OAuth/OIDC (Resource Server, OAuth Client ou ambos) e as pastas de specs, Swagger/OpenAPI e DDL, sem solicitar ou gravar segredos. Gera o projeto, as tools (somente leitura por padrão), os clientes HTTP, a autenticação, o health check e os testes xUnit com cobertura. Cria tools e endpoints apenas quando sustentados pelos documentos ou confirmados pelo usuário. Registra todo o histórico no plano e valida o resultado por restore, build, testes, cobertura, execução local e invocação MCP. Deve ser utilizada quando o usuário solicitar a criação de um servidor MCP em C#/.NET.
 argument-hint: 'Diretório do plano, destino do projeto, sigla, sistema consumidor, namespace raiz, versão .NET, porta, fluxo OAuth/OIDC e pastas de specs, Swagger e DDL'
 user-invocable: true
-license: IMAC
+license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso

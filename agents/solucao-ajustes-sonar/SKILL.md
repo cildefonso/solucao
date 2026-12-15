@@ -1,7 +1,7 @@
 ---
 name: solucao-ajustes-sonar
 description: solucionar de forma segura, rastreavel e validada problemas apontados pelo sonarqube ou sonarlint em codigo-fonte. usar quando o usuario solicitar correcao de issue, code smell, bug, vulnerabilidade, security hotspot, duplicacao, cobertura ou regra sonar e fornecer ou puder fornecer a mensagem do sonar e a pasta do arquivo ou projeto a ajustar. exigir sempre o problema apontado pelo sonar e o caminho da pasta antes de analisar ou alterar arquivos.
-license: IMAC
+license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso
