@@ -7,6 +7,7 @@ metadata:
   author: cildefonso
   version: "1.0.0"
   framework: solucao
+  team: audit
   phase: forward
   stage: auditoria
 ---

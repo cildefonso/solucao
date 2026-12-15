@@ -3,6 +3,14 @@ name: solucao-endpoint-incremental-postman
 description: Incorpora de forma incremental e não destrutiva, em uma coleção Postman existente (schema v2.1.0), os endpoints de novas classes Resource Java (JAX-RS/Quarkus REST) de um microsserviço. Exige a coleção previamente gerada pela skill solucao-endpoint-postman, localizada em postman/<artifactId>.postman_collection.json a partir do pom.xml ou indicada pelo usuário; se ela não existir, interrompe o fluxo e indica a skill de geração inicial. Lê a porta HTTP em application-local.properties e sincroniza a variável baseUrl. Identifica as novas classes Resource pelo argumento ou pelo git status e extrai das anotações (@Path, @Tag, @Operation e parâmetros) as rotas, os parâmetros e os DTOs. Monta para cada funcionalidade as requisições de health check, de sucesso (200/201) e de validação (400), com scripts de teste. Mescla novas pastas, requisições e variáveis sem sobrescrever nem remover itens existentes, grava em UTF-8 sem BOM e valida o JSON e a resposta do novo endpoint. Aplica as regras Sonar de literais duplicados às classes Java eventualmente criadas ou alteradas. Deve ser utilizada quando novas classes Resource forem adicionadas a um microsserviço que já possua coleção Postman.
 argument-hint: 'Nome ou caminho da nova classe Resource (ex: NovoResource.java ou br.com.imac.<projeto>.api.resource.NovoResource)'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Adição Incremental de Endpoints na Coleção Postman

@@ -7,7 +7,7 @@ metadata:
   author: cildefonso
   version: "1.0.0"
   framework: solucao
-  team: newproject
+  team: team: audit
   role: arquitetura
 ---
 

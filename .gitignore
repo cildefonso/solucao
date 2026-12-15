@@ -14,3 +14,7 @@ agents/solucao-cria-wiki-frontend/template/coverage/
 agents/solucao-cria-wiki-frontend/template/reports/
 agents/solucao-cria-wiki-frontend/template/dist/
 agents/solucao-cria-wiki-frontend/template/.angular/
+
+# Scripts locais de release
+/release.sh
+/scripts/release.sh

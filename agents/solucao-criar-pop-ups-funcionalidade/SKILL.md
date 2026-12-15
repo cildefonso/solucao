@@ -1,6 +1,14 @@
 ---
 name: solucao-criar-pop-ups-funcionalidade
 description: Implementa, em uma funcionalidade de um frontend Angular legado (por exemplo, a consulta de benefícios por CPF), um pop-up acessível de seleção a ser exibido quando a consulta retorna múltiplos resultados, em substituição à mensagem que hoje bloqueia o usuário. Registra todo o histórico na pasta plano. Antes de qualquer alteração, solicita e valida o arquivo principal, o HTML de referência visual, a mensagem que dispara o comportamento, o nome da funcionalidade e os campos do filtro, sem presumir valores. Inspeciona o componente, o service, os modelos, a biblioteca de modal já adotada e o contrato real da API, e decide pela quantidade de itens retornados. Mantém o fluxo atual quando há zero ou um resultado; havendo vários, abre um componente dedicado com seleção exclusiva, confirmação e cancelamento, e reaproveita o processamento existente para o item escolhido. Garante acessibilidade, responsividade e proteção de dados sensíveis, cria testes para todos os cenários e valida por testes, lint e build. Deve ser utilizada quando o usuário mencionar múltiplos resultados, seleção de item, campos de filtro, pop-up ou modal em um frontend Angular.
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 # Angular: criar pop-ups de funcionalidade
 
