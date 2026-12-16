@@ -15,7 +15,7 @@
 | Descubrir y documentar un sistema heredado | `/solucao` | Solucao Agents Core |
 | Crear un proyecto nuevo desde una idea | `/solucao-novo` | Code New Project Agents |
 | Implementar o evolucionar código desde las specs | `/solucao-enviar` | Code Forward Agents |
-| Planificar la migración de un legado | `/solucao-migrar` | Migration Agents |
+| Planificar la migración de un legado | `/solucao-migrar` | Agentes de Migração |
 | Generar un mini-sitio visual de documentación | `/solucao-documentos` | Documentation Agents |
 | Elegir el agente adecuado | `/solucao-agents-help` | Guía de agentes |
 

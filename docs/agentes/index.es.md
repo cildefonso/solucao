@@ -11,7 +11,7 @@ Solucao coordina **9 Teams especializados** de agentes. Cada agente hace una cos
 | **Solucao Agents Core** | Descubrimiento y orquestación del legado: mapea, excava, interpreta y documenta. Detallado en las tablas siguientes. | Siempre instalado |
 | **Code New Project Agents** | Pipeline greenfield, desde una idea en una línea hasta specs SDD. Ver [Code New Project Agents](../newproject/index.md). | Marcado por defecto |
 | **Code Forward Agents** | Llevan adelante la entrega desde las specs: requisitos, plano, pendencia, auditoria, quality, codificacao. Ver [Code Forward Agents](../forward/index.md). | Marcado por defecto |
-| **Migration Agents** | Convierten las specs del legado en un plan de reconstrucción en un stack moderno. Ver [Migración](../migracao/index.md). | Marcado por defecto |
+| **Agentes de Migração** | Convierten las specs del legado en un plan de reconstrucción en un stack moderno. Ver [Migración](../migracao/index.md). | Marcado por defecto |
 | **Pricing and Size Agents** | Estiman esfuerzo, tamaño y precio sobre las specs. Ver [Pricing](../pricing/index.md). | Marcado por defecto |
 | **Documentation Team** | Renderiza el conocimiento extraído como mini-sitio HTML autocontenido. Ver [Equipo de Documentación](../documentation/index.md). | Marcado por defecto |
 | **Bug Agents** | Rastrea, debate y corrige defectos con trazabilidad causal hasta las specs. Ver [Bug Agents](../bugs/index.md). | Siempre instalado |

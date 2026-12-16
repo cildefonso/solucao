@@ -103,7 +103,7 @@ plugins:
             The greenfield agents: Os agentes do greenfield
             Code Forward Agents: Agentes de Evolução de Código
             The Forward agents: Os agentes do Forward
-            Agentes de Migração: Agentes de Migração
+            Migration Agents: Agentes de Migração
             Pricing and Size Agents: Agentes de Precificação e Dimensionamento
             Translators N8N->Specs->Python: Tradutores N8N->Specs->Python
             Documentation Team: Time de Documentação
@@ -162,7 +162,7 @@ plugins:
             The greenfield agents: Los agentes del greenfield
             Code Forward Agents: Code Forward Agents
             The Forward agents: Los agentes del Forward
-            Agentes de Migração: Agentes de Migración
+            Migration Agents: Agentes de Migración
             Pricing and Size Agents: Pricing and Size Agents
             Translators N8N->Specs->Python: Traductores N8N->Specs->Python
             Documentation Team: Equipo de Documentación
@@ -222,7 +222,7 @@ nav:
     - Code Forward Agents:
       - Overview: forward/index.md
       - The Forward agents: forward/agentes.md
-    - Agentes de Migração:
+    - Migration Agents:
       - Overview: migracao/index.md
       - The 5 agents: migracao/agentes.md
       - Paradigm shift: migracao/paradigma.md

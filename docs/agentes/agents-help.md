@@ -17,7 +17,7 @@ It explains each agent with a real-world analogy. But since you're already here,
 | Discover and document a legacy system | `/solucao` | Solucao Agents Core |
 | Create a new project from an idea | `/solucao-novo` | Code New Project Agents |
 | Implement or evolve code from specs | `/solucao-enviar` | Code Forward Agents |
-| Plan a legacy migration | `/solucao-migrar` | Migration Agents |
+| Plan a legacy migration | `/solucao-migrar` | Agentes de Migração |
 | Generate a visual documentation mini-site | `/solucao-documentos` | Documentation Agents |
 | Choose the right agent | `/solucao-agents-help` | Agent guide |
 
