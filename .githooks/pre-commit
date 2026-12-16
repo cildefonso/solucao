@@ -1,0 +1,10 @@
+#!/bin/sh
+# Avisa sobre skills com description longa demais e pede autorização para
+# encurtar. Bloqueia o commit se a skill continuar com problema.
+# Ativação, uma vez por clone: git config core.hooksPath .githooks
+git diff --cached --quiet -- agents && exit 0
+
+# O VS Code pode chamar o hook sem o PATH do terminal.
+PATH="$PATH:/usr/local/bin:/opt/homebrew/bin:$HOME/.local/bin"
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec node scripts/shorten-descriptions.mjs --staged
