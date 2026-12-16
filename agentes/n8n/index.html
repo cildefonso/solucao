@@ -12,10 +12,10 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/agentes/n8n/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/agentes/n8n/">
       
       
-        <link rel="prev" href="../../bugs/">
+        <link rel="prev" href="../../corporate/">
       
       
         <link rel="next" href="../../saidas/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../scout/" class="md-nav__link">
+      <a href="../explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../extract-soul/" class="md-nav__link">
+      <a href="../extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../design-system/" class="md-nav__link">
+      <a href="../sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../reconstructor/" class="md-nav__link">
+      <a href="../reconstrutor/" class="md-nav__link">
         
   
   
@@ -1753,6 +1753,91 @@
                 
   
   
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corporate Stack
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1768,10 +1853,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" checked>
         
           
-          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
             
   
   
@@ -1789,8 +1874,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_10_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2158,7 +2243,7 @@
 <hr />
 <h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
 <p>The N8N Translator is the entry point when the legacy "code" is not source code, but a visual N8N workflow exported as JSON. It walks the node graph, interprets each step semantically (not just by node type), and emits three SDD artifacts that describe the system independently of N8N.</p>
-<p>After the spec is generated, the agent prepares <code>.solucao/state.json</code> and <code>.solucao/plan.md</code> so the regular Solucao pipeline (Scout, Archaeologist, Detective, Architect, Writer, Reviewer) can take over and refine the analysis if needed.</p>
+<p>After the spec is generated, the agent prepares <code>.solucao/state.json</code> and <code>.solucao/plano.md</code> so the regular Solucao pipeline (Scout, Archaeologist, Detective, Architect, Writer, Reviewer) can take over and refine the analysis if needed.</p>
 <hr />
 <h2 id="what-it-analyzes">What it analyzes<a class="headerlink" href="#what-it-analyzes" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2187,8 +2272,8 @@
 <td>Source analysis: metadata, Mermaid flowchart, node table, credentials, ambiguities</td>
 </tr>
 <tr>
-<td><code>_solucao_n8n/&lt;slug&gt;/requirements.md</code></td>
-<td>SDD requirements: functional (<code>RF-NN</code>), non-functional (<code>RNF-NN</code>), acceptance criteria</td>
+<td><code>_solucao_n8n/&lt;slug&gt;/requisitos.md</code></td>
+<td>SDD requisitos: functional (<code>RF-NN</code>), non-functional (<code>RNF-NN</code>), acceptance criteria</td>
 </tr>
 <tr>
 <td><code>_solucao_n8n/&lt;slug&gt;/design.md</code></td>
@@ -2199,7 +2284,7 @@
 <td>Initial state for the main Solucao pipeline (with <code>source: "n8n"</code> and <code>source_artifacts</code>)</td>
 </tr>
 <tr>
-<td><code>.solucao/plan.md</code></td>
+<td><code>.solucao/plano.md</code></td>
 <td>Plan with a <code>Phase 0: N8N origin</code> section marking the translation step</td>
 </tr>
 </tbody>
@@ -2276,10 +2361,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

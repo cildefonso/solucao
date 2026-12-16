@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/es/engines/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/es/engines/">
       
       
         <link rel="prev" href="../configuracao/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -922,7 +922,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/scout/" class="md-nav__link">
+      <a href="../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -950,7 +950,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/extract-soul/" class="md-nav__link">
+      <a href="../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -1174,7 +1174,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/design-system/" class="md-nav__link">
+      <a href="../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1202,7 +1202,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/reconstructor/" class="md-nav__link">
+      <a href="../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1964,7 +1964,7 @@
   <span class="md-ellipsis">
     
   
-    Traductores N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1977,6 +1977,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traductores N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2398,7 +2483,7 @@
 <p>El motor más probado y con mejor soporte. Usa slash commands nativos, lo que hace la activación intuitiva. Solucao crea los archivos en <code>.claude/skills/</code> y en <code>.agents/skills/</code> (para compatibilidad con otros motores que puedan agregarse después).</p>
 <hr />
 <h2 id="codex">Codex<a class="headerlink" href="#codex" title="Permanent link">&para;</a></h2>
-<p>Totalmente compatible. Como Codex no usa slash commands, la activación es por el nombre del agente directamente: <code>solucao</code>, <code>solucao-scout</code>, etc. El archivo <code>AGENTS.md</code> en la raíz del proyecto sirve como punto de entrada.</p>
+<p>Totalmente compatible. Como Codex no usa slash commands, la activación es por el nombre del agente directamente: <code>solucao</code>, <code>solucao-explorador</code>, etc. El archivo <code>AGENTS.md</code> en la raíz del proyecto sirve como punto de entrada.</p>
 <hr />
 <h2 id="cursor">Cursor<a class="headerlink" href="#cursor" title="Permanent link">&para;</a></h2>
 <p>Compatible vía <code>.cursorrules</code>. Cursor lee las reglas de ese archivo y los agentes quedan disponibles como skills.</p>
@@ -2419,7 +2504,7 @@
 <p>Extensiones de VS Code con soporte a reglas personalizadas vía <code>.clinerules</code> y <code>.roorules</code> respectivamente. El patrón es idéntico a Cursor y Windsurf: archivo de reglas en la raíz del proyecto que instruye al agente al activar <code>/solucao</code>.</p>
 <hr />
 <h2 id="github-copilot">GitHub Copilot<a class="headerlink" href="#github-copilot" title="Permanent link">&para;</a></h2>
-<p>Usa <code>.github/copilot-instructions.md</code> como archivo de instrucciones personalizadas, leído automáticamente por Copilot en cada sesión. El instalador crea el archivo dentro de <code>.github/</code> (que puede ya existir en el proyecto).</p>
+<p>Usa <code>.github/copilot-instructions.md</code> como archivo de instrucciones personalizadas, leído automáticamente por Copilot en cada sesión. El instalador crea el archivo dentro de <code>.github/</code> (que puede ya existir en el proyecto). Los skills se instalan en <code>.github/skills/</code>, con una copia en <code>.agents/skills/</code>.</p>
 <hr />
 <h2 id="aider">Aider<a class="headerlink" href="#aider" title="Permanent link">&para;</a></h2>
 <p>Agente de codificación para terminal. El entry file <code>CONVENTIONS.md</code> en la raíz se pasa vía <code>--read CONVENTIONS.md</code> o se configura en <code>.aider.conf.yml</code>. Como Codex y Opencode, la activación es por nombre: <code>solucao</code>.</p>
@@ -2491,10 +2576,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/es/agentes/redator/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/es/agentes/redator/">
       
       
         <link rel="prev" href="../arquiteto/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -736,7 +736,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../scout/" class="md-nav__link">
+      <a href="../explorador/" class="md-nav__link">
         
   
   
@@ -764,7 +764,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../extract-soul/" class="md-nav__link">
+      <a href="../extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -1101,7 +1101,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../design-system/" class="md-nav__link">
+      <a href="../sistema-design/" class="md-nav__link">
         
   
   
@@ -1129,7 +1129,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../reconstructor/" class="md-nav__link">
+      <a href="../reconstrutor/" class="md-nav__link">
         
   
   
@@ -1891,7 +1891,7 @@
   <span class="md-ellipsis">
     
   
-    Traductores N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1904,6 +1904,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traductores N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2150,7 +2235,7 @@
 
 
 <h1 id="writer">Writer<a class="headerlink" href="#writer" title="Permanent link">&para;</a></h1>
-<p><strong>Comando:</strong> <code>/solucao-writer</code>
+<p><strong>Comando:</strong> <code>/solucao-escritor</code>
 <strong>Fase:</strong> 4 - Generación</p>
 <hr />
 <h2 id="el-notario">📝 El notario<a class="headerlink" href="#el-notario" title="Permanent link">&para;</a></h2>
@@ -2161,7 +2246,7 @@
 <p>Las specs no son documentación para que los humanos lean en una tarde tranquila. Son contratos operacionales.</p>
 <hr />
 <h2 id="el-flujo-de-trabajo">El flujo de trabajo<a class="headerlink" href="#el-flujo-de-trabajo" title="Permanent link">&para;</a></h2>
-<p>El Writer nunca genera todo de una vez. Lee la decisión de organización guardada en <code>[specs]</code> del <code>config.toml</code>, monta un plan con todas las units, lo presenta para tu aprobación, y luego genera un archivo a la vez esperando tu confirmación antes de continuar. Esto permite revisión incremental.</p>
+<p>El Writer nunca genera todo de una vez. Lee la decisión de organización guardada en <code>[specs]</code> del <code>config.toml</code>, monta un plano con todas las units, lo presenta para tu aprobación, y luego genera un archivo a la vez esperando tu confirmación antes de continuar. Esto permite revisión incremental.</p>
 <hr />
 <h2 id="layout-de-salida-feature-folders">Layout de salida: feature folders<a class="headerlink" href="#layout-de-salida-feature-folders" title="Permanent link">&para;</a></h2>
 <p>Cada unit es una carpeta dentro de <code>&lt;output_folder&gt;/</code>. La "unit" depende del <code>granularity</code> elegido en el paso de organización:</p>
@@ -2199,7 +2284,7 @@
 </tr>
 </tbody>
 </table>
-<p>Toda carpeta de unit tiene los 3 archivos canónicos SDD: <code>requirements.md</code>, <code>design.md</code>, <code>tasks.md</code>. Archivos opcionales (<code>contracts.md</code>, <code>flows.md</code>, <code>edge-cases.md</code>, etc.) se agregan según el nivel de documentación y el contexto.</p>
+<p>Toda carpeta de unit tiene los 3 archivos canónicos SDD: <code>requisitos.md</code>, <code>design.md</code>, <code>tasks.md</code>. Archivos opcionales (<code>contracts.md</code>, <code>flows.md</code>, <code>edge-cases.md</code>, etc.) se agregan según el nivel de documentación y el contexto.</p>
 <p>Cada afirmación se marca con 🟢, 🟡 o 🔴. Sin excepciones.</p>
 <hr />
 <h2 id="archivos-canonicos-por-unit">Archivos canónicos por unit<a class="headerlink" href="#archivos-canonicos-por-unit" title="Permanent link">&para;</a></h2>
@@ -2212,7 +2297,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>&lt;unit&gt;/requirements.md</code></td>
+<td><code>&lt;unit&gt;/requisitos.md</code></td>
 <td>Qué hace la unit: reglas de negocio, RNFs, criterios de aceptación, MoSCoW</td>
 </tr>
 <tr>
@@ -2311,10 +2396,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

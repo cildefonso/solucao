@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/engines/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/engines/">
       
       
         <link rel="prev" href="../configuracao/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -922,7 +922,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/scout/" class="md-nav__link">
+      <a href="../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -950,7 +950,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/extract-soul/" class="md-nav__link">
+      <a href="../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -1174,7 +1174,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/design-system/" class="md-nav__link">
+      <a href="../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1202,7 +1202,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/reconstructor/" class="md-nav__link">
+      <a href="../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1964,7 +1964,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1977,6 +1977,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2398,7 +2483,7 @@
 <p>The most tested engine with the best support. Uses native slash commands, making activation intuitive. Solucao creates files in both <code>.claude/skills/</code> and <code>.agents/skills/</code> (for compatibility with other engines that may be added later).</p>
 <hr />
 <h2 id="codex">Codex<a class="headerlink" href="#codex" title="Permanent link">&para;</a></h2>
-<p>Fully compatible. Since Codex doesn't use slash commands, activation is by the agent name directly: <code>solucao</code>, <code>solucao-scout</code>, etc. The <code>AGENTS.md</code> file at the project root serves as the entry point.</p>
+<p>Fully compatible. Since Codex doesn't use slash commands, activation is by the agent name directly: <code>solucao</code>, <code>solucao-explorador</code>, etc. The <code>AGENTS.md</code> file at the project root serves as the entry point.</p>
 <hr />
 <h2 id="cursor">Cursor<a class="headerlink" href="#cursor" title="Permanent link">&para;</a></h2>
 <p>Compatible via <code>.cursorrules</code>. Cursor reads the rules from this file and the agents are available as skills.</p>
@@ -2419,7 +2504,7 @@
 <p>VS Code extensions with custom rules support via <code>.clinerules</code> and <code>.roorules</code> respectively. The pattern is identical to Cursor and Windsurf: a rules file at the project root that instructs the agent when activating <code>/solucao</code>.</p>
 <hr />
 <h2 id="github-copilot">GitHub Copilot<a class="headerlink" href="#github-copilot" title="Permanent link">&para;</a></h2>
-<p>Uses <code>.github/copilot-instructions.md</code> as a custom instructions file, automatically read by Copilot in every session. The installer creates the file inside <code>.github/</code> (which may already exist in the project).</p>
+<p>Uses <code>.github/copilot-instructions.md</code> as a custom instructions file, automatically read by Copilot in every session. The installer creates the file inside <code>.github/</code> (which may already exist in the project). Skills are installed in <code>.github/skills/</code>, with a copy in <code>.agents/skills/</code>.</p>
 <hr />
 <h2 id="aider">Aider<a class="headerlink" href="#aider" title="Permanent link">&para;</a></h2>
 <p>Coding agent for the terminal. The entry file <code>CONVENTIONS.md</code> at the root is passed via <code>--read CONVENTIONS.md</code> or configured in <code>.aider.conf.yml</code>. Like Codex and Opencode, activation is by name: <code>solucao</code>.</p>
@@ -2491,10 +2576,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/migracao/agentes/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/migracao/agentes/">
       
       
         <link rel="prev" href="../">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/scout/" class="md-nav__link">
+      <a href="../../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/extract-soul/" class="md-nav__link">
+      <a href="../../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/design-system/" class="md-nav__link">
+      <a href="../../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/reconstructor/" class="md-nav__link">
+      <a href="../../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1913,7 +1913,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1926,6 +1926,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2194,7 +2279,7 @@
 
 
 <h1 id="the-6-agents-of-the-migration-team">The 6 agents of the Migration Team<a class="headerlink" href="#the-6-agents-of-the-migration-team" title="Permanent link">&para;</a></h1>
-<p>The agents run in fixed sequence. Each one reads what the previous produced and adds its own artifact. <code>/solucao-migrate</code> orchestrates everything.</p>
+<p>The agents run in fixed sequence. Each one reads what the previous produced and adds its own artifact. <code>/solucao-migrar</code> orchestrates everything.</p>
 <hr />
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Paradigm Advisor → Curator → Strategist → Designer → Screen Translator → Inspector
@@ -2202,17 +2287,17 @@
 <p>There is a human review pause between agents. Default mode is interactive.</p>
 <hr />
 <h2 id="1-paradigm-advisor">1. Paradigm Advisor<a class="headerlink" href="#1-paradigm-advisor" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-paradigm-advisor</code> (usually invoked by <code>/solucao-migrate</code>)</p>
+<p><strong>Command:</strong> <code>/solucao-consultor-paradigma</code> (usually invoked by <code>/solucao-migrar</code>)</p>
 <p>Detects the paradigm of the legacy system, infers the natural paradigm of the target stack declared in the brief, and flags gaps. Forces a conscious user decision, because changing language is rarely just a syntactic change, it is often a fundamental change of mental model.</p>
 <p><strong>Produces:</strong> <code>paradigm_decision.md</code> (mandatory reading for all subsequent agents).</p>
 <hr />
 <h2 id="2-curator">2. Curator<a class="headerlink" href="#2-curator" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-curator</code></p>
+<p><strong>Command:</strong> <code>/solucao-curador</code></p>
 <p>Reads the legacy business rules and decides, rule by rule: <strong>MIGRATE</strong>, <strong>DISCARD</strong> or <strong>HUMAN DECISION</strong>. Considers the chosen paradigm: rules that are artifacts of the legacy paradigm (e.g. manual locks in a synchronous procedural system) may be discarded under an event-driven target.</p>
 <p><strong>Produces:</strong> <code>target_business_rules.md</code> and <code>discard_log.md</code>.</p>
 <hr />
 <h2 id="3-strategist">3. Strategist<a class="headerlink" href="#3-strategist" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-strategist</code></p>
+<p><strong>Command:</strong> <code>/solucao-estrategista</code></p>
 <p>Evaluates possible strategies (Strangler Fig, Big Bang, Parallel Run, Branch by Abstraction), presents explicit trade-offs, and recommends one. Final decision is human.</p>
 <p>Considers the appetite derived from <code>paradigm_decision.md</code>: conservative appetite favors Branch by Abstraction; transformational allows Big Bang on small systems.</p>
 <p><strong>Produces:</strong> <code>migration_strategy.md</code>, <code>risk_register.md</code>, <code>cutover_plan.md</code>.</p>
@@ -2221,10 +2306,10 @@
 <p><strong>Command:</strong> <code>/solucao-designer</code></p>
 <p>Drafts the new system specs: target architecture (with Mermaid diagram), domain model, data model, and data migration plan. Honors the chosen paradigm (event-driven requires explicit events, OO with DI requires interfaces, etc.).</p>
 <p>Does not naively decompose 1-to-1: identifies real bounded contexts and justifies groupings and separations.</p>
-<p><strong>Produces:</strong> <code>target_architecture.md</code>, <code>target_domain_model.md</code>, <code>target_data_model.md</code>, <code>data_migration_plan.md</code>.</p>
+<p><strong>Produces:</strong> <code>target_arquitetura.md</code>, <code>target_dominio_model.md</code>, <code>target_data_model.md</code>, <code>data_migration_plan.md</code>.</p>
 <hr />
 <h2 id="5-screen-translator">5. Screen Translator<a class="headerlink" href="#5-screen-translator" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-screen-translator</code> (usually invoked by <code>/solucao-migrate</code>, between Designer and Inspector)</p>
+<p><strong>Command:</strong> <code>/solucao-tradutor-tela</code> (usually invoked by <code>/solucao-migrar</code>, between Designer and Inspector)</p>
 <p>Translates legacy screens into specs the coder can execute, without forcing them to invent layout, colors, copy or hierarchy. Operates in <strong>two phases</strong>:</p>
 <ul>
 <li><strong>Phase 1:</strong> detects source and target platforms, presents the three translation modes (literal, modernized, hybrid) with concrete trade-offs, and forces a human decision. Produces <code>screen_modernization_decision.md</code>.</li>
@@ -2234,14 +2319,14 @@
 <p><strong>Produces:</strong> <code>screen_modernization_decision.md</code>, <code>target_screens.md</code>, <code>screen_deviation_log.md</code>, optional <code>_solucao_sdd/screens/golden/*</code> + <code>manifest.yaml</code>.</p>
 <hr />
 <h2 id="6-inspector">6. Inspector<a class="headerlink" href="#6-inspector" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-inspector</code></p>
+<p><strong>Command:</strong> <code>/solucao-inspetor</code></p>
 <p>Defines how to prove the new system is behaviorally equivalent to the legacy where it matters. Adapts criteria to the paradigm: a sync → event-driven shift requires coverage of message ordering, idempotency, and eventual consistency. Reads the golden files emitted by Screen Translator (when present) to build visual parity tests.</p>
 <p><strong>Produces:</strong> <code>parity_specs.md</code> and Gherkin <code>.feature</code> files for each critical flow.</p>
 <hr />
 <h2 id="running-manually">Running manually<a class="headerlink" href="#running-manually" title="Permanent link">&para;</a></h2>
-<p>You almost never need to call an isolated agent. <code>/solucao-migrate</code> orchestrates everything. But if an agent failed or you want to rerun from a specific point:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-migrate --resume                    # resumes from the last completed agent
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/solucao-migrate --regenerate=designer       # deletes Designer + Inspector outputs and redoes them
+<p>You almost never need to call an isolated agent. <code>/solucao-migrar</code> orchestrates everything. But if an agent failed or you want to rerun from a specific point:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-migrar --resumo                    # resumes from the last completed agent
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/solucao-migrar --regenerate=designer       # deletes Designer + Inspector outputs and redoes them
 </code></pre></div>
 
 
@@ -2304,10 +2389,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/es/agentes/revisor/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/es/agentes/revisor/">
       
       
         <link rel="prev" href="../redator/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -736,7 +736,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../scout/" class="md-nav__link">
+      <a href="../explorador/" class="md-nav__link">
         
   
   
@@ -764,7 +764,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../extract-soul/" class="md-nav__link">
+      <a href="../extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -1079,7 +1079,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../design-system/" class="md-nav__link">
+      <a href="../sistema-design/" class="md-nav__link">
         
   
   
@@ -1107,7 +1107,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../reconstructor/" class="md-nav__link">
+      <a href="../reconstrutor/" class="md-nav__link">
         
   
   
@@ -1869,7 +1869,7 @@
   <span class="md-ellipsis">
     
   
-    Traductores N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1882,6 +1882,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traductores N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2106,7 +2191,7 @@
 
 
 <h1 id="reviewer">Reviewer<a class="headerlink" href="#reviewer" title="Permanent link">&para;</a></h1>
-<p><strong>Comando:</strong> <code>/solucao-reviewer</code>
+<p><strong>Comando:</strong> <code>/solucao-avaliador</code>
 <strong>Fase:</strong> 5 - Revisión</p>
 <hr />
 <h2 id="el-revisor-de-specs">⚖️ El revisor de specs<a class="headerlink" href="#el-revisor-de-specs" title="Permanent link">&para;</a></h2>
@@ -2129,15 +2214,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_solucao_sdd/questions.md</code></td>
+<td><code>_solucao_sdd/duvidas.md</code></td>
 <td>Preguntas para validación humana</td>
 </tr>
 <tr>
-<td><code>_solucao_sdd/confidence-report.md</code></td>
+<td><code>_solucao_sdd/relatorio-confianca.md</code></td>
 <td>Conteo de 🟢/🟡/🔴 por unit y porcentaje general</td>
 </tr>
 <tr>
-<td><code>_solucao_sdd/gaps.md</code></td>
+<td><code>_solucao_sdd/lacunas.md</code></td>
 <td>Brechas que quedaron sin respuesta</td>
 </tr>
 <tr>
@@ -2146,7 +2231,7 @@
 </tr>
 </tbody>
 </table>
-<p>El Reviewer revisa carpeta por carpeta de unit dentro de <code>&lt;output_folder&gt;/</code>, leyendo los 3 archivos canónicos (<code>requirements.md</code>, <code>design.md</code>, <code>tasks.md</code>) de cada una. Las reclasificaciones se aplican in-place en cada unit; los artefactos propios del Reviewer quedan en la raíz, fuera de las carpetas de unit.</p>
+<p>El Reviewer revisa carpeta por carpeta de unit dentro de <code>&lt;output_folder&gt;/</code>, leyendo los 3 archivos canónicos (<code>requisitos.md</code>, <code>design.md</code>, <code>tasks.md</code>) de cada una. Las reclasificaciones se aplican in-place en cada unit; los artefactos propios del Reviewer quedan en la raíz, fuera de las carpetas de unit.</p>
 
 
 
@@ -2208,10 +2293,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

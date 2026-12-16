@@ -12,13 +12,13 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/bugs/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/bugs/">
       
       
         <link rel="prev" href="../documentation/agentes/">
       
       
-        <link rel="next" href="../agentes/n8n/">
+        <link rel="next" href="../corporate/">
       
       
         
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/scout/" class="md-nav__link">
+      <a href="../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/extract-soul/" class="md-nav__link">
+      <a href="../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/design-system/" class="md-nav__link">
+      <a href="../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/reconstructor/" class="md-nav__link">
+      <a href="../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1880,7 +1880,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1893,6 +1893,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2137,13 +2222,13 @@
 <p>The Team works best on top of an extraction (<code>_solucao_sdd/</code>), but degrades gracefully: without specs, bugs carry the <code>spec-gap</code> label until <code>/solucao</code> runs.</p>
 <hr />
 <h2 id="the-5-commands">The 5 commands<a class="headerlink" href="#the-5-commands" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/solucao-debugger ──registers──► _solucao_bugs/bugs/BUG-.../   ◄──registers findings── /solucao-depth-inspection
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/solucao-depuracao ──registers──► _solucao_bugs/bugs/BUG-.../   ◄──registers findings── /solucao-inspecao-detalhada
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>      │
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>      ▼
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>/solucao-debugger-fix ──opt-in──► /solucao-debugger-debate (diagnosis | repair | spec)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>/solucao-depuracao-resolver ──opt-in──► /solucao-depuracao-considerar (diagnosis | repair | spec)
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>      │
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>      ▼ closes per closure policy
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>/solucao-debugger-graph ──regenerates──► generated/* + _solucao_sdd/traceability/bugs.md
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>/solucao-depuracao-grafico ──regenerates──► generated/* + _solucao_sdd/traceability/bugs.md
 </code></pre></div>
 <table>
 <thead>
@@ -2155,23 +2240,23 @@
 <tbody>
 <tr>
 <td><strong>Bug</strong></td>
-<td>Intake, triage, dedupe, classification (<code>taxonomy.yaml</code>), initial traceability and security suspicion. Never fixes. <code>/solucao-debugger</code></td>
+<td>Intake, triage, dedupe, classification (<code>taxonomy.yaml</code>), initial traceability and security suspicion. Never fixes. <code>/solucao-depuracao</code></td>
 </tr>
 <tr>
 <td><strong>Bug Fix</strong></td>
-<td>Lifecycle orchestrator: optional mitigation, reproduction capsule, evidence-based root cause (with <code>git bisect</code> for regressions), two approval gates (failing tests first, then the correction change set), spec verdict, closure policy. <code>/solucao-debugger-fix</code></td>
+<td>Lifecycle orchestrator: optional mitigation, reproduction capsule, evidence-based root cause (with <code>git bisect</code> for regressions), two approval gates (failing tests first, then the correction change set), spec verdict, closure policy. <code>/solucao-depuracao-resolver</code></td>
 </tr>
 <tr>
 <td><strong>Bug Debate</strong></td>
-<td>Fixed-epoch multi-agent debate with an isolated judge, in three modes: <code>diagnosis</code> (competing causal hypotheses), <code>repair</code> (competing strategies), <code>spec</code> (code vs spec divergence; ends in a recommendation, the decision is human). Always opt-in with cost shown upfront. External harnesses (Codex, Gemini CLI, OpenCode) may join as debaters only with explicit consent. <code>/solucao-debugger-debate</code></td>
+<td>Fixed-epoch multi-agent debate with an isolated judge, in three modes: <code>diagnosis</code> (competing causal hypotheses), <code>repair</code> (competing strategies), <code>spec</code> (code vs spec divergence; ends in a recommendation, the decision is human). Always opt-in with cost shown upfront. External harnesses (Codex, Gemini CLI, OpenCode) may join as debaters only with explicit consent. <code>/solucao-depuracao-considerar</code></td>
 </tr>
 <tr>
 <td><strong>Depth Inspection</strong></td>
-<td>Deep sweep of a problematic feature through specialized lenses: spec conformance, data flow, contracts, error states, test coverage, concurrency. Diagnosis only; confirmed findings become registered bugs. <code>/solucao-depth-inspection</code></td>
+<td>Deep sweep of a problematic feature through specialized lenses: spec conformance, data flow, contracts, error states, test coverage, concurrency. Diagnosis only; confirmed findings become registered bugs. <code>/solucao-inspecao-detalhada</code></td>
 </tr>
 <tr>
 <td><strong>Bug Graph</strong></td>
-<td>Regenerates all derived views: index, compact catalog (<code>catalog.jsonl</code>), sparse relation matrix, mermaid graph with clusters and impact score, and the BUG ↔ SPEC traceability matrix on both ends. Validates invariants and stops with an explicit error on inconsistency. <code>/solucao-debugger-graph</code></td>
+<td>Regenerates all derived views: index, compact catalog (<code>catalog.jsonl</code>), sparse relation matrix, mermaid graph with clusters and impact score, and the BUG ↔ SPEC traceability matrix on both ends. Validates invariants and stops with an explicit error on inconsistency. <code>/solucao-depuracao-grafico</code></td>
 </tr>
 </tbody>
 </table>
@@ -2182,7 +2267,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>_solucao_bugs/
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── README.md                 the project contract (lifecycle, closure policy, rules)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── taxonomy.yaml             controlled vocabulary for area/module/feature
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── &lt;context&gt;/                e.g. credit-system/ (created the moment the first problem is reported)
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── &lt;contexto&gt;/                e.g. credit-system/ (created the moment the first problem is reported)
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    ├── intake/               annotated reports + screenshots received BEFORE any bug record exists
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    ├── bugs/
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    │   └── BUG-20260715-A7K3-duplicated-discount/
@@ -2190,7 +2275,7 @@
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    │       ├── DONE.md       closure lock: once present, the folder is read-only for every agent
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    │       ├── evidence/     logs, screenshots, reproduction capsule
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    │       ├── debate/       if opened: rounds, convergence, final answer
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    │       └── fix/          plan.html (visual fix plan, approved BEFORE any change) + change set diffs
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    │       └── fix/          plano.html (visual fix plan, approved BEFORE any change) + change set diffs
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    ├── inspections/&lt;sweep&gt;/  depth-inspection reports for this context
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    └── generated/            per-context views incl. graph.html (never hand-edited)
 </code></pre></div>
@@ -2201,7 +2286,7 @@
 <li><strong>Epistemic states</strong>: root cause and bug-to-bug relations carry <code>hypothesized / supported / confirmed / rejected</code> with evidence. A hypothesis never enters the graph as a fact.</li>
 <li><strong>Correction Change Set</strong>: a fix is a typed set of changes (code, test, configuration, migration, data repair, specification...), because healed code is not a healed system.</li>
 <li><strong>Closure policy</strong>: what <code>resolved</code> requires depends on the project profile: local software closes on passing regression tests; a production service only after delivery and an observation window with no recurrence.</li>
-<li><strong>Annotation first, visual outputs always</strong>: <code>/solucao-debugger</code> starts as a scribe (reports and screenshots land in <code>intake/</code> before any record), and the views, including the self-contained <code>graph.html</code> (clickable nodes, stats, relation edges), are generated automatically as part of documenting. <code>/solucao-debugger-fix</code> produces a visual fix plan (<code>fix/plan.html</code>, with linked relation matrix and the proposed change set) that the user approves before any file is touched, and writes the <code>DONE.md</code> lock when the closure policy is satisfied.</li>
+<li><strong>Annotation first, visual outputs always</strong>: <code>/solucao-depuracao</code> starts as a scribe (reports and screenshots land in <code>intake/</code> before any record), and the views, including the self-contained <code>graph.html</code> (clickable nodes, stats, relation edges), are generated automatically as part of documenting. <code>/solucao-depuracao-resolver</code> produces a visual fix plan (<code>fix/plano.html</code>, with linked relation matrix and the proposed change set) that the user approves before any file is touched, and writes the <code>DONE.md</code> lock when the closure policy is satisfied.</li>
 </ul>
 <hr />
 <h2 id="spec-verdict">Spec verdict<a class="headerlink" href="#spec-verdict" title="Permanent link">&para;</a></h2>
@@ -2271,10 +2356,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/es/forward/agentes/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/es/forward/agentes/">
       
       
         <link rel="prev" href="../">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/scout/" class="md-nav__link">
+      <a href="../../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/extract-soul/" class="md-nav__link">
+      <a href="../../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/design-system/" class="md-nav__link">
+      <a href="../../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/reconstructor/" class="md-nav__link">
+      <a href="../../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1957,7 +1957,7 @@
   <span class="md-ellipsis">
     
   
-    Traductores N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1970,6 +1970,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traductores N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2282,7 +2367,7 @@
 
 
 <h1 id="los-agentes-del-forward">Los agentes del Forward<a class="headerlink" href="#los-agentes-del-forward" title="Permanent link">&para;</a></h1>
-<p>Diez agentes forman el equipo <strong>Code Forward Agents</strong>. El orquestador (<code>/solucao-forward</code>) detecta el estado físico de la feature activa y sugiere el siguiente skill. Los otros nueve cubren el ciclo de vida desde una idea en texto libre hasta el código en ejecución.</p>
+<p>Diez agentes forman el equipo <strong>Code Forward Agents</strong>. El orquestador (<code>/solucao-enviar</code>) detecta el estado físico de la feature activa y sugiere el siguiente skill. Los otros nueve cubren el ciclo de vida desde una idea en texto libre hasta el código en ejecución.</p>
 <p>El orquestador corre en <strong>dos escenarios</strong>: evolución de legado con <code>_solucao_sdd/</code> poblado, o greenfield, sin extracción todavía. En ambos casos prepara las carpetas y nunca bloquea el pipeline.</p>
 <hr />
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
@@ -2294,47 +2379,47 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Principles y Resume corren fuera de este flujo lineal.
 </code></pre></div>
-<p>Hay un checkpoint <code>CONTINUAR</code> entre agentes. Cada skill verifica sus propias precondiciones y se niega a correr si falta un predecesor obligatorio. <code>solucao-coding</code> es el más estricto: aborta a menos que <code>_solucao_sdd/</code> tenga un ancla de contexto, ya sea el par de legado <code>architecture.md</code> + <code>domain.md</code> (de <code>/solucao</code>) o el par greenfield <code>prd.md</code> + al menos una spec en <code>sdd/</code> (de <code>/solucao-new</code>), para mantener sólido el puente specs-código.</p>
+<p>Hay un checkpoint <code>CONTINUAR</code> entre agentes. Cada skill verifica sus propias precondiciones y se niega a correr si falta un predecesor obligatorio. <code>solucao-codificacao</code> es el más estricto: aborta a menos que <code>_solucao_sdd/</code> tenga un ancla de contexto, ya sea el par de legado <code>arquitetura.md</code> + <code>dominio.md</code> (de <code>/solucao</code>) o el par greenfield <code>prd.md</code> + al menos una spec en <code>sdd/</code> (de <code>/solucao-novo</code>), para mantener sólido el puente specs-código.</p>
 <hr />
 <h2 id="1-solucao-forward-orquestador">1. Solucao Forward (orquestador)<a class="headerlink" href="#1-solucao-forward-orquestador" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-forward</code></p>
+<p><strong>Comando:</strong> <code>/solucao-enviar</code></p>
 <p>Mira <code>.solucao/state.json</code> y <code>_solucao_forward/&lt;feature&gt;/</code> para detectar la etapa física inspeccionando los artefactos en disco (no metadata). Sugiere el siguiente skill, nunca lo ejecuta automáticamente: toda transición termina con pedido de <code>CONTINUAR</code>.</p>
 <p>Detecta greenfield (sin <code>_solucao_sdd/</code>), crea las carpetas que <code>/solucao</code> habría creado y deja que el pipeline corra sin bloqueo.</p>
 <p><strong>Produce:</strong> nada por sí solo. Solo enrutamiento.</p>
 <hr />
 <h2 id="2-requirements">2. Requirements<a class="headerlink" href="#2-requirements" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-requirements</code></p>
-<p>Transforma una idea en texto libre ("quiero que el usuario exporte facturas en PDF") en un <code>requirements.md</code> completo, anclado a <code>_solucao_sdd/architecture.md</code>, <code>domain.md</code>, <code>state-machines.md</code> y al glosario. Marca puntos abiertos con <code>[DOUBT]</code>, lista gaps y registra la feature en <code>.solucao/active-requirements.json</code>.</p>
+<p><strong>Comando:</strong> <code>/solucao-requisitos</code></p>
+<p>Transforma una idea en texto libre ("quiero que el usuario exporte facturas en PDF") en un <code>requisitos.md</code> completo, anclado a <code>_solucao_sdd/arquitetura.md</code>, <code>dominio.md</code>, <code>maquina-estado.md</code> y al glosario. Marca puntos abiertos con <code>[DOUBT]</code>, lista gaps y registra la feature en <code>.solucao/active-requisitos.json</code>.</p>
 <p>Detecta features en curso: si otra está activa, pregunta al usuario si quiere continuar, correr en paralelo (pausando la anterior) o abandonar. Nunca decide por sí solo.</p>
-<p><strong>Produce:</strong> <code>requirements.md</code> y entrada en <code>active-requirements.json</code>.</p>
+<p><strong>Produce:</strong> <code>requisitos.md</code> y entrada en <code>active-requisitos.json</code>.</p>
 <hr />
 <h2 id="3-clarify">3. Clarify<a class="headerlink" href="#3-clarify" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-clarify</code></p>
-<p>Genera hasta cinco preguntas dirigidas para resolver marcadores <code>[DOUBT]</code>, frases vagas ("probablemente", "tal vez") y gaps obvios. Las preguntas son de opción múltiple o respuesta corta, nunca abiertas. Las respuestas se integran de vuelta en <code>requirements.md</code> bajo una sección <code>## Clarifications</code> con fecha.</p>
-<p><strong>Produce:</strong> ediciones in-place en <code>requirements.md</code>.</p>
+<p><strong>Comando:</strong> <code>/solucao-clarificar</code></p>
+<p>Genera hasta cinco preguntas dirigidas para resolver marcadores <code>[DOUBT]</code>, frases vagas ("probablemente", "tal vez") y gaps obvios. Las preguntas son de opción múltiple o respuesta corta, nunca abiertas. Las respuestas se integran de vuelta en <code>requisitos.md</code> bajo una sección <code>## Clarifications</code> con fecha.</p>
+<p><strong>Produce:</strong> ediciones in-place en <code>requisitos.md</code>.</p>
 <hr />
 <h2 id="4-quality">4. Quality<a class="headerlink" href="#4-quality" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-quality</code></p>
-<p>Auditor read-only de claridad textual. Pregunta: <em>este texto está lo suficientemente bueno como para planificar sobre él sin retrabajo?</em>. Categorías: claridad, completitud, terminología, cobertura de escenarios, edge cases, jerga, soluciones implícitas, alineación con <code>principles.md</code>. Veredicto: Aprobado, Aprobado con reservas o Reprobado. No verifica tests de implementación.</p>
-<p><strong>Produce:</strong> <code>audit/requirements-audit.md</code>.</p>
+<p><strong>Comando:</strong> <code>/solucao-qualidade</code></p>
+<p>Auditor read-only de claridad textual. Pregunta: <em>este texto está lo suficientemente bueno como para planificar sobre él sin retrabajo?</em>. Categorías: claridad, completitud, terminología, cobertura de escenarios, edge cases, jerga, soluciones implícitas, alineación con <code>principios.md</code>. Veredicto: Aprobado, Aprobado con reservas o Reprobado. No verifica tests de implementación.</p>
+<p><strong>Produce:</strong> <code>auditoria/requisitos-auditoria.md</code>.</p>
 <hr />
 <h2 id="5-plan">5. Plan<a class="headerlink" href="#5-plan" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-plan</code></p>
-<p>El arquitecto de la evolución. Traduce los requirements en una propuesta técnica concreta expresada como <strong>delta sobre el legado</strong>, nunca una re-arquitectura completa. Cada decisión lleva un marcador de confianza (🟢 evidencia fuerte, 🟡 parcial o basada en premisas aceptadas, 🔴 débil). Los conflictos con <code>principles.md</code> se señalan, pero nunca se sobrescriben silenciosamente.</p>
+<p><strong>Comando:</strong> <code>/solucao-plano</code></p>
+<p>El arquitecto de la evolución. Traduce los requisitos en una propuesta técnica concreta expresada como <strong>delta sobre el legado</strong>, nunca una re-arquitectura completa. Cada decisión lleva un marcador de confianza (🟢 evidencia fuerte, 🟡 parcial o basada en premisas aceptadas, 🔴 débil). Los conflictos con <code>principios.md</code> se señalan, pero nunca se sobrescriben silenciosamente.</p>
 <p><strong>Produce:</strong> <code>roadmap.md</code>, <code>investigation.md</code>, <code>data-delta.md</code>, <code>onboarding.md</code>, <code>interfaces/*</code> (un archivo por contrato externo afectado).</p>
 <hr />
 <h2 id="6-to-do">6. To-Do<a class="headerlink" href="#6-to-do" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-to-do</code></p>
+<p><strong>Comando:</strong> <code>/solucao-pendencia</code></p>
 <p>Descompone el roadmap en acciones atómicas distribuidas en cinco fases fijas: Preparación, Tests, Core, Integración, Pulido. Cada acción recibe un ID estable (<code>T001</code>, <code>T002</code>, ..., nunca reciclados), dependencias explícitas, archivo objetivo, marcador de confianza heredado y flag <code>[//]</code> cuando puede correr en paralelo con hermanas.</p>
 <p><strong>Produce:</strong> <code>actions.md</code>.</p>
 <hr />
 <h2 id="7-audit">7. Audit<a class="headerlink" href="#7-audit" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-audit</code></p>
-<p>Cross-check read-only entre requirements, roadmap y actions. Los hallazgos se reportan con severidad (CRITICAL, HIGH, MEDIUM, LOW), agrupados en cuatro ejes: cobertura, consistencia, coherencia con el legado (<code>_solucao_sdd/domain.md</code>, <code>architecture.md</code>) y sanidad del grafo de actions (sin ciclos, tareas paralelas no comparten archivos). El skill nunca edita los documentos analizados, ni siquiera si el usuario lo pide.</p>
-<p><strong>Produce:</strong> <code>audit/cross-check.md</code>.</p>
+<p><strong>Comando:</strong> <code>/solucao-auditoria</code></p>
+<p>Cross-check read-only entre requisitos, roadmap y actions. Los hallazgos se reportan con severidad (CRITICAL, HIGH, MEDIUM, LOW), agrupados en cuatro ejes: cobertura, consistencia, coherencia con el legado (<code>_solucao_sdd/dominio.md</code>, <code>arquitetura.md</code>) y sanidad del grafo de actions (sin ciclos, tareas paralelas no comparten archivos). El skill nunca edita los documentos analizados, ni siquiera si el usuario lo pide.</p>
+<p><strong>Produce:</strong> <code>auditoria/cross-check.md</code>.</p>
 <hr />
 <h2 id="8-coding">8. Coding<a class="headerlink" href="#8-coding" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-coding</code></p>
+<p><strong>Comando:</strong> <code>/solucao-codificacao</code></p>
 <p>El ejecutor. Recorre <code>actions.md</code> fase por fase, respeta el paralelismo <code>[//]</code> y las dependencias, gira checkboxes de <code>[ ]</code> a <code>[X]</code> solo en éxito y agrega una línea por action en <code>progress.jsonl</code>. Al concluir (total o parcial), escribe dos trazas para la próxima ejecución del Discovery:</p>
 <ul>
 <li><code>legacy-impact.md</code>: qué archivos del legado fueron tocados.</li>
@@ -2343,27 +2428,27 @@
 <p><strong>Produce:</strong> código fuente, checkboxes actualizados en <code>actions.md</code>, <code>progress.jsonl</code>, <code>legacy-impact.md</code>, <code>regression-watch.md</code>.</p>
 <hr />
 <h2 id="9-principles">9. Principles<a class="headerlink" href="#9-principles" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-principles</code></p>
-<p>Gestiona reglas duraderas del proyecto en <code>.solucao/principles.md</code>, separadas de los requirements de feature. Los principios son raros (típicamente menos de una vez al mes), usan números romanos (I, II, III, ...) que nunca se reciclan y los cambios se rastrean en una sección de historial. Cuando un principio cambia, el skill emite un reporte de impacto (<code>principles-impact-YYYYMMDD.md</code>) sugiriendo ajustes en templates. El humano los aplica, el skill nunca reescribe templates automáticamente.</p>
-<p><strong>Produce:</strong> <code>.solucao/principles.md</code> y <code>principles-impact-YYYYMMDD.md</code> en cada cambio.</p>
+<p><strong>Comando:</strong> <code>/solucao-principios</code></p>
+<p>Gestiona reglas duraderas del proyecto en <code>.solucao/principios.md</code>, separadas de los requisitos de feature. Los principios son raros (típicamente menos de una vez al mes), usan números romanos (I, II, III, ...) que nunca se reciclan y los cambios se rastrean en una sección de historial. Cuando un principio cambia, el skill emite un reporte de impacto (<code>principios-impact-YYYYMMDD.md</code>) sugiriendo ajustes en templates. El humano los aplica, el skill nunca reescribe templates automáticamente.</p>
+<p><strong>Produce:</strong> <code>.solucao/principios.md</code> y <code>principios-impact-YYYYMMDD.md</code> en cada cambio.</p>
 <hr />
 <h2 id="10-resume">10. Resume<a class="headerlink" href="#10-resume" title="Permanent link">&para;</a></h2>
-<p><strong>Comando:</strong> <code>/solucao-resume</code></p>
+<p><strong>Comando:</strong> <code>/solucao-resumo</code></p>
 <p>Intercambia la feature activa con una de <code>paused-features</code>. Detecta la etapa física de cada feature pausada, muestra entradas huérfanas (carpeta borrada manualmente) y nunca crea features nuevas.</p>
-<p><strong>Produce:</strong> swap in-place de <code>active-requirements.json</code>. Ningún artefacto de feature es tocado.</p>
+<p><strong>Produce:</strong> swap in-place de <code>active-requisitos.json</code>. Ningún artefacto de feature es tocado.</p>
 <hr />
 <h2 id="ejecucion-manual">Ejecución manual<a class="headerlink" href="#ejecucion-manual" title="Permanent link">&para;</a></h2>
-<p><code>/solucao-forward</code> es el punto de entrada recomendado cuando no recuerdas dónde paró la feature activa. Pero cada skill puede activarse de forma independiente:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-forward                 # detecta etapa y sugiere siguiente skill
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/solucao-requirements &lt;idea&gt;     # nueva feature desde idea en texto libre
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>/solucao-clarify                 # resuelve marcadores [DOUBT] en requirements.md
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>/solucao-quality                 # audita claridad textual (read-only)
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>/solucao-plan                    # delta sobre legado desde requirements.md
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>/solucao-to-do                   # acciones atómicas desde roadmap.md
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>/solucao-audit                   # cross-check entre los tres docs (read-only)
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>/solucao-coding                  # ejecuta actions.md
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>/solucao-principles              # gestiona reglas duraderas
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>/solucao-resume                  # cambia a una feature pausada
+<p><code>/solucao-enviar</code> es el punto de entrada recomendado cuando no recuerdas dónde paró la feature activa. Pero cada skill puede activarse de forma independiente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-enviar                 # detecta etapa y sugiere siguiente skill
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/solucao-requisitos &lt;idea&gt;     # nueva feature desde idea en texto libre
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>/solucao-clarificar                 # resuelve marcadores [DOUBT] en requisitos.md
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>/solucao-qualidade                 # audita claridad textual (read-only)
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>/solucao-plano                    # delta sobre legado desde requisitos.md
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>/solucao-pendencia                   # acciones atómicas desde roadmap.md
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>/solucao-auditoria               # cross-check entre los tres docs (read-only)
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>/solucao-codificacao                  # ejecuta actions.md
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>/solucao-principios              # gestiona reglas duraderas
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>/solucao-resumo                  # cambia a una feature pausada
 </code></pre></div>
 <p>Hooks declarados en <code>.solucao/hooks.yml</code> (slots <code>before-&lt;stage&gt;</code> y <code>after-&lt;stage&gt;</code>) se aplican en toda transición.</p>
 
@@ -2427,10 +2512,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

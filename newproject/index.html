@@ -12,10 +12,10 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/newproject/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/newproject/">
       
       
-        <link rel="prev" href="../agentes/reconstructor/">
+        <link rel="prev" href="../agentes/reconstrutor/">
       
       
         <link rel="next" href="agentes/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/scout/" class="md-nav__link">
+      <a href="../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/extract-soul/" class="md-nav__link">
+      <a href="../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/design-system/" class="md-nav__link">
+      <a href="../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/reconstructor/" class="md-nav__link">
+      <a href="../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1880,7 +1880,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1893,6 +1893,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2135,34 +2220,34 @@
 <h2 id="when-to-use">When to use<a class="headerlink" href="#when-to-use" title="Permanent link">&para;</a></h2>
 <p>You have an idea but no code yet. Could be a sentence ("I want users to export their invoices as PDF"), could be a paragraph. You want to think the product through before opening an IDE: validate the problem, draw the personas, write a PRD, then break the PRD into SDD specs that an AI agent can implement.</p>
 <p>Activate with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/solucao-new
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/solucao-novo
 </code></pre></div>
-<p><code>/solucao-new</code> has two execution modes:</p>
+<p><code>/solucao-novo</code> has two execution modes:</p>
 <ul>
-<li><strong>Guided</strong> (default): the orchestrator collects the brief, walks the four functional agents in fixed order, saves a checkpoint between each one, and asks for <code>CONTINUAR</code> before advancing. It ends at the SDD specs, handing off to <code>/solucao-forward</code>.</li>
-<li><strong>Express</strong>: activate with <code>/solucao-new expresso "&lt;your idea&gt;"</code> (or pick it in the opening menu). Every question is concentrated in a single interview at the start; after <code>INICIAR</code>, the pipeline runs without stops and, once the specs are done, it chains straight into the forward cycle (<code>requirements → plan → to-do → coding</code>) until the code is implemented. Doubts that appear along the way are recorded with the 🟡 seal for later review, without interrupting the flow.</li>
+<li><strong>Guided</strong> (default): the orchestrator collects the brief, walks the four functional agents in fixed order, saves a checkpoint between each one, and asks for <code>CONTINUAR</code> before advancing. It ends at the SDD specs, handing off to <code>/solucao-enviar</code>.</li>
+<li><strong>Express</strong>: activate with <code>/solucao-novo expresso "&lt;your idea&gt;"</code> (or pick it in the opening menu). Every question is concentrated in a single interview at the start; after <code>INICIAR</code>, the pipeline runs without stops and, once the specs are done, it chains straight into the forward cycle (<code>requisitos → plano → pendencia → codificacao</code>) until the code is implemented. Doubts that appear along the way are recorded with the 🟡 seal for later review, without interrupting the flow.</li>
 </ul>
-<p>If the session is interrupted, in either mode, just type <code>/solucao-new</code> again: it reads <code>state.json#newproject_progress</code> and resumes exactly where it stopped, honoring the saved mode.</p>
+<p>If the session is interrupted, in either mode, just type <code>/solucao-novo</code> again: it reads <code>state.json#newproject_progress</code> and resumes exactly where it stopped, honoring the saved mode.</p>
 <hr />
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-new              (orchestrator)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-novo              (orchestrator)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>       │
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>       ▼
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>/solucao-ideator          → _solucao_sdd/ideation.md
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>/solucao-idealizador          → _solucao_sdd/ideation.md
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>       │
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>       ▼ CONTINUAR
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>/solucao-researcher       → _solucao_sdd/personas.md
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>/solucao-pesquisador       → _solucao_sdd/personas.md
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>       │
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>       ▼ CONTINUAR
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>/solucao-drafter          → _solucao_sdd/prd.md
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>/solucao-desenhista-tecnico          → _solucao_sdd/prd.md
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>       │
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>       ▼ CONTINUAR
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>/solucao-spec-sdd         → _solucao_sdd/sdd/&lt;component&gt;.md
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>       │
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>       ├── guided: handoff, suggests /solucao-forward
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>       ├── guided: handoff, suggests /solucao-enviar
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>       │
 <a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>       ▼ express: continues without stopping
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>/solucao-requirements → /solucao-plan → /solucao-to-do → /solucao-coding
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>/solucao-requisitos → /solucao-plano → /solucao-pendencia → /solucao-codificacao
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>       │
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>       ▼
 <a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>implemented code in _solucao_forward/&lt;NNN&gt;-&lt;feature&gt;/
@@ -2181,10 +2266,10 @@
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    └── sdd/
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        └── &lt;component&gt;.md       (Spec SDD)
 </code></pre></div>
-<p>The orchestrator state lives in <code>.solucao/state.json</code> under the <code>newproject_progress</code> key, with <code>mode</code> (guided or express), <code>stage</code>, <code>started_at</code>, <code>last_checkpoint_at</code>, <code>completed_stages</code> and the truncated <code>brief</code>. In express mode, <code>stage</code> also walks through <code>forward-requirements</code>, <code>forward-plan</code>, <code>forward-todo</code> and <code>forward-coding</code>, and the generated feature lives in <code>_solucao_forward/</code>.</p>
+<p>The orchestrator state lives in <code>.solucao/state.json</code> under the <code>newproject_progress</code> key, with <code>mode</code> (guided or express), <code>stage</code>, <code>started_at</code>, <code>last_checkpoint_at</code>, <code>completed_stages</code> and the truncated <code>brief</code>. In express mode, <code>stage</code> also walks through <code>enviar-requisitos</code>, <code>enviar-plano</code>, <code>enviar-pendencia</code> and <code>avancar-codificacao</code>, and the generated feature lives in <code>_solucao_forward/</code>.</p>
 <hr />
 <h2 id="re-execution">Re-execution<a class="headerlink" href="#re-execution" title="Permanent link">&para;</a></h2>
-<p>When the pipeline is already in progress and you type <code>/solucao-new</code> again, the orchestrator detects the saved <code>stage</code> and offers four options:</p>
+<p>When the pipeline is already in progress and you type <code>/solucao-novo</code> again, the orchestrator detects the saved <code>stage</code> and offers four options:</p>
 <ol>
 <li><strong>Continue from where you stopped</strong> (recommended)</li>
 <li><strong>Recreate from scratch</strong> (overwrites artifacts, requires explicit confirmation)</li>
@@ -2259,10 +2344,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

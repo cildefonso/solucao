@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/pipeline/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/pipeline/">
       
       
         <link rel="prev" href="../engines/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -856,7 +856,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/scout/" class="md-nav__link">
+      <a href="../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -884,7 +884,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/extract-soul/" class="md-nav__link">
+      <a href="../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -1108,7 +1108,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/design-system/" class="md-nav__link">
+      <a href="../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1136,7 +1136,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/reconstructor/" class="md-nav__link">
+      <a href="../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1898,7 +1898,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1911,6 +1911,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2183,9 +2268,9 @@
 <p>The Scout does the first tour of the project. Like a real estate agent visiting a property for the first time: doesn't open drawers, doesn't read all the documents, just maps the territory.</p>
 <p>What it produces:</p>
 <ul>
-<li>Complete project inventory (<code>inventory.md</code>)</li>
-<li>Dependency list with versions (<code>dependencies.md</code>)</li>
-<li>Structured JSON data for the next agents (<code>.solucao/context/surface.json</code>)</li>
+<li>Complete project inventory (<code>inventario.md</code>)</li>
+<li>Dependency list with versions (<code>dependencias.md</code>)</li>
+<li>Structured JSON data for the next agents (<code>.solucao/contexto/surface.json</code>)</li>
 </ul>
 <p>After the Scout finishes, Solucao uses the <code>surface.json</code> to personalize Phase 2: instead of a generic "analyze the code" task, the plan becomes one task per identified module.</p>
 <p>This is also when Solucao presents the Scout summary and asks for the <strong>documentation level</strong> (<code>doc_level</code>): essential, complete, or detailed. The choice defines which artifacts each agent will generate in the following phases — see <a href="../uso/#documentation-level">How to use</a> for the full table.</p>
@@ -2196,10 +2281,10 @@
 <p><strong>Important:</strong> the Archaeologist runs one module per session, intentionally. Large projects have many modules, and trying to analyze everything at once burns context and reduces analysis quality.</p>
 <p>What it produces:</p>
 <ul>
-<li>Consolidated technical analysis (<code>code-analysis.md</code>)</li>
-<li>Data dictionary (<code>data-dictionary.md</code>)</li>
+<li>Consolidated technical analysis (<code>analise-codigo.md</code>)</li>
+<li>Data dictionary (<code>dicionario-dados.md</code>)</li>
 <li>Mermaid flowcharts per module (<code>flowcharts/[module].md</code>)</li>
-<li>Structured data per module (<code>.solucao/context/modules.json</code>)</li>
+<li>Structured data per module (<code>.solucao/contexto/modules.json</code>)</li>
 </ul>
 <hr />
 <h2 id="phase-3-interpretation">Phase 3: Interpretation<a class="headerlink" href="#phase-3-interpretation" title="Permanent link">&para;</a></h2>
@@ -2209,13 +2294,13 @@
 <p><strong>The Architect</strong> is the cartographer. Synthesizes everything into formal architectural documentation: C4 diagrams at all three levels (Context, Containers, Components), full ERD, integration map, and technical debt.</p>
 <p>What they produce:</p>
 <ul>
-<li>Domain and business rules (<code>domain.md</code>)</li>
-<li>State machines in Mermaid (<code>state-machines.md</code>)</li>
+<li>Domain and business rules (<code>dominio.md</code>)</li>
+<li>State machines in Mermaid (<code>maquina-estado.md</code>)</li>
 <li>Permission matrix (<code>permissions.md</code>)</li>
 <li>Retroactive ADRs (<code>adrs/</code>)</li>
-<li>C4 diagrams (<code>c4-context.md</code>, <code>c4-containers.md</code>, <code>c4-components.md</code>)</li>
+<li>C4 diagrams (<code>c4-contexto.md</code>, <code>c4-conteineres.md</code>, <code>c4-componentes.md</code>)</li>
 <li>Full ERD (<code>erd-complete.md</code>)</li>
-<li>Architectural overview (<code>architecture.md</code>)</li>
+<li>Architectural overview (<code>arquitetura.md</code>)</li>
 </ul>
 <hr />
 <h2 id="phase-4-generation">Phase 4: Generation<a class="headerlink" href="#phase-4-generation" title="Permanent link">&para;</a></h2>
@@ -2225,7 +2310,7 @@
 <p>The Writer doesn't generate everything at once. It builds a plan covering all units, presents it for your approval, then generates one file at a time, waiting for confirmation before continuing. This allows incremental review and prevents context waste.</p>
 <p>What it produces:</p>
 <ul>
-<li>One folder per unit with <code>&lt;unit&gt;/requirements.md</code>, <code>&lt;unit&gt;/design.md</code>, <code>&lt;unit&gt;/tasks.md</code> (plus optionals when the doc level calls for them)</li>
+<li>One folder per unit with <code>&lt;unit&gt;/requisitos.md</code>, <code>&lt;unit&gt;/design.md</code>, <code>&lt;unit&gt;/tasks.md</code> (plus optionals when the doc level calls for them)</li>
 <li>API specs (<code>openapi/[api].yaml</code>)</li>
 <li>User stories (<code>user-stories/[flow].md</code>)</li>
 <li>Legacy-to-unit traceability matrix (<code>traceability/code-spec-matrix.md</code>)</li>
@@ -2238,9 +2323,9 @@
 <p>Bonus: if the Codex plugin is active in the session, the Reviewer can request an independent cross-review before doing its own analysis.</p>
 <p>What it produces:</p>
 <ul>
-<li>Validation questions (<code>questions.md</code>)</li>
-<li>Final confidence report (<code>confidence-report.md</code>)</li>
-<li>Unresolved gaps (<code>gaps.md</code>)</li>
+<li>Validation questions (<code>duvidas.md</code>)</li>
+<li>Final confidence report (<code>relatorio-confianca.md</code>)</li>
+<li>Unresolved gaps (<code>lacunas.md</code>)</li>
 <li>Specs updated in-place with reclassifications</li>
 </ul>
 <hr />
@@ -2329,10 +2414,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

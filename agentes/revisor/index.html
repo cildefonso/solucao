@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/agentes/revisor/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/agentes/revisor/">
       
       
         <link rel="prev" href="../redator/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -736,7 +736,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../scout/" class="md-nav__link">
+      <a href="../explorador/" class="md-nav__link">
         
   
   
@@ -764,7 +764,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../extract-soul/" class="md-nav__link">
+      <a href="../extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -1140,7 +1140,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../design-system/" class="md-nav__link">
+      <a href="../sistema-design/" class="md-nav__link">
         
   
   
@@ -1168,7 +1168,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../reconstructor/" class="md-nav__link">
+      <a href="../reconstrutor/" class="md-nav__link">
         
   
   
@@ -1930,7 +1930,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1943,6 +1943,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2228,7 +2313,7 @@
 
 
 <h1 id="reviewer">Reviewer<a class="headerlink" href="#reviewer" title="Permanent link">&para;</a></h1>
-<p><strong>Command:</strong> <code>/solucao-reviewer</code>
+<p><strong>Command:</strong> <code>/solucao-avaliador</code>
 <strong>Phase:</strong> 5 - Review</p>
 <hr />
 <h2 id="the-spec-reviewer">⚖️ The spec reviewer<a class="headerlink" href="#the-spec-reviewer" title="Permanent link">&para;</a></h2>
@@ -2247,9 +2332,9 @@
 <h3 id="per-unit-review">Per-unit review<a class="headerlink" href="#per-unit-review" title="Permanent link">&para;</a></h3>
 <p>For each unit folder under <code>&lt;output_folder&gt;/</code>:</p>
 <ul>
-<li>Are the 3 canonical files present (<code>requirements.md</code>, <code>design.md</code>, <code>tasks.md</code>)? If not, that's a gap.</li>
-<li>Do the rules in <code>requirements.md</code> make sense together? Are there internal contradictions?</li>
-<li>Does <code>design.md</code> cover what <code>requirements.md</code> promises? Does <code>tasks.md</code> cover both?</li>
+<li>Are the 3 canonical files present (<code>requisitos.md</code>, <code>design.md</code>, <code>tasks.md</code>)? If not, that's a gap.</li>
+<li>Do the rules in <code>requisitos.md</code> make sense together? Are there internal contradictions?</li>
+<li>Does <code>design.md</code> cover what <code>requisitos.md</code> promises? Does <code>tasks.md</code> cover both?</li>
 <li>Are there obvious unspecified behaviors?</li>
 <li>Statements marked as 🟢: the Reviewer goes back to the original code to check. Reclassifies if necessary.</li>
 </ul>
@@ -2267,7 +2352,7 @@
 <h3 id="questions-for-you">Questions for you<a class="headerlink" href="#questions-for-you" title="Permanent link">&para;</a></h3>
 <p>For each 🔴 gap that only a human who knows the business can resolve, the Reviewer creates a formatted question. Depending on the <code>answer_mode</code> configured:</p>
 <p><strong><code>chat</code> (default):</strong> questions appear directly in the chat, one by one. You answer in the conversation and it updates the specs in real time.</p>
-<p><strong><code>file</code>:</strong> the Reviewer creates <code>_solucao_sdd/questions.md</code> with all questions. You fill it in at your own pace and notify when done.</p>
+<p><strong><code>file</code>:</strong> the Reviewer creates <code>_solucao_sdd/duvidas.md</code> with all questions. You fill it in at your own pace and notify when done.</p>
 <hr />
 <h2 id="what-it-produces">What it produces<a class="headerlink" href="#what-it-produces" title="Permanent link">&para;</a></h2>
 <table>
@@ -2279,15 +2364,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_solucao_sdd/questions.md</code></td>
+<td><code>_solucao_sdd/duvidas.md</code></td>
 <td>Human validation questions</td>
 </tr>
 <tr>
-<td><code>_solucao_sdd/confidence-report.md</code></td>
+<td><code>_solucao_sdd/relatorio-confianca.md</code></td>
 <td>Count of 🟢/🟡/🔴 per spec and overall percentage</td>
 </tr>
 <tr>
-<td><code>_solucao_sdd/gaps.md</code></td>
+<td><code>_solucao_sdd/lacunas.md</code></td>
 <td>Gaps that remained unanswered</td>
 </tr>
 <tr>
@@ -2296,7 +2381,7 @@
 </tr>
 </tbody>
 </table>
-<p>Specs in each unit folder under <code>&lt;output_folder&gt;/</code> are updated in-place with the reclassifications. The Reviewer's own outputs (<code>questions.md</code>, <code>confidence-report.md</code>, <code>gaps.md</code>, <code>cross-review-result.md</code>) stay at the root, outside the unit folders.</p>
+<p>Specs in each unit folder under <code>&lt;output_folder&gt;/</code> are updated in-place with the reclassifications. The Reviewer's own outputs (<code>duvidas.md</code>, <code>relatorio-confianca.md</code>, <code>lacunas.md</code>, <code>cross-review-result.md</code>) stay at the root, outside the unit folders.</p>
 
 
 
@@ -2358,10 +2443,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

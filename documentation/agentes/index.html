@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/documentation/agentes/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/documentation/agentes/">
       
       
         <link rel="prev" href="../">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/scout/" class="md-nav__link">
+      <a href="../../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/extract-soul/" class="md-nav__link">
+      <a href="../../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/design-system/" class="md-nav__link">
+      <a href="../../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agentes/reconstructor/" class="md-nav__link">
+      <a href="../../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1763,6 +1763,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#wiki-portal-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiki portal (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shared-skills" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1913,7 +1924,7 @@
   <span class="md-ellipsis">
     
   
-    Translators N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1926,6 +1937,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translators N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2152,6 +2248,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#wiki-portal-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiki portal (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shared-skills" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2194,7 +2301,7 @@
 
 
 <h1 id="the-4-visual-agents">The 4 visual agents<a class="headerlink" href="#the-4-visual-agents" title="Permanent link">&para;</a></h1>
-<p>Four agents make up the Documentation Team, plus the orchestrator. Each one runs in fixed order, can be invoked standalone with <code>/solucao-docs-&lt;role&gt;</code>, and writes only inside <code>_solucao_docs/</code>.</p>
+<p>Four agents make up the Documentation Team, plus the orchestrator. Each one runs in fixed order, can be invoked standalone with <code>/solucao-documentos-&lt;role&gt;</code>, and writes only inside <code>_solucao_documentos/</code>.</p>
 <hr />
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Solucao Docs (orchestrator)
@@ -2207,32 +2314,38 @@
 <p>There is a human review pause between agents. Default mode is interactive. Add <code>--auto</code> to skip pauses.</p>
 <hr />
 <h2 id="1-solucao-docs-orchestrator">1. Solucao Docs (orchestrator)<a class="headerlink" href="#1-solucao-docs-orchestrator" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-docs</code></p>
+<p><strong>Command:</strong> <code>/solucao-documentos</code></p>
 <p>Detects which sources are available, runs the three-question interview (reader profile, depth, visual style), computes a deterministic seed from <code>soul.md</code> (or project name), persists everything in <code>.config.json</code> and walks the four specialists. Saves telemetry in <code>.state.json</code> and offers six regeneration options on subsequent runs.</p>
 <p><strong>Produces:</strong> <code>.config.json</code>, <code>.state.json</code> and the choreography of the other agents.</p>
 <hr />
 <h2 id="2-mapper">2. Mapper<a class="headerlink" href="#2-mapper" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-docs-mapper</code></p>
+<p><strong>Command:</strong> <code>/solucao-documentos-mapeador</code></p>
 <p>Spatial structure of the project. Renders Code City in 3D (Three.js, with the <code>solucao-arquitetura-3d</code> skill) where each building is a module, height encodes LOC and color encodes complexity. Also generates a 2D force-directed module map (D3) and, when topology is detected, a side-by-side legacy vs modern view.</p>
 <p><strong>Produces:</strong> <code>arquitetura.html</code>, <code>modulos.html</code>, <code>topologia.html</code> (when applicable). Intermediate JSONs are left in <code>assets/data/</code> for reuse by the Analyst.</p>
 <hr />
 <h2 id="3-analyst">3. Analyst<a class="headerlink" href="#3-analyst" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-docs-analyst</code></p>
+<p><strong>Command:</strong> <code>/solucao-documentos-analista</code></p>
 <p>Quantitative dashboard. Highcharts treemap (LOC per module), columns (complexity per module), sankey (dependencies between modules), histogram (LOC distribution). When <code>.solucao/chronicle.md</code> exists, also renders an interactive timeline of project events.</p>
 <p>Reuses the Mapper's JSONs. In standalone invocation, runs minimal extraction when those JSONs are absent.</p>
 <p><strong>Produces:</strong> <code>metricas.html</code>, <code>timeline.html</code> (when chronicle exists).</p>
 <hr />
 <h2 id="4-storyteller">4. Storyteller<a class="headerlink" href="#4-storyteller" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-docs-storyteller</code></p>
+<p><strong>Command:</strong> <code>/solucao-documentos-contador-historias</code></p>
 <p>Narrative and onboarding. Three artifacts: an interactive glossary (Concept Explainer with client-side search), a navigable slide deck (6 to 10 slides) and one detailed page per feature in the <em>How a Feature Works</em> layout.</p>
 <p>Does not require Analyst or Mapper as a hard prerequisite: the deck adapts to whatever pages exist. In a greenfield project with only <code>soul.md</code>, still produces glossary plus a minimal 4-slide deck.</p>
 <p><strong>Produces:</strong> <code>glossario.html</code>, <code>deck.html</code>, <code>features/&lt;spec&gt;.html</code> (one per SDD spec).</p>
 <hr />
 <h2 id="5-publisher">5. Publisher<a class="headerlink" href="#5-publisher" title="Permanent link">&para;</a></h2>
-<p><strong>Command:</strong> <code>/solucao-docs-publisher</code></p>
+<p><strong>Command:</strong> <code>/solucao-documentos-editor</code></p>
 <p>Last piece of the pipeline. Integrates the work of the three specialists in a coherent mini-site with a unique generative seal (via the <code>solucao-selo-generativo</code> skill), retroactively injects a mini-seal into every page, auto-discovers auxiliary HTMLs left by other Solucao core agents (via the <code>solucao-category</code> meta tag), validates links and runs a real smoke test (boots <code>http.server</code>, fetches each page, greps for error patterns) before declaring success.</p>
 <p>Owns the <strong>vendor bundle</strong>: downloads Three.js, D3, Highcharts and modules into <code>assets/vendor/</code> based on <code>references/vendor-pins.yaml</code>, with CDN retry. This is what makes the mini-site work via <code>file://</code> and offline.</p>
 <p><strong>Produces:</strong> <code>index.html</code> (hero + seal + nav), <code>assets/js/data.js</code> (injects <code>window.RV_DATA</code>), <code>assets/vendor/*</code>, and final telemetry in <code>.state.json</code>.</p>
+<hr />
+<h2 id="wiki-portal-optional">Wiki portal (optional)<a class="headerlink" href="#wiki-portal-optional" title="Permanent link">&para;</a></h2>
+<p><strong>Command:</strong> <code>/solucao-cria-wiki-frontend</code></p>
+<p>An alternative to the static mini-site for when the SDD documentation needs to become a <strong>browsable, publishable portal</strong> covering several applications and layers. It generates a standalone Angular 19 project (Vitest, ≥ 80% coverage, Sonar and S2I) configured by <code>wiki.config.json</code>, which indexes Markdown, Mermaid, DDL and legacy sources (including CA GEN in EBCDIC).</p>
+<p>Works on Windows (<code>new-wiki-frontend.ps1</code>), macOS and Linux (<code>new-wiki-frontend.sh</code>, which calls <code>new-wiki-frontend.mjs</code>). The documentation folders (<code>_&lt;id&gt;_sdd</code>) are not part of the scaffold: the user copies them in after the portal is created.</p>
+<p><strong>Produces:</strong> the <code>&lt;wiki-name&gt;/</code> project and, after <code>npm run index:content</code>, <code>public/&lt;base&gt;&lt;layer&gt;/{catalog.json,link-report.json,content/}</code>.</p>
 <hr />
 <h2 id="shared-skills">Shared skills<a class="headerlink" href="#shared-skills" title="Permanent link">&para;</a></h2>
 <p>The Team brings five shared skills that ship alongside it. They are not standalone agents but capability building blocks consumed by the four specialists.</p>
@@ -2261,7 +2374,7 @@
 <td>Highcharts treemap, sankey, histogram and columns</td>
 </tr>
 <tr>
-<td><code>solucao-image-prompt-json</code></td>
+<td><code>solucao-prompt-de-imagem-json</code></td>
 <td>Storyteller</td>
 <td>Optional premium covers for the deck slides</td>
 </tr>
@@ -2274,13 +2387,13 @@
 </table>
 <hr />
 <h2 id="running-manually">Running manually<a class="headerlink" href="#running-manually" title="Permanent link">&para;</a></h2>
-<p>You rarely need to call an isolated agent. <code>/solucao-docs</code> orchestrates everything. But if a specific page broke or you want to regenerate one section:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-docs                    # full pipeline (with interview and CONTINUAR)
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/solucao-docs --auto             # full pipeline, no pauses, default profile
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>/solucao-docs-mapper             # regenerate arquitetura / modulos / topologia
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>/solucao-docs-analyst            # regenerate metricas / timeline
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>/solucao-docs-storyteller        # regenerate glossario / deck / features
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>/solucao-docs-publisher          # regenerate index + seal + nav, re-run smoke test
+<p>You rarely need to call an isolated agent. <code>/solucao-documentos</code> orchestrates everything. But if a specific page broke or you want to regenerate one section:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/solucao-documentos                    # full pipeline (with interview and CONTINUAR)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/solucao-documentos --auto             # full pipeline, no pauses, default profile
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>/solucao-documentos-mapeador             # regenerate arquitetura / modulos / topologia
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>/solucao-documentos-analista            # regenerate metricas / timeline
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>/solucao-documentos-contador-historias        # regenerate glossario / deck / features
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>/solucao-documentos-editor          # regenerate index + seal + nav, re-run smoke test
 </code></pre></div>
 <p>Each standalone agent runs the Publisher's Phase 0 (vendor bundle) as a preamble when <code>assets/vendor/</code> is empty, so a single-agent call still produces a working page.</p>
 
@@ -2344,10 +2457,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

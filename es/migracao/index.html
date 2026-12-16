@@ -12,7 +12,7 @@
         <meta name="author" content="cildefonso">
       
       
-        <link rel="canonical" href="http://localhost:8080/cildefonso/solucao/es/migracao/">
+        <link rel="canonical" href="https://cildefonso.github.io/solucao/es/migracao/">
       
       
         <link rel="prev" href="../forward/agentes/">
@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -39,10 +39,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -734,7 +734,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/scout/" class="md-nav__link">
+      <a href="../agentes/explorador/" class="md-nav__link">
         
   
   
@@ -762,7 +762,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/extract-soul/" class="md-nav__link">
+      <a href="../agentes/extracao-parte-principal/" class="md-nav__link">
         
   
   
@@ -986,7 +986,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/design-system/" class="md-nav__link">
+      <a href="../agentes/sistema-design/" class="md-nav__link">
         
   
   
@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../agentes/reconstructor/" class="md-nav__link">
+      <a href="../agentes/reconstrutor/" class="md-nav__link">
         
   
   
@@ -1880,7 +1880,7 @@
   <span class="md-ellipsis">
     
   
-    Traductores N8N->Specs->Python
+    Corporate Stack
   
 
     
@@ -1893,6 +1893,91 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Stack
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corporate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traductores N8N->Specs->Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2131,10 +2216,10 @@
 <p>El Equipo de Migración es el paso siguiente al Equipo de Descubrimiento. Mientras que Descubrimiento produce las specs del sistema legado, Migración transforma esas specs en un plan de reconstrucción en una stack moderna.</p>
 <hr />
 <h2 id="prerrequisito">Prerrequisito<a class="headerlink" href="#prerrequisito" title="Permanent link">&para;</a></h2>
-<p>Necesitas haber ejecutado <code>/solucao</code> antes y tener <code>_solucao_sdd/</code> poblado con las specs del sistema legado. Sin eso, <code>/solucao-migrate</code> aborta con un mensaje claro.</p>
+<p>Necesitas haber ejecutado <code>/solucao</code> antes y tener <code>_solucao_sdd/</code> poblado con las specs del sistema legado. Sin eso, <code>/solucao-migrar</code> aborta con un mensaje claro.</p>
 <hr />
 <h2 id="como-ejecutar">Cómo ejecutar<a class="headerlink" href="#como-ejecutar" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/solucao-migrate
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/solucao-migrar
 </code></pre></div>
 <p>La primera ejecución conduce una entrevista (objetivo, métricas de éxito, restricciones, stack objetivo) y genera <code>_solucao_sdd/migration/migration_brief.md</code>. En ejecuciones posteriores el brief se reutiliza.</p>
 <hr />
@@ -2151,7 +2236,7 @@
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>[3] Strategist          → propone estrategias (Strangler, Big Bang, Parallel Run, Branch by Abstraction)
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>   │
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>   ▼
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>[4] Designer            → diseña arquitectura, domain model y plan de datos
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>[4] Designer            → diseña arquitectura, domain model y plano de datos
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>   │
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>   ▼
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>[5] Screen Translator   → traduce las pantallas legadas a specs (modos + golden files)
@@ -2165,20 +2250,20 @@
 <p>Entre cada agente hay una <strong>pausa para decisión humana</strong>. El modo predeterminado es interactivo. Usa <code>--auto</code> si quieres saltar las pausas (no recomendado en producción).</p>
 <hr />
 <h2 id="donde-aparecen-los-artefactos">Dónde aparecen los artefactos<a class="headerlink" href="#donde-aparecen-los-artefactos" title="Permanent link">&para;</a></h2>
-<p>El Equipo de Migración nunca toca código legado ni los artefactos del Equipo de Descubrimiento. Todo output del <code>/solucao-migrate</code> va a <code>_solucao_sdd/migration/</code>, una subcarpeta dentro de las specs originales.</p>
+<p>El Equipo de Migración nunca toca código legado ni los artefactos del Equipo de Descubrimiento. Todo output del <code>/solucao-migrar</code> va a <code>_solucao_sdd/migration/</code>, una subcarpeta dentro de las specs originales.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;tu-proyecto-legado&gt;/
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>└── _solucao_sdd/                  ← Equipo de Descubrimiento escribe aquí
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    ├── inventory.md               (Scout)
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    ├── dependencies.md            (Scout)
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    ├── code-analysis.md           (Archaeologist)
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    ├── data-dictionary.md         (Archaeologist)
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    ├── domain.md                  (Detective)
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    ├── state-machines.md          (Detective)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    ├── inventario.md               (Scout)
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    ├── dependencias.md            (Scout)
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    ├── analise-codigo.md           (Archaeologist)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    ├── dicionario-dados.md         (Archaeologist)
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    ├── dominio.md                  (Detective)
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    ├── maquina-estado.md          (Detective)
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    ├── permissions.md             (Detective)
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    ├── architecture.md            (Architect)
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    ├── arquitetura.md            (Architect)
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    ├── erd-complete.md            (Architect)
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    │
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    ├── &lt;unit&gt;/                    (Writer: feature folder con requirements.md, design.md, tasks.md por unit)
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    ├── &lt;unit&gt;/                    (Writer: feature folder con requisitos.md, design.md, tasks.md por unit)
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    ├── openapi/                   (Writer: specs de API)
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    ├── user-stories/              (Writer: flujos de usuario)
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    ├── traceability/              (Writer + Architect: matrices)
@@ -2195,8 +2280,8 @@
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>        ├── migration_strategy.md
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        ├── risk_register.md
 <a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        ├── cutover_plan.md
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        ├── target_architecture.md
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        ├── target_domain_model.md
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>        ├── target_arquitetura.md
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>        ├── target_dominio_model.md
 <a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>        ├── target_data_model.md
 <a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>        ├── data_migration_plan.md
 <a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>        ├── parity_specs.md
@@ -2233,7 +2318,7 @@
 <td>Strategist</td>
 </tr>
 <tr>
-<td><code>target_architecture.md</code> + <code>target_domain_model.md</code> + <code>target_data_model.md</code> + <code>data_migration_plan.md</code></td>
+<td><code>target_arquitetura.md</code> + <code>target_dominio_model.md</code> + <code>target_data_model.md</code> + <code>data_migration_plan.md</code></td>
 <td>Designer</td>
 </tr>
 <tr>
@@ -2319,10 +2404,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
