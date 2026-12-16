@@ -28,7 +28,7 @@ O Solucao é um time de especialistas. Cada agente faz uma coisa só — e faz b
 | Descobrir e documentar um sistema legado | `/solucao` | Solucao Agents Core |
 | Criar um projeto novo a partir de uma ideia | `/solucao-novo` | Code New Project Agents |
 | Implementar ou evoluir código a partir das specs | `/solucao-enviar` | Code Forward Agents |
-| Planejar a migração de um legado | `/solucao-migrar` | Migration Agents |
+| Planejar a migração de um legado | `/solucao-migrar` | Agentes de Migração |
 | Gerar um mini-site visual da documentação | `/solucao-documentos` | Documentation Agents |
 | Criar ou evoluir frontend Angular / microsserviço Quarkus corporativo | `/solucao-frontend-angular-atual`, `/solucao-microservice-quarkus` | Corporate Stack |
 | Entender qual agente usar | `/solucao-agents-help` | Guia de agentes |
