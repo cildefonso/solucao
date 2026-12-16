@@ -8,7 +8,7 @@ O Solucao não é só extração one-shot. Cada `/solucao-codificacao` deixa em 
 
 ## Quando rodar
 
-Após o **último agente do plano** concluir, antes da mensagem final de "extração concluída". O gatilho é posição (último item de `.solucao/plano.md`), não nome de agente, porque o último agente varia conforme os opcionais selecionados no install (Reviewer pode estar ausente, por exemplo). Faça os checks na ordem:
+Após o **último agente do plano** concluir, antes da mensagem final de "extração concluída". O gatilho é posição (último item de `.solucao/plano.md`), não nome de agente, porque o último agente varia conforme os opcionais selecionados no install (Avaliador pode estar ausente, por exemplo). Faça os checks na ordem:
 
 1. Verifique se `_solucao_forward/` existe na raiz do projeto. Se não existir, pule direto para a seção "Reconciliação de adendos".
 2. Liste todas as subpastas de `_solucao_forward/` que contêm `regression-watch.md`.

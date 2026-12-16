@@ -74,7 +74,7 @@ VS Code extensions with custom rules support via `.clinerules` and `.roorules` r
 
 ## GitHub Copilot
 
-Uses `.github/copilot-instructions.md` as a custom instructions file, automatically read by Copilot in every session. The installer creates the file inside `.github/` (which may already exist in the project).
+Uses `.github/copilot-instructions.md` as a custom instructions file, automatically read by Copilot in every session. The installer creates the file inside `.github/` (which may already exist in the project). Skills are installed in `.github/skills/`, with a copy in `.agents/skills/`.
 
 ---
 

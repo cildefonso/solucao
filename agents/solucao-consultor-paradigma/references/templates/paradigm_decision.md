@@ -60,10 +60,10 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 ## Implicações pendentes para próximos agentes
 | Agente | Implicação | Como honrar |
 |---|---|---|
-| Curator | <implicação> | <ação esperada> |
-| Strategist | <implicação> | <ação esperada> |
+| Curador | <implicação> | <ação esperada> |
+| Estrategista | <implicação> | <ação esperada> |
 | Designer | <implicação> | <ação esperada> |
-| Inspector | <implicação> | <ação esperada> |
+| Inspetor | <implicação> | <ação esperada> |
 
 ## Notas
 <Qualquer ponto adicional que o agente de codificação precisa saber sobre o paradigma alvo.>

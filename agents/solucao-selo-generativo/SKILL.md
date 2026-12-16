@@ -1,15 +1,8 @@
 ---
 name: solucao-selo-generativo
 description: >
-  Cria selos visuais generativos seeded usando p5.js, gerando HTML standalone com canvas
-  de arte algorítmica reprodutível. Use esta skill sempre que o usuário pedir um selo,
-  identidade visual de projeto, hero generativo, capa única reprodutível, ou artwork
-  derivado de um hash. Deve ser ativada quando o usuário mencionar termos como "selo",
-  "selo generativo", "identidade visual do projeto", "hero capa", "artwork seeded",
-  "Art Blocks style", "p5.js generativo", "capa reprodutível", "selo de documentação"
-  ou pedir um elemento decorativo único e reprodutível derivado de uma string.
-  Funciona com qualquer string como seed (hash do soul.md, nome do projeto, ID arbitrário).
-  Sempre gera HTML standalone com p5.js via CDN.
+  Skill compartilhada do framework Solucao que cria selos visuais generativos, únicos e reprodutíveis, com p5.js (1.9.0 ou superior), entregues como HTML autônomo, com a biblioteca via CDN. Gera arte algorítmica determinística a partir de uma semente: qualquer string, um hash SHA-256 ou o conteúdo de .solucao/soul.md; sem semente, usa o horário atual e o resultado não é reprodutível. A mesma semente produz sempre o mesmo selo, pois a geração é inicializada com randomSeed e noiseSeed.
+  Deriva da semente um de cinco padrões (flow-field, particle-orbit, crystal-lattice, wave-interference e noise-strata), que pode ser sobrescrito por parâmetro, e as cores de uma paleta de 3 a 5 tons conforme o estilo visual (sober, premium, dense ou exploratory). Mantém forma central reconhecível, equilíbrio cromático, contraste acessível e nenhum texto no canvas. É estático por padrão, com animação opcional, e oferece variantes de tamanho: hero de 800x800, capa de slide de 400x400 e mini-selo de 64 a 128 px, com simplificações automáticas abaixo de 200 px. Exporta em PNG ou SVG, recomendado para mini-selos. É usada como hero do index, mini-selo de cabeçalho e capa de deck no mini-site do /solucao-documentos. Deve ser utilizada quando o usuário pedir selo, selo generativo, identidade visual do projeto, hero ou capa reprodutível, artwork seeded, estilo Art Blocks ou p5.js generativo, ou um elemento decorativo único derivado de uma string.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:

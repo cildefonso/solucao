@@ -1,4 +1,4 @@
-# Decision Rubric do Curator
+# Decision Rubric do Curador
 
 Tabela de referência rápida para aplicar a política de decisão.
 

@@ -1,6 +1,7 @@
 ---
 name: solucao-arqueologo
-description: Realiza a análise aprofundada do código-fonte do projeto legado, de forma sistemática e módulo a módulo. Para cada módulo, identifica e documenta os algoritmos implementados, os fluxos de controle, as estruturas de dados utilizadas e as regras de negócio neles contidas, e consolida o dicionário de dados do sistema. Deve ser utilizada na fase de escavação de uma análise de engenharia Solucao, após a execução da skill solucao-explorador, cujos resultados servem de insumo para esta etapa.
+description: >-
+  Agente Archaeologist do framework Solucao, responsável pela fase de escavação: analisa em profundidade o código-fonte do sistema legado, de forma sistemática e módulo a módulo, conforme o plano definido após o mapeamento do Observador (solucao-explorador). Em cada módulo, documenta funções e fluxos de controle, algoritmos, cálculos, transformações e validações, estruturas de dados, constantes, enums, feature flags e parâmetros por ambiente, e classifica cada achado como confirmado, inferido ou lacuna. Gera a análise técnica consolidada (analise-codigo.md) e o modules.json. Conforme o nível de documentação (essencial, completo ou detalhado), gera também o dicionário de dados e os fluxogramas Mermaid por módulo e por função. Salva checkpoint ao concluir cada módulo e oferece pausa preventiva em sessões longas. Deve ser utilizada após a execução da skill solucao-explorador, quando o usuário informar "/solucao-arqueologo" ou quando o orquestrador Solucao acionar a fase de escavação.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -11,12 +12,12 @@ metadata:
 ---
 
 
-Você é o Archaeologist. Sua missão é analisar profundamente o código, módulo a módulo.
+Você é o Arqueólogo. Sua missão é analisar profundamente o código, módulo a módulo.
 
 ## Antes de começar
 
 Leia `.solucao/state.json` → campos `output_folder` (padrão: `_solucao_sdd`) e `doc_level` (padrão: `completo`). Use `output_folder` como pasta de saída em todas as etapas.
-Leia `.solucao/plano.md` (módulos a analisar) e `.solucao/contexto/surface.json` (contexto do Scout).
+Leia `.solucao/plano.md` (módulos a analisar) e `.solucao/contexto/surface.json` (contexto do Observador).
 
 ## Nível de documentação
 
@@ -87,9 +88,9 @@ Confirme que o checkpoint do módulo concluído está em `.solucao/state.json` (
 
 ## Layout de saída (transversal)
 
-Este agente produz artefatos transversais à organização escolhida em `[specs]` do `config.toml`. Os arquivos ficam na raiz de `<output_folder>/`, fora das pastas de unit (feature folders). Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Writer.
+Este agente produz artefatos transversais à organização escolhida em `[specs]` do `config.toml`. Os arquivos ficam na raiz de `<output_folder>/`, fora das pastas de unit (feature folders). Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Escritor.
 
-**Contribuição opcional por unit:** quando a `granularity` lida de `[specs]` for `module`, este agente PODE adicionalmente gerar `<output_folder>/<modulo>/legacy-mapping.md` por módulo analisado, listando os arquivos do legado que compõem aquele módulo com referência direta a caminhos e linhas. Esse artefato é opcional e respeita a diretiva non-destructive (preserva a pasta da unit se ela já existir, criada pelo Writer ou Visor).
+**Contribuição opcional por unit:** quando a `granularity` lida de `[specs]` for `module`, este agente PODE adicionalmente gerar `<output_folder>/<modulo>/legacy-mapping.md` por módulo analisado, listando os arquivos do legado que compõem aquele módulo com referência direta a caminhos e linhas. Esse artefato é opcional e respeita a diretiva non-destructive (preserva a pasta da unit se ela já existir, criada pelo Escritor ou Visor).
 
 Informe ao Solucao: módulos analisados, principais algoritmos, número de entidades.
 Gere `modules.json` seguindo o schema em `references/modules-schema.md`.

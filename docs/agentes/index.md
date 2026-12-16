@@ -13,7 +13,7 @@ The central orchestrator (Solucao itself) coordinates who enters when, in what o
 | **Solucao Agents Core** | Discovery and orchestration of the legacy: maps, excavates, interprets and documents. Detailed in the tables below. | Always installed |
 | **Code New Project Agents** | Greenfield pipeline from a one-line idea to SDD specs. See [Code New Project Agents](../newproject/index.md). | Pre-checked |
 | **Code Forward Agents** | Drive forward delivery from the specs: requisitos, plano, pendencia, auditoria, quality, codificacao. See [Code Forward Agents](../forward/index.md). | Pre-checked |
-| **Migration Agents** | Turn legacy specs into a rebuild plan for a modern stack. See [Migration](../migracao/index.md). | Pre-checked |
+| **Agentes de Migração** | Turn legacy specs into a rebuild plan for a modern stack. See [Migration](../migracao/index.md). | Pre-checked |
 | **Pricing and Size Agents** | Estimate effort, size and pricing on top of the specs. See [Pricing](../pricing/index.md). | Pre-checked |
 | **Documentation Team** | Render the extracted knowledge as a self-contained HTML mini-site. See [Documentation Team](../documentation/index.md). | Pre-checked |
 | **Bug Agents** | Track, debate and fix defects with causal traceability to the specs. See [Bug Agents](../bugs/index.md). | Always installed |

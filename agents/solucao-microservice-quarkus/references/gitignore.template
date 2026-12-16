@@ -20,6 +20,7 @@ buildNumber.properties
 .${PROJECT_ID}-backend.out.log
 .${PROJECT_ID}-backend.err.log
 start.ps1
+stop.ps1
 
 # ==========================================
 # Configurações Locais e Credenciais / Segredos

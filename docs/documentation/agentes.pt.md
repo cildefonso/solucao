@@ -75,6 +75,18 @@ Não exige Analyst ou Mapper como pré-requisito hard: o deck adapta-se às pág
 
 ---
 
+## Portal wiki (opcional)
+
+**Comando:** `/solucao-cria-wiki-frontend`
+
+Alternativa ao mini-site estático para quando a documentação SDD precisa virar um **portal navegável e publicável**, com várias aplicações e camadas. Gera um projeto Angular 19 independente (Vitest, cobertura ≥ 80%, Sonar e S2I) parametrizado por `wiki.config.json`, que indexa Markdown, Mermaid, DDL e fontes legadas (inclusive CA GEN em EBCDIC).
+
+Funciona em Windows (`new-wiki-frontend.ps1`), macOS e Linux (`new-wiki-frontend.sh`, que chama `new-wiki-frontend.mjs`). As pastas de documentação (`_<id>_sdd`) não fazem parte do scaffold: são copiadas pelo usuário depois que o portal é criado.
+
+**Produz:** o projeto `<nome-da-wiki>/` e, após `npm run index:content`, `public/<base><camada>/{catalog.json,link-report.json,content/}`.
+
+---
+
 ## Skills compartilhadas
 
 O time traz cinco skills compartilhadas que viajam junto. Não são agentes independentes, são blocos de capacidade consumidos pelos quatro especialistas.

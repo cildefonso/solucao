@@ -28,7 +28,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 - **Deviations registradas**: <N> em `screen_deviation_log.md`
 
 > Caso o legado não possua UI (sistema batch / API / daemon), substituir esta seção por:
-> "Nenhuma tela detectada. Agente pulado em modo `skipped`. Próximo agente: Inspector."
+> "Nenhuma tela detectada. Agente pulado em modo `skipped`. Próximo agente: Inspetor."
 
 ---
 

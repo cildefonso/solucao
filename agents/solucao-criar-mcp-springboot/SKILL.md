@@ -1,8 +1,16 @@
 ---
 name: solucao-criar-mcp-springboot
-description: 'Cria um servidor MCP (Model Context Protocol) em Java com Spring Boot e integração MCP oficialmente compatível com Spring AI. Define o modo de segurança Spring Security/OIDC adequado, coleta dados do projeto, pacote base/groupId, Java, porta e insumos de specs, Swagger/OpenAPI e DDL; gera estrutura, classes comuns e testes. Resources REST e tools MCP são gerados somente quando sustentados pelos documentos ou confirmados pelo usuário.'
+description: Cria um servidor MCP (Model Context Protocol) independente em Java com Spring Boot, usando a integração MCP oficialmente compatível com Spring AI, para expor APIs corporativas (via APIM) como tools para agentes de IA. Adapta o fluxo da skill solucao-criar-mcp-quarkus sem reaproveitar templates, dependências ou configurações Quarkus. Antes de fixar versões e transporte, consulta a documentação oficial vigente e confirma a compatibilidade entre Spring Boot, Spring AI, MCP Java SDK e Java. Pergunta primeiro o diretório do plano e encerra sem alterações se o destino já tiver conteúdo. Coleta a sigla, o sistema consumidor, o pacote base e groupId (sempre explícito), a porta HTTP, a URL do realm OIDC, a versão do Java, o modo de segurança (Resource Server, OAuth2 Client ou ambos) e as pastas de specs, Swagger/OpenAPI e DDL, sem solicitar ou versionar segredos. Gera a estrutura, a configuração Spring Security, as classes comuns, os testes com cobertura JaCoCo, o Postman e o README. Cria resources REST e tools MCP, somente leitura por padrão, apenas quando sustentados pelos documentos ou confirmados pelo usuário. Registra todo o histórico no plano e valida por testes, empacotamento, execução local e health check. Deve ser utilizada quando o usuário solicitar a criação de um servidor MCP em Java com Spring Boot.
 argument-hint: 'Diretório do plano, destino, sigla, sistema consumidor, pacote base/groupId, porta, Java, fluxo OAuth/OIDC e pastas de specs, Swagger e DDL'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Scaffold de servidor MCP Spring Boot

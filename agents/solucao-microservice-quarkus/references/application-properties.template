@@ -13,6 +13,14 @@ quarkus.oidc.application-type=service
 quarkus.oidc.roles.source=accesstoken
 quarkus.oidc.token.auto-refresh-interval=18000
 
+# OIDC INTERNET (tenant internet) - linhas comentadas quando não informadas (ver Regra do OIDC Internet)
+# quarkus.oidc.internet.auth-server-url=https://www.des.xpto/auth/realms/internet
+# quarkus.oidc.internet.application-type=service
+# quarkus.oidc.internet.roles.source=accesstoken
+# quarkus.oidc.internet.client-id=
+# quarkus.oidc.internet.credentials.secret=
+# quarkus.oidc.internet.token.auto-refresh-interval=18000
+
 quarkus.http.auth.permission.authenticated.paths=/api/*
 quarkus.http.auth.permission.authenticated.policy=authenticated
 
@@ -28,6 +36,8 @@ quarkus.datasource.jdbc.max-size=40
 
 quarkus.hibernate-orm.packages=${PACKAGE_PREFIX}.${PROJECT_ID}.api.domain.model
 quarkus.hibernate-orm.dialect=org.hibernate.dialect.PostgreSQLDialect
+quarkus.hibernate-orm.log.sql=true
+quarkus.hibernate-orm.log.bind-parameters=true
 quarkus.hibernate-orm.schema-management.strategy=none
 quarkus.hibernate-orm.sql-load-script=no-file
 quarkus.hibernate-orm.validate-in-dev-mode=false

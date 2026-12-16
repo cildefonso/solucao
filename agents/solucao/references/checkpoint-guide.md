@@ -43,7 +43,7 @@ O Solucao é o único agente que **escreve** no state.json. Os demais agentes ap
 }
 ```
 
-### Ao marcar uma tarefa parcial do Archaeologist
+### Ao marcar uma tarefa parcial do Arqueólogo
 ```json
 {
   "checkpoints": {

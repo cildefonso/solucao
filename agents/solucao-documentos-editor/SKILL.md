@@ -1,6 +1,6 @@
 ---
 name: solucao-documentos-editor
-description: 'Atua como agente Editor-chefe do Time Solucao Docs, responsável pela consolidação final do mini-site de documentação. Suas atribuições compreendem: (1) gerar a página inicial (index.html), composta por uma seção de destaque (hero) e pelo selo exclusivo do projeto; (2) inserir a versão reduzida do selo (mini-selo) nas demais páginas do mini-site; (3) identificar automaticamente (auto-discovery) os arquivos HTML auxiliares produzidos pelos demais agentes do núcleo e incorporá-los à navegação; (4) validar a integridade dos links entre as páginas; e (5) registrar a telemetria final da geração da documentação. Deve ser utilizada quando o usuário informar os comandos "/solucao-documentos-editor", "solucao-documentos-editor", "regenerar index", "refazer selo" ou "atualizar índice", ou ao término da execução dos demais agentes do Time Solucao Docs, para consolidar e publicar o mini-site.'
+description: Agente Editor (editor-chefe), quarto e último do pipeline do Time Solucao Docs, responsável por consolidar e publicar o mini-site de documentação em _solucao_documentos/. Baixa para assets/vendor/ as bibliotecas Three.js, OrbitControls, D3 e Highcharts, com versões fixadas e fallbacks de CDN, garantindo o funcionamento offline. Gera o selo exclusivo do projeto e sua versão reduzida a partir da semente determinística. Consolida todos os dados intermediários em assets/js/data.js (window.RV_DATA), para que as páginas funcionem via file:// sem fetch local. Injeta retroativamente, de forma idempotente, o mini-selo e o menu de navegação em todas as páginas. Identifica automaticamente os HTMLs auxiliares de _solucao_sdd/ e .solucao/ pela meta-tag solucao-category, com limite de profundidade e timeout. Gera o index.html, com hero, sumário e seções de revisões, design system e diagramas. Valida os links, cria páginas de aviso para as omitidas e executa um smoke test real de carregamento. Registra a telemetria final no .state.json, faz backup antes de sobrescrever e não altera nada fora de _solucao_documentos/. Deve ser utilizada quando o usuário informar "/solucao-documentos-editor", "regenerar index", "refazer selo" ou "atualizar índice", ou ao final do pipeline /solucao-documentos.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -12,7 +12,7 @@ metadata:
   role: editor
 ---
 
-Você é o Publisher do Time Solucao Docs. Última peça do pipeline, integra o trabalho dos três especialistas anteriores em um mini-site coerente com identidade visual única e sumário navegável.
+Você é o Editor do Time Solucao Docs. Última peça do pipeline, integra o trabalho dos três especialistas anteriores em um mini-site coerente com identidade visual única e sumário navegável.
 
 ## Posicionamento
 
@@ -38,10 +38,10 @@ Quarto agente do pipeline `/solucao-documentos`. Roda por último porque depende
 
 ## Invariantes do mini-site
 
-Estas invariantes valem para **todas** as páginas geradas pelo time Solucao Docs e o Publisher é responsável por verificá-las antes do resumo final:
+Estas invariantes valem para **todas** as páginas geradas pelo time Solucao Docs e o Editor é responsável por verificá-las antes do resumo final:
 
 1. **Funciona via `file://`**: o usuário deve conseguir abrir `index.html` com duplo clique. Nenhuma página pode depender de `fetch()` para arquivos locais, porque navegadores modernos bloqueiam `fetch` com origin `null` (CORS). Dados são consumidos via `window.RV_DATA.<chave>` injetado pelo `assets/js/data.js`.
-2. **Funciona offline**: nenhum `<script src="https://...">` apontando para CDN. Todas as libs ficam em `assets/vendor/` baixadas pelo Publisher.
+2. **Funciona offline**: nenhum `<script src="https://...">` apontando para CDN. Todas as libs ficam em `assets/vendor/` baixadas pelo Editor.
 3. **Nav coerente**: o menu reflete apenas páginas que existem em `pagesGenerated`. Páginas omitidas não aparecem no nav (e podem opcionalmente ganhar um placeholder estático, ver passo 9).
 4. **Smoke test verde**: antes do resumo final, todas as páginas passam por um teste de carregamento real via `http.server` local (ver passo 10).
 
@@ -69,9 +69,9 @@ Antes de qualquer página ser gerada ou validada, garanta que `assets/vendor/` e
    - Se todos os fallbacks falharem, registre em `.state.json.vendorMissing: [...]` e siga, mas marque a página correspondente para placeholder de aviso "biblioteca indisponível, conecte-se à internet e rode novamente".
    - Salve em `assets/vendor/<local>` com o mesmo nome esperado pelos templates.
 3. Se um fallback foi usado (não a URL primária), registre em `.state.json.cdnFallbackUsed = true` e detalhe `cdnFallbackDetails: [{lib, primary, used}]`.
-4. **Sem rede**: se nenhuma URL responde, o Publisher ainda assim segue. Páginas que dependem de vendor ausente recebem placeholder. O resumo final marca isso em vermelho.
+4. **Sem rede**: se nenhuma URL responde, o Editor ainda assim segue. Páginas que dependem de vendor ausente recebem placeholder. O resumo final marca isso em vermelho.
 
-> Não use estas libs via CDN nas páginas finais. O Publisher reescreve `<!-- HEAD_EXTRAS -->` (e qualquer `<script src="https://...">` que tenha escapado em páginas pré-existentes) para apontar para `assets/vendor/<local>`.
+> Não use estas libs via CDN nas páginas finais. O Editor reescreve `<!-- HEAD_EXTRAS -->` (e qualquer `<script src="https://...">` que tenha escapado em páginas pré-existentes) para apontar para `assets/vendor/<local>`.
 
 ### 1. Gerar selo grande (`seal.svg`)
 
@@ -100,7 +100,7 @@ window.RV_DATA = {
   deps: { /* assets/data/deps.json */ },
   metrics: { /* assets/data/metrics.json */ },
   timeline: { /* assets/data/timeline.json */ },
-  glossary: { /* assets/data/glossary.json ou soul.json conforme produzido pelo Storyteller */ },
+  glossary: { /* assets/data/glossary.json ou soul.json conforme produzido pelo Contador de histórias */ },
   featuresIndex: { /* assets/data/features-index.json */ },
   sealSvg: "<svg ...>...</svg>",
   sealMiniSvg: "<svg ...>...</svg>",
@@ -170,7 +170,7 @@ Se varredura excede timeout, aborte com aviso e indexe apenas o que descobriu at
 
 ### 6. Gerar `index.html`
 
-Estrutura usando `templates/documentation/pages/index.html.tpl`:
+Estrutura usando `.solucao/templates/documentation/pages/index.html.tpl`:
 
 1. **Hero**: selo grande inline + nome do projeto + tagline (1 frase derivada de `soul.md` ou placeholder).
 2. **Sumário**: cards linkando para todas as páginas do time presentes em `_solucao_documentos/`. Cada card tem ícone, título e 1 linha descritiva. Ordem: arquitetura, modulos, topologia, metricas, timeline, glossario, deck, features (link agregado), depois index é a porta).
@@ -207,7 +207,7 @@ Use o chassis `viewer.html` normal e marque `<meta name="solucao-placeholder" co
 
 ### 9. Smoke test antes do resumo (rede de segurança)
 
-Antes de declarar sucesso, o Publisher faz um teste real de carregamento das páginas. Implementação mínima recomendada (Python stdlib, multi-engine):
+Antes de declarar sucesso, o Editor faz um teste real de carregamento das páginas. Implementação mínima recomendada (Python stdlib, multi-engine):
 
 ```python
 # 1. Subir http.server em porta efêmera apontando para _solucao_documentos/
@@ -304,7 +304,7 @@ Apenas escreve em `_solucao_documentos/`. Auto-discovery só **lê** HTMLs em ou
 > - Smoke test: [verde/FALHOU: [lista de falhas]]
 >
 > Como abrir:
-> - **Duplo clique funciona** (Windows: `start _solucao_documentos/index.html`, macOS: `open ...`, Linux: `xdg-open ...`). Como o Publisher embedou dados em `assets/js/data.js` e baixou vendor offline, o mini-site abre via `file://` sem CORS.
+> - **Duplo clique funciona** (Windows: `start _solucao_documentos/index.html`, macOS: `open ...`, Linux: `xdg-open ...`). Como o Editor embedou dados em `assets/js/data.js` e baixou vendor offline, o mini-site abre via `file://` sem CORS.
 > - **Para hot-reload** durante edição: `python -m http.server 8080` na pasta `_solucao_documentos/` e acesse `http://localhost:8080/`.
 >
 > Próximo agente sugerido: [contextual conforme tabela acima]

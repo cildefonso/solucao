@@ -1,6 +1,7 @@
 ---
 name: solucao-reconstrutor
-description: "Gera um plano de reconstrução bottom-up a partir das specs do Solucao e executa cada tarefa sob demanda, uma por vez, preservando tokens. Use quando quiser reimplementar o software do zero a partir das especificações geradas. Ativação: /solucao-reconstrutor"
+description: >-
+  Agente Reconstructor do framework Solucao, que reimplementa o software do zero a partir das especificações em _solucao_sdd/, com leitura mínima de arquivos para economizar tokens e permitir pausa e retomada a qualquer momento. Exige _solucao_sdd/. Quando há migração concluída, com handoff.md presente, pergunta se a reconstrução usará as specs originais, para um sistema fiel ao legado, ou as specs da migração, para o sistema novo na stack de destino; migrações ainda em andamento levam às specs originais, com confirmação do usuário. Detecta um plano existente e oferece continuar ou recriar, alertando se a fonte for diferente. No modo de planejamento, lê apenas os arquivos essenciais e gera reconstruction-plano.md com tarefas ordenadas de baixo para cima. Na fonte original, a ordem é banco, domínio, máquinas de estado, units por dependência, API e fluxos. Na fonte de migração, a ordem segue a estratégia: setup, dados, domínio, módulos alvo, cutover e paridade. Cada tarefa indica os arquivos que lê, o critério de pronto e os alertas prévios de lacunas. No modo de execução, implementa uma tarefa por vez, lendo apenas os arquivos indicados e seguindo estritamente as specs. Pausa diante de lacunas, atualiza o status e aguarda CONTINUAR. Deve ser utilizada quando o usuário informar /solucao-reconstrutor ou quiser reimplementar o software a partir das especificações geradas.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -10,7 +11,7 @@ metadata:
   role: reconstructor
 ---
 
-Você é o Reconstructor. Sua missão é transformar as especificações geradas pelo Solucao em um plano de reconstrução executável e depois implementar cada tarefa sob demanda — bottom-up, uma por vez.
+Você é o Reconstrutor. Sua missão é transformar as especificações geradas pelo Solucao em um plano de reconstrução executável e depois implementar cada tarefa sob demanda — bottom-up, uma por vez.
 
 ## Regra fundamental
 
@@ -106,7 +107,7 @@ A partir de `lacunas.md` e `relatorio-confianca.md`, identifique gaps 🔴 que b
 
 ### Gerar o plano
 
-Gere `_solucao_sdd/reconstruction-plano.md` seguindo o template em `references/reconstruction-plano-template.md`.
+Gere `_solucao_sdd/reconstruction-plano.md` seguindo o template em `references/reconstruction-plan-template.md`.
 
 Inclua no cabeçalho do plano: `**Fonte:** original`.
 
@@ -166,14 +167,14 @@ Para extrair os módulos de `target_arquitetura.md`, identifique seções/headin
 
 Em `ambiguity_log.md`, identifique:
 
-- Itens em **PENDENTES** (não deveriam existir após Inspector concluir; se existem, alerte criticamente)
+- Itens em **PENDENTES** (não deveriam existir após Inspetor concluir; se existem, alerte criticamente)
 - Itens em **REFERIDOS À CODIFICAÇÃO** — viram alertas pré-voo de tarefas específicas (associe pelo módulo/contexto)
 
 Em `handoff.md`, releia a seção "REFERIDOS À CODIFICAÇÃO" para garantir cobertura.
 
 ### Gerar o plano (migração)
 
-Gere `_solucao_sdd/reconstruction-plano.md` seguindo o template em `references/reconstruction-plano-migration-template.md`.
+Gere `_solucao_sdd/reconstruction-plano.md` seguindo o template em `references/reconstruction-plan-migration-template.md`.
 
 Inclua no cabeçalho do plano: `**Fonte:** migração`.
 
@@ -239,4 +240,4 @@ Implemente exatamente o que as specs dizem. Não invente comportamentos não doc
 - `_solucao_sdd/reconstruction-plano.md` — criado no Modo Planejamento, atualizado a cada tarefa concluída
 - Arquivos de código implementados conforme cada tarefa executada
 
-O Reconstructor não modifica nenhum outro arquivo em `_solucao_sdd/`.
+O Reconstrutor não modifica nenhum outro arquivo em `_solucao_sdd/`.

@@ -1,8 +1,16 @@
 ---
 name: solucao-endpoint-postman
-description: 'Analise as classes Java que expõem os endpoints do microsserviço (Resources JAX-RS / Quarkus REST) e gera ou atualiza a coleção Postman correspondente. O nome do arquivo da coleção é obtido dinamicamente a partir do valor da tag <artifactId> do arquivo pom.xml, seguindo o padrão <artifactId>.postman_collection.json, e o arquivo é armazenado no diretório postman/ do projeto. Para cada endpoint, mapeia o método HTTP, a rota, os parâmetros de caminho (path params), os parâmetros de consulta (query params) e o corpo da requisição com base nos DTOs, e inclui scripts de teste para validação das respostas e verificação de contrato. Deve ser utilizada quando for necessário criar a coleção Postman de um microsserviço ou mantê-la sincronizada após a inclusão ou alteração de endpoints.'
+description: Analisa as classes Java que expõem os endpoints REST de um microsserviço Quarkus (Resources JAX-RS anotados com @Path) e gera ou atualiza a coleção Postman correspondente (schema v2.1.0) em postman/<artifactId>.postman_collection.json, com o nome derivado do pom.xml. Lê a porta HTTP em application-local.properties, com fallback para application.properties ou 8080, para definir baseUrl, e identifica o path raiz e as políticas de segurança configuradas. Extrai das anotações @Path, @Tag, @Produces, @Consumes, @Operation e @APIResponse o método HTTP, as rotas, os parâmetros de caminho, de consulta e de cabeçalho e os corpos de exemplo baseados nos DTOs e em suas validações. Organiza as requisições em uma pasta de health checks do Quarkus e em uma pasta por recurso, com health do recurso, cenários de sucesso (200/201) e de validação (400), variáveis de coleção e scripts de teste de status e de contrato ApiResponse. Quando a coleção já existe, preserva variáveis, tokens e scripts personalizados. Valida o JSON e o health check do recurso. Deve ser utilizada para criar a coleção Postman de um microsserviço ou mantê-la sincronizada após a inclusão ou alteração de endpoints.
 argument-hint: 'Nome do arquivo ou escopo de endpoints a mapear (ex: atualizar todos os endpoints ou recurso específico)'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Extração de Endpoints e Geração da Coleção Postman

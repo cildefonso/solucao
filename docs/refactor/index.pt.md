@@ -6,7 +6,8 @@ O Team **Code Quality Agents** melhora a estrutura interna de um sistema legado 
 
 Regra fundadora: **propor uma transformação e aplicá-la são atos separados, e nada toca o legado sem prova de preservação de comportamento.**
 
-Team opcional, marcado por padrão no instalador.
+!!! warning "Em desenvolvimento"
+    Este Team ainda **não está disponível no instalador**: os comandos abaixo (`/solucao-refactor`, `/solucao-restructure` e demais) ainda não existem. Esta página descreve o desenho planejado.
 
 ---
 

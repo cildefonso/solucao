@@ -49,7 +49,7 @@ After the user confirms a multi-select question, the CLI must not print every se
 The agents menu lists teams, not individual agents. The user picks at the team level; the installer expands each selected team into its agents:
 
 1. `Solucao Agents Core` (rendered in gray as a separator, always installed)
-2. `Migration Agents`
+2. `Agentes de Migração`
 3. `Code Forward Agents`
 4. `Pricing and Size Agents`
 5. `Corporate Stack`

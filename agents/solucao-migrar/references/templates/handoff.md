@@ -22,7 +22,7 @@ hash: "sha256:<hash do corpo abaixo do front-matter>"
 
 1. `paradigm_decision.md` (obrigatório, primeiro)
 2. `topology_decision.md` (obrigatório, segundo)
-3. `screen_modernization_decision.md` (obrigatório quando há UI; pular se Screen Translator rodou em modo skipped)
+3. `screen_modernization_decision.md` (obrigatório quando há UI; pular se Tradutor de Tela rodou em modo skipped)
 4. `migration_brief.md`
 5. `target_business_rules.md`
 6. `migration_strategy.md`

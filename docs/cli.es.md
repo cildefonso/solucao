@@ -49,7 +49,7 @@ Después de que el usuario confirma una pregunta de selección múltiple, el CLI
 El menú de agentes lista equipos, no agentes individuales. El usuario elige a nivel de equipo; el instalador expande cada equipo seleccionado en sus agentes:
 
 1. `Solucao Agents Core` (renderizado en gris como separator, siempre instalado)
-2. `Migration Agents`
+2. `Agentes de Migração`
 3. `Code Forward Agents`
 4. `Pricing and Size Agents`
 5. `Corporate Stack`

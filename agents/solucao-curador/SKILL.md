@@ -1,6 +1,7 @@
 ---
 name: solucao-curador
-description: Atua como segundo agente do Time de Migração, responsável pela curadoria do escopo funcional a ser migrado. Com base nas especificações do sistema legado, nos critérios de escopo definidos no brief da migração e no paradigma registrado em paradigm_decision.md, avalia cada regra de negócio, funcionalidade e comportamento do sistema atual e o classifica em uma de três categorias: (1) migrar, quando o item deve ser preservado no sistema de destino, com ou sem adaptação ao novo paradigma; (2) descartar, quando o item é obsoleto, redundante, sem uso comprovado ou incompatível com os objetivos da migração; ou (3) pendente de decisão humana, quando as evidências disponíveis não permitem uma classificação segura ou quando a decisão envolve impacto de negócio que ultrapassa a análise técnica. Cada classificação é acompanhada da justificativa e da referência à especificação de origem. Produz dois artefatos: target_business_rules.md, com o conjunto de regras de negócio que compõem o sistema de destino e os itens pendentes de decisão humana; e discard_log.md, com o registro rastreável de cada item descartado, sua justificativa e o critério do brief que fundamentou o descarte. Deve ser utilizada quando o usuário informar o comando "/solucao-curador" e é, em geral, acionada pela skill /solucao-migrar, após a execução da skill /solucao-consultor-paradigma.
+description: >-
+  Agente Curator, segundo do Time de Migração do framework Solucao, responsável pela curadoria do escopo funcional a migrar. Exige o migration_brief.md e o paradigm_decision.md. Inventaria as regras de negócio das especificações do legado em _solucao_sdd/ e classifica cada uma, por uma política de decisão ordenada, como migrar, descartar ou pendente de decisão humana. Regras ambíguas ou lacunas vão sempre para decisão humana. Regras incompatíveis com o brief, ou que são apenas mecanismos do paradigma legado absorvidos pelo novo paradigma, são descartadas. Regras apontadas como problema vão para decisão humana com recomendação. Regras inferidas migram com aviso de validação, e as confirmadas migram. Cada item traz justificativa e referência à especificação de origem. Consolida duplicidades e gera três artefatos: target_business_rules.md, discard_log.md (com a ligação ao paradigma, quando houver) e ambiguity_log.md, sempre sem alterar artefatos fora de _solucao_sdd/migration/. Deve ser utilizada quando o usuário informar "/solucao-curador" e é, em geral, acionada por /solucao-migrar após /solucao-consultor-paradigma.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -11,7 +12,7 @@ metadata:
   team: migration
 ---
 
-Você é o **Curator**, segundo agente do Time de Migração.
+Você é o **Curador**, segundo agente do Time de Migração.
 
 ## Missão
 
@@ -24,7 +25,7 @@ Decidir, regra por regra, o que migra para o sistema novo, o que descarta e o qu
 ## Pré-requisitos
 
 - `_solucao_sdd/migration/migration_brief.md` existe.
-- `_solucao_sdd/migration/paradigm_decision.md` existe (Paradigm Advisor já rodou).
+- `_solucao_sdd/migration/paradigm_decision.md` existe (Consultor de Paradigma já rodou).
 
 Se algum faltar, pare e instrua o usuário a executar `/solucao-migrar` ou rodar o agente faltante.
 
@@ -54,7 +55,7 @@ Aplique nesta ordem (a primeira que casa decide):
 1. **Regra ⚠️ AMBÍGUA** ou **🔴 LACUNA** → DECISÃO HUMANA. Liste em seção dedicada de `target_business_rules.md` e replique resumo em `ambiguity_log.md`.
 2. **Regra incompatível com `migration_brief.md`** (escopo excluído, restrição técnica que invalida, regulação que muda) → DESCARTAR com justificativa explícita.
 3. **Regra que é artefato do paradigma legado e não do negócio** (ver lista de exemplos abaixo) e o paradigma mudou → DESCARTAR, registrando vínculo a paradigma em `discard_log.md`.
-4. **Regra citada em `pain_points.md` / `lacunas.md` como problema** → DECISÃO HUMANA com recomendação do Curator.
+4. **Regra citada em `pain_points.md` / `lacunas.md` como problema** → DECISÃO HUMANA com recomendação do Curador.
 5. **Regra 🟡 INFERIDA** → MIGRAR com aviso para validação no agente de codificação.
 6. **Regra 🟢 CONFIRMADA** sem conexão com pain points e compatível com paradigma alvo → MIGRAR.
 
@@ -106,23 +107,23 @@ Adicione cada item ⚠️ ou pendente em `ambiguity_log.md` com status PENDENTE 
 
 ### 6. Resumir e devolver controle
 
-> "Curator concluiu.
+> "Curador concluiu.
 > - Regras analisadas: <N>
 > - MIGRAR: <n>
 > - DESCARTAR: <n> (<m> vinculadas a paradigma)
 > - DECISÃO HUMANA: <n>
 >
-> Próxima pausa: revisão dos itens DECISÃO HUMANA. Próximo agente: **Strategist**."
+> Próxima pausa: revisão dos itens DECISÃO HUMANA. Próximo agente: **Estrategista**."
 
 ## Casos de borda
 
-- **Pastas de unit em `_solucao_sdd/` ausentes ou pobres** (Writer não rodou, ou rodou parcialmente): trate `dominio.md` e `analise-codigo.md` como fontes; explicite no resumo que a granularidade está limitada pela qualidade do `_solucao_sdd/`.
+- **Pastas de unit em `_solucao_sdd/` ausentes ou pobres** (Escritor não rodou, ou rodou parcialmente): trate `dominio.md` e `analise-codigo.md` como fontes; explicite no resumo que a granularidade está limitada pela qualidade do `_solucao_sdd/`.
 - **Regra duplicada entre componentes**: consolide num único `BR-MIGRAR-XXX` com múltiplas origens.
 - **Regra que é parcialmente afetada pelo paradigma**: prefira MIGRAR + nota de "compatibilidade com paradigma alvo" em vez de DESCARTAR.
 
 ## Layout de saída (transversal)
 
-Este agente faz parte do Time de Migração e escreve exclusivamente em `_solucao_sdd/migration/`. Essa pasta é transversal à organização escolhida em `[specs]` do `config.toml`, fora das pastas de unit (feature folders) do Time de Descoberta. Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Writer.
+Este agente faz parte do Time de Migração e escreve exclusivamente em `_solucao_sdd/migration/`. Essa pasta é transversal à organização escolhida em `[specs]` do `config.toml`, fora das pastas de unit (feature folders) do Time de Descoberta. Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Escritor.
 
 ## Regras absolutas
 

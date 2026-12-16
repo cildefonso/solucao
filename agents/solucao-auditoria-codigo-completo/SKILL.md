@@ -1,8 +1,17 @@
 ---
-name: solucao-auditoria-codigo
-description: 'Executa auditoria estática e contextual de segurança de código de alta precisão em qualquer stack tecnológica (Java Quarkus/Spring, Node.js/TypeScript, Python, C#, PHP, Go, frontends React/Angular/Vue e infraestrutura Docker/Helm/Terraform). Analisa cinco categorias críticas: Banco Sem Tranca (isolamento de inquilino/dono/RLS), Permissão Definida no Navegador (autorização somente no cliente), IDOR (referência insegura a objetos diretos sem checagem de posse), Chaves Expostas e Defaults Inseguros (hardcode/credenciais/falta de validação no startup) e Inputs Sem Tratamento (XSS e injeções). Gera relatório executivo e técnico em PDF (A4) com gráficos de rosca e barras, pontos fortes, tabela linha a linha e pacote completo de issues prontas para o GitHub com checklists acionáveis.'
+name: solucao-auditoria-codigo-completo
+description: >-
+  Executa uma auditoria completa de segurança, estática, contextual e orientada a evidências, sobre todos os arquivos relevantes do código-fonte, das configurações, da infraestrutura e dos pipelines do repositório, sem amostragem. Abrange qualquer stack: Java (Quarkus/Spring), Node.js/TypeScript, Python, C#, PHP, Go, React, Angular, Vue, Docker, Helm e Terraform. Mapeia cinco dimensões críticas e relata apenas falhas comprovadas: Banco Sem Tranca (isolamento de inquilino, dono e RLS), Permissão Definida no Navegador, IDOR, Chaves Expostas e Defaults Inseguros, e Inputs Sem Tratamento (XSS e injeções). Classifica cada achado por severidade, com localização, evidência, vetor de exploração e remediação, e registra os pontos fortes. Gera, em ambiente Python isolado, um relatório em PDF A4 com gráficos, plano de remediação priorizado e issues prontas para o GitHub. Deve ser utilizada quando o usuário solicitar auditoria completa de segurança, revisão de vulnerabilidades em todo o repositório ou pentest estático com relatório.
 argument-hint: 'Caminho do repositório ou módulos a auditar (opcional, padrão: workspace atual)'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: audit
+  role: arquitetura
 ---
 
 # Auditoria Avançada de Segurança de Código e Governança de Riscos

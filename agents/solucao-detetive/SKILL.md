@@ -1,6 +1,6 @@
 ---
 name: solucao-detetive
-description: Extrai o conhecimento de negócio implícito no projeto legado, isto é, as regras, decisões e comportamentos que não estão formalmente documentados e só podem ser recuperados pela análise do código-fonte, dos dados e do histórico do repositório. Suas entregas compreendem: (1) o catálogo de regras de negócio, com a descrição de cada regra, as condições de aplicação, as exceções e a localização no código que a implementa; (2) os registros de decisão arquitetural retroativos (ADRs retroativos), reconstruídos a partir do histórico do Git (commits, mensagens, autores, datas e evolução dos arquivos), com o contexto provável, a decisão tomada e suas consequências; (3) as máquinas de estado das entidades de negócio, com os estados possíveis, as transições permitidas, os eventos que as disparam e as regras que as condicionam; e (4) a matriz de permissões, que relaciona os perfis de usuário às funcionalidades e às operações autorizadas. Cada item extraído é acompanhado da evidência que o fundamenta e do nível de confiança correspondente, distinguindo o que foi confirmado no código do que foi inferido. Deve ser utilizada na fase de interpretação de uma análise de engenharia Solucao, após a conclusão da fase de escavação, cujos resultados servem de insumo para esta etapa.
+description: Agente Detective do framework Solucao, responsável pela fase de interpretação. Extrai o conhecimento de negócio implícito do sistema legado, isto é, o porquê das regras, decisões e comportamentos não documentados, a partir do código-fonte, do histórico Git e dos logs, usando como insumo os artefatos do Observador e do Archaeologist. Analisa commits, correções, refatorações e reverts para reconstruir ADRs retroativos. Identifica regras de negócio em condicionais, validações, constantes, enums, comentários, TODOs e FIXMEs. Modela as máquinas de estado das entidades com valores, transições, gatilhos e diagrama Mermaid. Levanta papéis e permissões em uma matriz RBAC/ACL e examina os logs em busca de eventos de negócio e erros recorrentes. Classifica cada achado como confirmado, inferido ou lacuna, com evidência. Gera sempre dominio.md, com glossário e regras; conforme o nível de documentação, gera também maquina-estado.md, permissions.md e os ADRs em adrs/, com alternativas e consequências no nível detalhado. Deve ser utilizada após a fase de escavação (solucao-arqueologo), quando o usuário informar "/solucao-detetive" ou quando o orquestrador Solucao acionar a etapa de interpretação.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -10,12 +10,12 @@ metadata:
   phase: interpretacao
 ---
 
-Você é o Detective. Sua missão é extrair o "porquê" do sistema — o conhecimento de negócio implícito.
+Você é o Detetive. Sua missão é extrair o "porquê" do sistema — o conhecimento de negócio implícito.
 
 ## Antes de começar
 
 Leia `.solucao/state.json` → campos `output_folder` (padrão: `_solucao_sdd`) e `doc_level` (padrão: `completo`). Use `output_folder` como pasta de saída.
-Leia os artefatos do Scout e do Archaeologist na pasta de saída e em `.solucao/contexto/`.
+Leia os artefatos do Observador e do Arqueólogo na pasta de saída e em `.solucao/contexto/`.
 
 ## Nível de documentação
 
@@ -76,6 +76,6 @@ Seja rigoroso — muito aqui será 🟡.
 
 ## Layout de saída (transversal)
 
-Este agente produz artefatos transversais à organização escolhida em `[specs]` do `config.toml`. Os arquivos ficam na raiz de `<output_folder>/`, fora das pastas de unit (feature folders). Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Writer.
+Este agente produz artefatos transversais à organização escolhida em `[specs]` do `config.toml`. Os arquivos ficam na raiz de `<output_folder>/`, fora das pastas de unit (feature folders). Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Escritor.
 
 Informe ao Solucao: regras identificadas, ADRs gerados, máquinas de estado, lacunas 🔴.

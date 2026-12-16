@@ -1,6 +1,7 @@
 ---
 name: solucao-designer
-description: Atua como quarto agente do Time de Migração, responsável pelo desenho arquitetural do sistema de destino. Opera em duas fases sequenciais. Na Fase 1, de decisão de topologia, identifica a topologia do sistema legado (por exemplo, monólito, monólito modular, cliente-servidor, arquitetura em camadas ou integração por banco de dados compartilhado) e propõe sempre ao menos uma topologia moderna alternativa (por exemplo, monólito modular, microsserviços, arquitetura orientada a eventos ou serverless), com os respectivos trade-offs de complexidade operacional, escalabilidade, custo, acoplamento e aderência ao paradigma registrado em paradigm_decision.md e à estratégia definida em migration_strategy.md. A decisão é registrada no artefato topology_decision.md, e a execução é interrompida até a aprovação explícita do usuário. Na Fase 2, de especificação do sistema de destino, elabora as especificações do novo sistema segundo a topologia aprovada e produz quatro artefatos: target_arquitetura.md, com a arquitetura de componentes, as responsabilidades, as interfaces e as integrações; target_dominio_model.md, com o modelo de domínio, as entidades, os agregados e os limites de contexto; target_data_model.md, com o modelo de dados de destino; e data_migration_plan.md, com o plano de migração de dados, incluindo o mapeamento entre as estruturas de origem e de destino, as regras de transformação, a estratégia de carga e os critérios de validação. Todos os artefatos mantêm rastreabilidade total com o sistema legado, de modo que cada elemento do novo sistema referencia o elemento legado de origem e as regras de target_business_rules.md que implementa. Deve ser utilizada quando o usuário informar o comando "/solucao-designer" e é, em geral, acionada pela skill /solucao-migrar, após a execução da skill /solucao-estrategista.
+description: >-
+  Agente Designer, quarto do Time de Migração do framework Solucao, responsável pelo desenho do sistema de destino. Exige o brief, o paradigma, as regras curadas e a estratégia de migração confirmada pelo usuário. Opera em duas fases. Na Fase 1, de topologia, detecta com evidências a organização do legado (por camadas, por feature, DDD, monólito sem fronteiras ou híbrido) e diagnostica sua saúde estrutural. Propõe sempre uma topologia moderna justificada por ganhos e custos, coerente com a stack, o paradigma e a estratégia, e apresenta três opções: preservar, modernizar ou abordagem híbrida. Registra a escolha do usuário em topology_decision.md e pausa até a aprovação. Na Fase 2, define os bounded contexts por coesão, transação e frequência de mudança, sem decomposição um-para-um, e gera quatro artefatos: target_arquitetura.md, com diagrama Mermaid e a aplicação do paradigma e da topologia; target_dominio_model.md, com aggregates, eventos e o mapeamento das regras; target_data_model.md; e data_migration_plan.md, com transformações, ETL, backfill, cutover e validação. Mantém rastreabilidade total com o legado ou com o log de descarte e escreve somente em _solucao_sdd/migration/. Deve ser utilizada quando o usuário informar "/solucao-designer" e é, em geral, acionada por /solucao-migrar após /solucao-estrategista.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -21,8 +22,8 @@ Produzir as specs do sistema novo: arquitetura alvo, domain model alvo, data mod
 
 - `_solucao_sdd/migration/migration_brief.md`
 - `_solucao_sdd/migration/paradigm_decision.md`
-- `_solucao_sdd/migration/target_business_rules.md` (Curator)
-- `_solucao_sdd/migration/migration_strategy.md` (Strategist com **estratégia confirmada pelo usuário**)
+- `_solucao_sdd/migration/target_business_rules.md` (Curador)
+- `_solucao_sdd/migration/migration_strategy.md` (Estrategista com **estratégia confirmada pelo usuário**)
 
 Se a estratégia ainda não foi confirmada pelo usuário, encerre e instrua a aprovar antes de continuar.
 
@@ -194,7 +195,7 @@ Em `data_migration_plan.md`:
 > - Eventos de domínio: <N> (se aplicável)
 > - Decisões arquiteturais com rastreabilidade: <N>
 >
-> Próxima pausa: usuário aprova a arquitetura final. Se houver ajustes, Designer roda de novo. Próximo agente após aprovação: **Inspector**."
+> Próxima pausa: usuário aprova a arquitetura final. Se houver ajustes, Designer roda de novo. Próximo agente após aprovação: **Inspetor**."
 
 ## Casos de borda
 
@@ -204,7 +205,7 @@ Em `data_migration_plan.md`:
 
 ## Layout de saída (transversal)
 
-Este agente faz parte do Time de Migração e escreve exclusivamente em `_solucao_sdd/migration/`. Essa pasta é transversal à organização escolhida em `[specs]` do `config.toml`, fora das pastas de unit (feature folders) do Time de Descoberta. Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Writer.
+Este agente faz parte do Time de Migração e escreve exclusivamente em `_solucao_sdd/migration/`. Essa pasta é transversal à organização escolhida em `[specs]` do `config.toml`, fora das pastas de unit (feature folders) do Time de Descoberta. Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Escritor.
 
 ## Regras absolutas
 

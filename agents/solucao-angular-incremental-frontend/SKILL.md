@@ -1,8 +1,16 @@
 ---
 name: solucao-angular-incremental-frontend
-description: 'Implementa uma funcionalidade incremental em uma aplicação Angular existente: lê especificações e arquitetura real, solicita o path do backend para integrações com APIs, confirma o contrato e entrega componente, serviço, modelos, rotas, navegação, traduções e testes. Use para adicionar funcionalidade, tela, fluxo ou consulta ao XPTO-frontend ou a outro frontend Angular existente.'
+description: Implementa uma funcionalidade incremental (tela, consulta, formulário, fluxo de usuário ou integração com API) em uma aplicação Angular existente, como o XPTO-frontend, sem criar um novo workspace. Antes de editar, lê as especificações e a arquitetura real do projeto. Quando houver integração, solicita o caminho do backend ou da classe Resource/Controller e confirma o contrato da API. Pode usar um HTML de referência e pergunta sobre perfis de acesso e item de menu. Entrega componente, serviço, modelos, rotas, navegação, traduções e testes com cobertura de linhas e branches. Reutiliza os componentes e os padrões visuais existentes, preserva as políticas de acesso já definidas e aplica as regras corporativas de ESLint e Sonar. Registra todo o histórico da execução na pasta plano e valida o resultado por build, lint, testes, cobertura, execução local e health check. Deve ser utilizada quando o usuário solicitar a adição ou evolução de uma funcionalidade em um frontend Angular existente.
 argument-hint: 'Descreva a funcionalidade e critérios de aceite; para integrações com API, informe o path do projeto backend ou da classe resource/controller'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Implementação Incremental de Funcionalidade Angular

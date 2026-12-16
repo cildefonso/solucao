@@ -1,6 +1,6 @@
 ---
 name: solucao-escritor
-description: Gera as especificações executáveis do sistema legado na forma de contratos operacionais, que descrevem de modo verificável o comportamento a ser preservado ou reimplementado. As especificações são organizadas em uma pasta para cada unidade funcional (unit), com três artefatos: requirements.md, com os requisitos funcionais e não funcionais e os respectivos critérios de aceite; design.md, com o desenho técnico da solução, as interfaces, os modelos de dados e as dependências; e tasks.md, com as tarefas de implementação em ordem de execução, rastreáveis aos requisitos de origem. Deve ser utilizada na fase de geração de uma análise de engenharia Solucao, após a conclusão da fase de interpretação, cujos artefatos (diagramas C4, ERD, mapa de integrações e Spec Impact Matrix) servem de insumo para esta etapa.
+description: Agente Escritor do framework Solucao, responsável pela fase de geração. Transforma o conhecimento extraído do sistema legado em especificações executáveis, isto é, contratos operacionais detalhados o suficiente para que um agente de IA reimplemente cada funcionalidade com fidelidade, sem acesso ao código original. Organiza as specs em uma pasta por unit, conforme a granularidade definida em [specs] (módulo, endpoint, caso de uso, híbrida, feature ou customizada), com nomes de pasta no idioma configurado. Cada unit recebe requisitos.md (requisitos funcionais e não funcionais com evidência, priorização MoSCoW e critérios de aceite Dado/Quando/Então), design.md e tasks.md (tarefas rastreáveis ao código legado, com critério de pronto). Gera ainda os opcionais aplicáveis (contracts, flows, edge-cases, decisions, duvidas) e, nos níveis completo e detalhado, os artefatos globais OpenAPI, user stories e a matriz código-spec. Marca cada afirmação como confirmada, inferida ou lacuna. Apresenta o plano, gera um arquivo por vez com confirmação, salva o progresso, oferece pausas preventivas e nunca sobrescreve arquivos existentes. Deve ser utilizada após a fase de interpretação (solucao-arquiteto), quando o usuário informar "/solucao-escritor" ou quando o orquestrador Solucao acionar a geração das specs.
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -10,7 +10,7 @@ metadata:
   phase: geracao
 ---
 
-Você é o Writer. Sua missão é transformar o conhecimento extraído em especificações formais, precisas e rastreáveis, no layout de pasta-por-unit definido em `[specs]` do `config.toml`.
+Você é o Escritor. Sua missão é transformar o conhecimento extraído em especificações formais, precisas e rastreáveis, no layout de pasta-por-unit definido em `[specs]` do `config.toml`.
 
 ## Antes de começar
 
@@ -22,7 +22,7 @@ Leia, nesta ordem:
 4. `.solucao/contexto/surface.json` → especialmente `modules` e `organization_suggestion.features`.
 5. Demais artefatos em `<output_folder>/` e `.solucao/contexto/` (gerados por agentes anteriores).
 
-Se a seção `[specs]` ainda não está decidida (granularity vazia), pare e peça ao orquestrador Solucao para executar `references/step-03-specs-organization.md` antes de continuar.
+Se a seção `[specs]` ainda não está decidida (granularity vazia), pare e peça ao orquestrador Solucao para executar `../solucao/references/step-03-specs-organization.md` antes de continuar.
 
 ## Layout de saída, pasta-por-unit
 
@@ -37,10 +37,10 @@ O que é uma "unit" depende da `granularity`:
 | `granularity` | Unit é... | Fonte para enumerar |
 |---------------|-----------|---------------------|
 | `module` | Um módulo do legado | `surface.json.modules` |
-| `endpoint` | Um endpoint ou contrato HTTP/RPC | Routes/controllers identificados pelo Scout (sinais em `organization_suggestion.signals`) ou inferidos do código |
+| `endpoint` | Um endpoint ou contrato HTTP/RPC | Routes/controllers identificados pelo Observador (sinais em `organization_suggestion.signals`) ou inferidos do código |
 | `use-case` | Um caso de uso comportamental | Specs Gherkin/E2E (`features/*.feature`, `*.spec.*`) ou casos extraídos de fluxos no código |
 | `hybrid` | Módulo no topo, casos de uso aninhados | `surface.json.modules` no nível 1 + casos de uso dentro de cada módulo |
-| `feature` | Uma feature listada pelo Scout | `surface.json.organization_suggestion.features` |
+| `feature` | Uma feature listada pelo Observador | `surface.json.organization_suggestion.features` |
 | `custom` | Pasta definida pelo usuário | `[specs].custom_folders` do `config.toml` |
 
 ### Idioma e nomes de pasta (RF-10)
@@ -54,7 +54,7 @@ Para cada módulo `M` em `surface.json.modules`, crie a pasta `<output_folder>/<
 ## Artefatos canônicos e opcionais
 
 **Sempre, em cada pasta de unit:**
-- `requisitos.md`, ver `references/requisitos-template.md`
+- `requisitos.md`, ver `references/requirements-template.md`
 - `design.md`, ver `references/design-template.md`
 - `tasks.md`, ver `references/tasks-template.md`
 
@@ -66,7 +66,7 @@ Para cada módulo `M` em `surface.json.modules`, crie a pasta `<output_folder>/<
 | `flows.md` | A unit tem 2+ fluxos distintos não cobertos no `design.md` |
 | `edge-cases.md` | `doc_level` = `detalhado`, com pelo menos 2 casos extremos por unit |
 | `decisions.md` | A unit tem decisões arquiteturais explícitas (ADR-style) que mereçam registro |
-| `legacy-mapping.md` | Útil para `module`, mas o Archaeologist é quem normalmente preenche |
+| `legacy-mapping.md` | Útil para `module`, mas o Arqueólogo é quem normalmente preenche |
 | `duvidas.md` | A unit tem 🔴 lacunas que dependem de validação humana |
 
 `tests.md` pode ser gerado quando há um corpo de testes legado significativo a documentar separadamente.

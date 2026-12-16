@@ -99,12 +99,12 @@ plugins:
             Strategies: Estratégias
             Brief schema: Schema do brief
             Contributing: Contribuindo
-            Code New Project Agents: Code New Project Agents
+            Code New Project Agents: Agentes de Novo Projeto
             The greenfield agents: Os agentes do greenfield
-            Code Forward Agents: Code Forward Agents
+            Code Forward Agents: Agentes de Evolução de Código
             The Forward agents: Os agentes do Forward
             Migration Agents: Agentes de Migração
-            Pricing and Size Agents: Pricing and Size Agents
+            Pricing and Size Agents: Agentes de Precificação e Dimensionamento
             Translators N8N->Specs->Python: Tradutores N8N->Specs->Python
             Documentation Team: Time de Documentação
             The 4 visual agents: Os 4 agentes visuais

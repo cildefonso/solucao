@@ -1,6 +1,6 @@
 # Schema — .solucao/contexto/modules.json
 
-Arquivo gerado pelo Arqueólogo. Usado pelo Detetive, Arquiteto e Redator.
+Arquivo gerado pelo Arqueólogo. Usado pelo Detetive, Arquiteto e Escritor.
 
 ## Estrutura completa
 

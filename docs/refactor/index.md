@@ -6,7 +6,8 @@ It is a different axis from the other Teams: Code Forward creates new code, Bug 
 
 The founding rule: **proposing a transformation and applying it are separate acts, and nothing touches the legacy without proof of behavior preservation.**
 
-Optional Team, pre-checked in the installer.
+!!! warning "In development"
+    This Team is **not available in the installer yet**: the commands below (`/solucao-refactor`, `/solucao-restructure` and the others) do not exist yet. This page describes the planned design.
 
 ---
 

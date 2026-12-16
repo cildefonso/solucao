@@ -49,7 +49,7 @@ Após o usuário confirmar uma pergunta de múltipla escolha, o CLI não deve im
 O menu de agentes lista times, não agentes individuais. O usuário escolhe na granularidade de time; o instalador expande cada time selecionado nos seus agentes:
 
 1. `Solucao Agents Core` (renderizado em cinza como separator, sempre instalado)
-2. `Migration Agents`
+2. `Agentes de Migração`
 3. `Code Forward Agents`
 4. `Pricing and Size Agents`
 5. `Corporate Stack`

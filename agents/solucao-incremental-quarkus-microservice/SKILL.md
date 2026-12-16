@@ -1,14 +1,23 @@
 ---
 name: solucao-incremental-quarkus-microservice
-description: Implementa novas funcionalidades, de forma incremental, em um microsserviço Java Quarkus corporativo existente, criado previamente pela skill solucao-microservice-quarkus. A execução compreende as seguintes etapas: (1) análise do projeto atual, com a identificação automática da estrutura de diretórios, dos pacotes, das convenções de nomenclatura e dos padrões já adotados, que passam a ser seguidos pela nova implementação; (2) levantamento dos requisitos da nova funcionalidade junto ao usuário, incluindo as regras de negócio, os dados envolvidos, as operações expostas e os critérios de aceite; (3) criação das classes na arquitetura em camadas do projeto: DTO, para os contratos de entrada e saída da API; Model, para as entidades de domínio e persistência; DAO, para o acesso a dados; Service, para as regras de negócio; e Resource, para a exposição dos endpoints REST, com ponto de substituição para testes (test seam), que permite isolar as dependências externas durante a execução dos testes; (4) implementação dos testes unitários e de integração, com cobertura de 100% do código criado; (5) atualização da coleção Postman do microsserviço com os novos endpoints; e (6) validação da entrega por meio do build do projeto, da execução completa dos testes e da reinicialização local da aplicação, com a verificação de sua disponibilidade. A implementação preserva o funcionamento das funcionalidades existentes, e qualquer falha nos testes já existentes interrompe a entrega até sua correção. Deve ser utilizada quando o usuário solicitar a inclusão de nova funcionalidade, endpoint ou regra de negócio em um microsserviço Quarkus criado pela skill solucao-microservice-quarkus; para a criação de um novo microsserviço, deve-se utilizar a própria skill solucao-microservice-quarkus.
+description: >-
+  Implementa novas funcionalidades, de forma incremental, em um microsserviço Java Quarkus corporativo existente, criado previamente pela skill solucao-microservice-quarkus. A execução compreende as seguintes etapas: (1) análise do projeto atual, com a identificação automática da estrutura de diretórios, dos pacotes, das convenções de nomenclatura e dos padrões já adotados, que passam a ser seguidos pela nova implementação; (2) levantamento dos requisitos da nova funcionalidade junto ao usuário, incluindo as regras de negócio, os dados envolvidos, as operações expostas e os critérios de aceite; (3) criação das classes na arquitetura em camadas do projeto: DTO, para os contratos de entrada e saída da API; Model, para as entidades de domínio e persistência; DAO, para o acesso a dados; Service, para as regras de negócio; e Resource, para a exposição dos endpoints REST, com ponto de substituição para testes (test seam), que permite isolar as dependências externas durante a execução dos testes; (4) implementação dos testes unitários e de integração, com cobertura de 100% do código criado; (5) atualização da coleção Postman do microsserviço com os novos endpoints; e (6) validação da entrega por meio do build do projeto, da execução completa dos testes e da reinicialização local da aplicação, com a verificação de sua disponibilidade. A implementação preserva o funcionamento das funcionalidades existentes, e qualquer falha nos testes já existentes interrompe a entrega até sua correção. Deve ser utilizada quando o usuário solicitar a inclusão de nova funcionalidade, endpoint ou regra de negócio em um microsserviço Quarkus criado pela skill solucao-microservice-quarkus; para a criação de um novo microsserviço, deve-se utilizar a própria skill solucao-microservice-quarkus.
 argument-hint: 'Descrição da nova funcionalidade (ex: consulta de benefícios, cadastro de proposta, cancelamento de contrato)'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 
 # Desenvolvimento Incremental de Novas Funcionalidades em Microsserviços Quarkus
 
-Esta skill guia e executa o desenvolvimento de **novas funcionalidades** de forma incremental em projetos de microsserviços Java com Quarkus criados a partir do padrão arquitetural de referência do **`solucao-quarkus-microservice`**.
+Esta skill guia e executa o desenvolvimento de **novas funcionalidades** de forma incremental em projetos de microsserviços Java com Quarkus criados a partir do padrão arquitetural de referência do **`solucao-microservice-quarkus`**.
 
 ## Logging obrigatório
 
@@ -18,7 +27,7 @@ Toda classe com método explicitamente declarado deve importar `utils.Constantes
 
 ## Quando Utilizar Esta Skill
 
-- Quando o projeto base já existe (criado ou alinhado com a skill `solucao-quarkus-microservice`).
+- Quando o projeto base já existe (criado ou alinhado com a skill `solucao-microservice-quarkus`).
 - Quando o usuário solicitar:
   - *"Criar nova funcionalidade no projeto"*
   - *"Adicionar novo endpoint / recurso REST"*

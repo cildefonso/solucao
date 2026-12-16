@@ -1,6 +1,15 @@
 ---
 name: solucao-multi-imagens-responsiva-web
-description: Converte uma sequência de imagens ou capturas de tela de interface em um protótipo navegável, entregue em um pacote ZIP com as páginas HTML, as folhas de estilo CSS, os scripts JavaScript e os assets correspondentes. A execução segue as seguintes etapas: (1) solicita ao usuário a quantidade de imagens que compõem o fluxo; (2) disponibiliza um campo de entrada para cada imagem, na ordem do fluxo de navegação; (3) para cada tela, confirma com o usuário qual elemento da interface (por exemplo, botão, link, item de menu ou envio de formulário) aciona a transição para a tela seguinte; e (4) gera o protótipo com as transições confirmadas. Entrega: a reprodução visual responsiva de cada tela, adaptada a diferentes tamanhos de tela; os componentes de interface funcionais, como campos, botões, menus e abas; a navegação entre as telas conforme o fluxo confirmado; a validação estrutural do código gerado, com a verificação da sintaxe, dos links entre as páginas e das referências aos assets; e uma revisão orientada a riscos, que aponta divergências em relação às imagens de origem, elementos não reproduzidos e pontos que exigem validação humana. Deve ser utilizada para a geração de protótipos navegáveis a partir de duas ou mais imagens de interface que representem um fluxo; quando houver apenas uma tela a ser reproduzida, deve-se utilizar a skill de conversão de imagem única.
+description: Converte uma sequência de imagens ou capturas de tela de interface (PNG, JPG, JPEG ou WEBP), na ordem do fluxo de navegação, em um protótipo web navegável e editável, entregue em um pacote ZIP. O pacote contém uma página HTML por tela (index.html para a primeira), CSS responsivo e JavaScript compartilhados, assets tratados, README e RISK-REVIEW.md. Por padrão, usa tecnologias sem frameworks e sem dependências externas. Antes de gerar qualquer arquivo, pergunta a quantidade de imagens e abre um campo para o caminho de cada uma, na ordem, além do diretório de destino. Identifica em cada tela o objeto que aciona a transição para a seguinte (botão, link, aba, menu ou card) e confirma com o usuário os casos ambíguos, se a tela seguinte é uma página nova ou um estado da mesma página e se há retorno. Apresenta o mapa de navegação para confirmação. Reproduz cada tela com HTML semântico, acessibilidade e breakpoints e implementa apenas os componentes interativos visíveis nas imagens, sem backend. Valida estrutura, links entre páginas, alcançabilidade, IDs, sintaxe e assets na pasta e no ZIP e faz uma revisão de risco com até três ciclos de correção. Deve ser utilizada para gerar protótipos navegáveis a partir de duas ou mais imagens que representem um fluxo; para uma única tela, deve-se usar solucao-imagem-responsiva-web.
+argument-hint: 'Quantidade de imagens, caminho completo de cada uma na ordem da navegação, objeto que abre a próxima tela e diretório de destino do ZIP (ex.: 2 imagens; /Users/<usuario>/telas/login.png, /Users/<usuario>/telas/painel.png; botão "Entrar"; /Users/<usuario>/entregas)'
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  role: arquitetura
+  team: web
 ---
 
 # Multi-Imagens to Responsiva Web ZIP

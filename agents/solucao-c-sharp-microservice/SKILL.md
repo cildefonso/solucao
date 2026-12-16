@@ -1,13 +1,21 @@
 ---
 name: solucao-c-sharp-microservice
-description: 'Cria dinamicamente um microsserviço C#/.NET seguindo a arquitetura corporativa em camadas derivada do XPTO-BACKEND. Coleta nome, target framework, namespace, porta, OAuth/OIDC, banco, SDK .NET e documentação; gera API ASP.NET Core, services, DAOs/repositories, entidades, DTOs, configuração, testes, scripts Windows e coleção Postman com segurança e validação.'
+description: Cria a estrutura inicial (scaffold) de um novo microsserviço C#/.NET segundo a arquitetura corporativa em camadas derivada do XPTO-BACKEND, adaptada da skill solucao-microservice-quarkus sem reaproveitar código ou configurações Java. Valida antes uma pasta de destino vazia. Coleta nome, target framework e SDK .NET, namespace, porta HTTP, issuer e audience OIDC, eventual fluxo OAuth client, banco de dados, recurso inicial, documentação, DDL e OpenAPI, sem solicitar ou registrar segredos. Gera uma API ASP.NET Core com controllers, services, DAOs ou repositories, entidades, DTOs, envelope ApiResponse, tratamento de exceções, health check, OpenAPI e autenticação JWT Bearer. Usa EF Core somente quando há acesso a banco e implementa apenas o que o contrato e a DDL sustentam. Inclui logging estruturado com ILogger, regras Sonar, testes xUnit com cobertura Coverlet, scripts start.ps1 e stop.ps1, coleção Postman, README e Dockerfile opcional. Deve ser utilizada quando o usuário solicitar a criação de um microsserviço C#/.NET no padrão corporativo XPTO-BACKEND.
 argument-hint: 'Nome do projeto, target framework .NET, namespace, porta HTTP, issuer/audience OIDC, banco/DDL, caminho do SDK .NET e documentação da funcionalidade'
 user-invocable: true
+license: MIT
+compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
+metadata:
+  author: cildefonso
+  version: "1.0.0"
+  framework: solucao
+  team: newproject
+  role: arquitetura
 ---
 
 # Scaffold Dinâmico de Microsserviço C#/.NET (Baseado em XPTO-BACKEND)
 
-Esta skill adapta a arquitetura, a coleta interativa e os requisitos de qualidade da skill `solucao-quarkus-microservice` para C#/.NET. Preserve os padrões de negócio e organização em camadas; substitua apenas o que depende de linguagem, framework, build, hospedagem, segurança e persistência. Não copie código, dependências, configurações ou comandos Quarkus/Java.
+Esta skill adapta a arquitetura, a coleta interativa e os requisitos de qualidade da skill `solucao-microservice-quarkus` para C#/.NET. Preserve os padrões de negócio e organização em camadas; substitua apenas o que depende de linguagem, framework, build, hospedagem, segurança e persistência. Não copie código, dependências, configurações ou comandos Quarkus/Java.
 
 Confira documentação oficial vigente do .NET, ASP.NET Core, Entity Framework Core e componentes de autenticação usados antes de fixar target framework e pacotes. Não presuma versões, providers de banco ou opções de hosting sem verificar compatibilidade e suporte. Esta skill é autossuficiente e não depende de scripts/templates externos.
 

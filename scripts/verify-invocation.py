@@ -29,6 +29,18 @@ def frontmatter(p):
     return m.group(1) if m else None
 
 
+def yaml_quebrado(fm):
+    """Valores sem aspas com ': ' ou aspa não fechada invalidam o YAML inteiro."""
+    ruins = []
+    for chave, v in re.findall(r"^([A-Za-z_-]+):[ \t]+(\S.*?)[ \t]*$", fm, re.M):
+        if v[0] in "'\"":
+            if len(v) < 2 or v[-1] != v[0]:
+                ruins.append(f"{chave} (aspa não fechada)")
+        elif v[0] not in "|>[{" and (": " in v or v.endswith(":") or " #" in v):
+            ruins.append(f"{chave} (use bloco '>-' ou aspas)")
+    return ruins
+
+
 def check(raiz):
     raiz = pathlib.Path(raiz)
     erros = []
@@ -41,6 +53,8 @@ def check(raiz):
         fm = frontmatter(sk)
         if fm is None:
             erros.append(f"{nome}: SKILL.md sem frontmatter"); continue
+        for ruim in yaml_quebrado(fm):
+            erros.append(f"{nome}: YAML inválido no frontmatter: {ruim}")
 
         claude_user = bool(re.search(r"^disable-model-invocation:\s*true\s*$", fm, re.M))
 

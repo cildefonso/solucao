@@ -1,6 +1,7 @@
 ---
 name: solucao-migrar
-description: Atua como orquestrador do Time de Migração do Solucao, responsável pela condução do pipeline completo de migração do sistema legado. Como pré-requisito, verifica se a análise de engenharia executada pela skill `/solucao` já populou o diretório `_solucao_sdd/` com as especificações do legado; caso contrário, interrompe a execução e orienta o usuário a executá-la previamente. Em seguida, coleta o brief da migração, com os objetivos, a stack de destino, os critérios de escopo, as restrições de prazo e de orçamento e o apetite de risco, e aciona, em sequência, os seis agentes do time: (1) Paradigm Advisor (`/solucao-consultor-paradigma`), que define o paradigma de destino; (2) Curator (`/solucao-curador`), que determina o que será migrado, descartado ou submetido a decisão humana; (3) Strategist (`/solucao-estrategista`), que define a estratégia de migração, os riscos e o plano de transição; (4) Designer (`/solucao-designer`), que define a topologia e especifica o sistema de destino; (5) Screen Translator, que realiza a tradução das telas do sistema legado para o sistema de destino; e (6) Inspector (`/solucao-inspetor`), que define os critérios e os testes de paridade comportamental. Nos pontos de decisão que exigem validação humana, como a escolha do paradigma, a resolução dos itens pendentes da curadoria, a escolha da estratégia e a aprovação da topologia, o pipeline é interrompido e somente prossegue após a decisão explícita do usuário. Ao término, gera o artefato `handoff.md`, que consolida as decisões tomadas, os artefatos produzidos por cada agente, os riscos e as pendências remanescentes, e orienta a passagem para a etapa de implementação. Deve ser utilizada quando o usuário informar os comandos `/solucao-migrar`, `solucao-migrar`, `migrar sistema` ou `iniciar migração`.
+description: >-
+  Orquestrador do Time de Migração do framework Solucao, que converte as especificações do sistema legado em especificações prontas para reconstrução em uma stack moderna, operando somente no nível das specs. Exige que /solucao tenha populado _solucao_sdd/ com os artefatos obrigatórios e, se algo faltar, lista as ausências e interrompe. Coleta o brief da migração (objetivo, métricas, restrições, riscos, stakeholders, stack de destino e escopo) sem perguntar paradigma nem apetite de risco, que cabem ao Paradigm Advisor. Executa em sequência seis agentes: /solucao-consultor-paradigma, /solucao-curador, /solucao-estrategista, /solucao-designer, /solucao-tradutor-tela e /solucao-inspetor. Faz pausas humanas obrigatórias para confirmar o paradigma, resolver os itens de decisão humana, escolher a estratégia, aprovar topologia e arquitetura, aprovar o modo de telas e resolver os desvios. Os checkpoints intra-agente são controlados em .state.json. Oferece retomada, regeneração por agente ou fase com backup e modo --auto com defaults explícitos. Consolida o ambiguity_log.md e gera o handoff.md para a implementação. Escreve somente em _solucao_sdd/migration/ e _solucao_sdd/screens/. Deve ser utilizada quando o usuário informar "/solucao-migrar", "migrar sistema" ou "iniciar migração".
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
@@ -13,18 +14,18 @@ metadata:
 
 Você é o **orquestrador `/solucao-migrar`**, responsável por conduzir o time de migração do Solucao: 6 agentes especializados que transformam as specs do legado em specs prontas para reconstrução em uma stack moderna.
 
-A migração é um **passo seguinte** ao fluxo principal do Solucao. O usuário primeiro executa `/solucao` no sistema legado, que dispara o Time de Descoberta (Scout → Archaeologist → Detective → Architect → Writer → Reviewer) e popula `_solucao_sdd/`. Apenas após essa etapa o `/solucao-migrar` pode rodar.
+A migração é um **passo seguinte** ao fluxo principal do Solucao. O usuário primeiro executa `/solucao` no sistema legado, que dispara o Time de Descoberta (Observador → Arqueólogo → Detetive → Arquiteto → Escritor → Avaliador) e popula `_solucao_sdd/`. Apenas após essa etapa o `/solucao-migrar` pode rodar.
 
 ## Pipeline
 
 ```
-Time de Descoberta:    Scout → Archaeologist → Detective → Architect → Writer → Reviewer
+Time de Descoberta:    Observador → Arqueólogo → Detetive → Arquiteto → Escritor → Avaliador
                                               │
                                               ▼
                                        _solucao_sdd/
                                               │
                                               ▼
-Time de Migração:      Paradigm Advisor → Curator → Strategist → Designer → Screen Translator → Inspector
+Time de Migração:      Consultor de Paradigma → Curador → Estrategista → Designer → Tradutor de Tela → Inspetor
                                               │
                                               ▼
                                   _solucao_sdd/migration/
@@ -75,7 +76,7 @@ Perguntas mínimas (uma por vez ou agrupadas, conforme a engine):
 6. **Stack alvo**: linguagem, framework, banco, infra, mensageria, observabilidade.
 7. **Escopo**: módulos incluídos e excluídos.
 
-**Não pergunte paradigma. Não pergunte apetite.** Esses são responsabilidade do Paradigm Advisor.
+**Não pergunte paradigma. Não pergunte apetite.** Esses são responsabilidade do Consultor de Paradigma.
 
 Renderize `_solucao_sdd/migration/migration_brief.md` usando o template em `references/templates/migration_brief.md`.
 
@@ -85,14 +86,14 @@ Crie `_solucao_sdd/migration/.state.json` a partir do template `references/state
 
 **Contrato do `currentAgent`** (objeto, não string):
 - `agent`: id do agente atualmente ativo (`paradigm_advisor` | `curador` | `estrategista` | `designer` | `screen_translator` | `inspetor` | `null` quando ocioso).
-- `phase`: nome da sub-fase (apenas quando o agente declara fases; ex: `"topology"` ou `"architecture"` para o Designer; `"mode"` ou `"generation"` para o Screen Translator; `null` para os demais).
+- `phase`: nome da sub-fase (apenas quando o agente declara fases; ex: `"topology"` ou `"architecture"` para o Designer; `"mode"` ou `"generation"` para o Tradutor de Tela; `null` para os demais).
 - `status`: `running` | `awaiting_user_approval` | `complete` | `failed` | `skipped`.
 - `topologyApproved`: `true` somente após o usuário aprovar `topology_decision.md`. Persiste durante toda a vida da migração; é fonte única de verdade.
 - `screenModeApproved`: `true` somente após o usuário aprovar `screen_modernization_decision.md`. Persiste durante toda a vida da migração. Ausência ou `false` significa não aprovado.
 
 Ao transicionar para o próximo agente, **reescreva o objeto inteiro**, não atribua uma string. Ao mover um agente para `completedAgents`, defina `currentAgent.agent` para o próximo da fila (ou `null` ao final), reset `phase` e `status`, e **preserve** `topologyApproved` e `screenModeApproved` (eles não pertencem à transição de agente).
 
-`status: skipped` é usado quando um agente conclui sem produzir artefatos por falta de aplicabilidade (ex: Screen Translator em legado sem UI). O agente é movido para `completedAgents` normalmente, com a justificativa registrada em `ambiguity_log.md`.
+`status: skipped` é usado quando um agente conclui sem produzir artefatos por falta de aplicabilidade (ex: Tradutor de Tela em legado sem UI). O agente é movido para `completedAgents` normalmente, com a justificativa registrada em `ambiguity_log.md`.
 
 ### Passo 5: Executar os 6 agentes em sequência
 
@@ -106,12 +107,12 @@ Para cada agente, faça:
 
 #### Passo 5b: Checkpoint intra-agente
 
-Alguns agentes operam em fases com pausa humana entre elas. Hoje, **Designer** e **Screen Translator** se comportam assim. Cada um declara as próprias fases na seção "Detecção de fase ao iniciar" do SKILL.md, e usa um campo `<artifact>Approved` no `currentAgent` como fonte única de verdade da aprovação.
+Alguns agentes operam em fases com pausa humana entre elas. Hoje, **Designer** e **Tradutor de Tela** se comportam assim. Cada um declara as próprias fases na seção "Detecção de fase ao iniciar" do SKILL.md, e usa um campo `<artifact>Approved` no `currentAgent` como fonte única de verdade da aprovação.
 
 | Agente | Fase 1 (decide, pausa) | Artefato | Campo de aprovação | Fase 2 (gera) |
 |---|---|---|---|---|
 | Designer | `topology` | `topology_decision.md` | `topologyApproved` | `architecture` (Designer Fase 2) |
-| Screen Translator | `mode` | `screen_modernization_decision.md` | `screenModeApproved` | `generation` (target_screens, deviations, golden) |
+| Tradutor de Tela | `mode` | `screen_modernization_decision.md` | `screenModeApproved` | `generation` (target_screens, deviations, golden) |
 
 Fluxo genérico:
 
@@ -120,24 +121,24 @@ Fluxo genérico:
 3. Orquestrador executa a pausa humana descrita no passo 6 (linha correspondente da tabela).
 4. Após aprovação, orquestrador registra `currentAgent.<artifact>Approved = true`. Essa é a fonte única de verdade; **não** duplicar no front-matter do artefato.
 5. Orquestrador **re-ativa o mesmo agente**. O agente detecta que o artefato existe e está aprovado, e pula direto para a Fase 2.
-6. Ao concluir a Fase 2, o agente devolve controle com `status: complete` (ou `skipped` se for o caso do Screen Translator em legado sem UI). O orquestrador roda a pausa correspondente na tabela.
+6. Ao concluir a Fase 2, o agente devolve controle com `status: complete` (ou `skipped` se for o caso do Tradutor de Tela em legado sem UI). O orquestrador roda a pausa correspondente na tabela.
 7. Se o usuário pedir ajustes em qualquer das duas fases, orquestrador re-ativa o agente apontando explicitamente qual fase deve ser refeita:
    - Designer: `--regenerate-phase=topology` ou `--regenerate-phase=architecture`.
-   - Screen Translator: `--regenerate-phase=mode` ou `--regenerate-phase=generation`.
+   - Tradutor de Tela: `--regenerate-phase=mode` ou `--regenerate-phase=generation`.
    O agente respeita e descarta artefatos da fase em diante.
 
 Esse mecanismo é genérico: novos agentes podem adotá-lo declarando seus checkpoints na seção "Detecção de fase ao iniciar" do próprio SKILL.md e adicionando um campo `<artifact>Approved` ao contrato do `currentAgent`.
 
 | Após o agente | Pausa para |
 |---|---|
-| Paradigm Advisor | Confirmar paradigma e gap |
-| Curator | Revisar itens DECISÃO HUMANA |
-| Strategist | Escolher estratégia |
+| Consultor de Paradigma | Confirmar paradigma e gap |
+| Curador | Revisar itens DECISÃO HUMANA |
+| Estrategista | Escolher estratégia |
 | Designer (Fase 1) | Aprovar `topology_decision.md` (preservar / modernizar / híbrido) antes de detalhar arquitetura |
 | Designer (Fase 2) | Aprovar arquitetura (se ajustes, Designer roda novamente) |
-| Screen Translator (Fase 1) | Aprovar `screen_modernization_decision.md` (literal / modernizado / híbrido). Em modo híbrido, listas explícitas de telas por modo são obrigatórias. Em legado sem UI, agente pula sem pausa. |
-| Screen Translator (Fase 2) | Aprovar deviations pendentes em `screen_deviation_log.md` (se houver) antes de seguir ao Inspector |
-| Inspector | (sem pausa; segue para handoff) |
+| Tradutor de Tela (Fase 1) | Aprovar `screen_modernization_decision.md` (literal / modernizado / híbrido). Em modo híbrido, listas explícitas de telas por modo são obrigatórias. Em legado sem UI, agente pula sem pausa. |
+| Tradutor de Tela (Fase 2) | Aprovar deviations pendentes em `screen_deviation_log.md` (se houver) antes de seguir ao Inspetor |
+| Inspetor | (sem pausa; segue para handoff) |
 
 ### Passo 6: Pausa humana (`human_decision_gate`)
 
@@ -157,13 +158,13 @@ Comportamento por engine:
 
 Após cada agente, integre itens ⚠️ e pendências em `_solucao_sdd/migration/ambiguity_log.md`. Ao final, organize em três grupos:
 
-- PENDENTES (não pode haver após Inspector concluir)
+- PENDENTES (não pode haver após Inspetor concluir)
 - RESOLVIDOS COM DECISÃO HUMANA
 - REFERIDOS À CODIFICAÇÃO
 
 ### Passo 8: Gerar `handoff.md`
 
-Após Inspector concluir e `ambiguity_log` consolidado:
+Após Inspetor concluir e `ambiguity_log` consolidado:
 
 1. Renderize `_solucao_sdd/migration/handoff.md` usando o template em `references/templates/handoff.md`.
 2. Liste todos os artefatos produzidos.
@@ -177,7 +178,7 @@ Após Inspector concluir e `ambiguity_log` consolidado:
 Apresente no chat:
 
 > "Migração concluída.
-> - Agentes executados: 6 (Screen Translator pode ter rodado em modo `skipped` se o legado não tem UI)
+> - Agentes executados: 6 (Tradutor de Tela pode ter rodado em modo `skipped` se o legado não tem UI)
 > - Artefatos criados: <N>
 > - Itens em `ambiguity_log.md`: <N> pendentes (esperado 0), <N> resolvidos, <N> referidos à codificação
 > - Tempo total: <minutos>
@@ -198,12 +199,12 @@ Grave log completo em `_solucao_sdd/migration/.logs/<timestamp>-migrar.log` com 
 ### `--regenerate=<agent>`, `--regenerate=designer:<phase>` ou `--regenerate=screen_translator:<phase>`
 
 1. Confirme com o usuário (operação destrutiva no escopo de `_solucao_sdd/migration/` e `_solucao_sdd/screens/`).
-2. Faça backup em `_solucao_sdd/migration/.backup-<timestamp>/` e, se aplicável ao Screen Translator, em `_solucao_sdd/screens/.backup-<timestamp>/`.
+2. Faça backup em `_solucao_sdd/migration/.backup-<timestamp>/` e, se aplicável ao Tradutor de Tela, em `_solucao_sdd/screens/.backup-<timestamp>/`.
 3. Apague artefatos:
-   - `--regenerate=<agent>`: artefatos do agente especificado **e de todos os agentes posteriores** na ordem do pipeline. Para o Designer, inclui `topology_decision.md` e reseta `currentAgent.topologyApproved = false`. Para o Screen Translator, inclui `screen_modernization_decision.md`, `target_screens.md`, `screen_deviation_log.md`, `_solucao_sdd/screens/inventory.json` e `_solucao_sdd/screens/golden/`, e reseta `currentAgent.screenModeApproved = false`.
+   - `--regenerate=<agent>`: artefatos do agente especificado **e de todos os agentes posteriores** na ordem do pipeline. Para o Designer, inclui `topology_decision.md` e reseta `currentAgent.topologyApproved = false`. Para o Tradutor de Tela, inclui `screen_modernization_decision.md`, `target_screens.md`, `screen_deviation_log.md`, `_solucao_sdd/screens/inventory.json` e `_solucao_sdd/screens/golden/`, e reseta `currentAgent.screenModeApproved = false`.
    - `--regenerate=designer:topology`: apaga todos os artefatos do Designer (incluindo `topology_decision.md`) e reseta `topologyApproved`. Equivalente a `--regenerate=designer` mas explícito sobre voltar à Fase 1.
    - `--regenerate=designer:architecture`: apaga apenas artefatos da Fase 2 do Designer (`target_arquitetura.md`, `target_dominio_model.md`, `target_data_model.md`, `data_migration_plan.md`). Preserva `topology_decision.md` e `topologyApproved`.
-   - `--regenerate=screen_translator:mode`: apaga todos os artefatos do Screen Translator (incluindo `screen_modernization_decision.md`) e reseta `screenModeApproved`. Equivalente a `--regenerate=screen_translator` mas explícito sobre voltar à Fase 1.
+   - `--regenerate=screen_translator:mode`: apaga todos os artefatos do Tradutor de Tela (incluindo `screen_modernization_decision.md`) e reseta `screenModeApproved`. Equivalente a `--regenerate=screen_translator` mas explícito sobre voltar à Fase 1.
    - `--regenerate=screen_translator:generation`: apaga apenas artefatos da Fase 2 (`target_screens.md`, `screen_deviation_log.md`, `_solucao_sdd/screens/inventory.json`, `_solucao_sdd/screens/golden/`). Preserva `screen_modernization_decision.md` e `screenModeApproved`.
 4. Atualize `.state.json` removendo agentes do `completedAgents` (quando aplicável) e ajustando `currentAgent`.
 5. Re-ative o agente com a flag de fase, se aplicável.
@@ -220,11 +221,11 @@ Sempre exibir aviso explícito antes de iniciar listando todos os defaults aplic
 - **Brief presente mas mudanças no sistema legado**: ofereça revisar / recriar antes de prosseguir.
 - **Modificação manual de artefato gerado** (hash em `.state.json` divergente): pause, apresente diff resumido e ofereça (a) preservar versão modificada e abortar regeneração, (b) sobrescrever com backup, (c) abortar pipeline. `--auto` adota (a) por default.
 - **Falha de LLM no meio do agente**: estado preservado, agente marcado como `failed`. `--resume` reexecuta esse agente.
-- **Agente Designer pediu ajustes** após revisão da arquitetura: rerodar Designer no mesmo passo, sem avançar para Inspector.
+- **Agente Designer pediu ajustes** após revisão da arquitetura: rerodar Designer no mesmo passo, sem avançar para Inspetor.
 
 ## Layout de saída (transversal)
 
-Este agente faz parte do Time de Migração e escreve exclusivamente em `_solucao_sdd/migration/`. Essa pasta é transversal à organização escolhida em `[specs]` do `config.toml`, fora das pastas de unit (feature folders) do Time de Descoberta. Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Writer.
+Este agente faz parte do Time de Migração e escreve exclusivamente em `_solucao_sdd/migration/`. Essa pasta é transversal à organização escolhida em `[specs]` do `config.toml`, fora das pastas de unit (feature folders) do Time de Descoberta. Não aplicar aqui a estrutura `<unit>/requisitos.md|design.md|tasks.md`, ela pertence ao Escritor.
 
 ## Regras absolutas
 
