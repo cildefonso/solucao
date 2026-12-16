@@ -12,6 +12,8 @@ on:
       - 'scripts/verify-invocation.py'
       - 'scripts/test-installer-transport.mjs'
       - 'scripts/verify-team-coverage.mjs'
+      - 'scripts/verify-frontmatter.mjs'
+      - 'lib/utils/skill-frontmatter.js'
       - 'lib/installer/prompts.js'
       - '.github/workflows/verify-invocation.yml'
   pull_request:
@@ -20,6 +22,8 @@ on:
       - 'scripts/verify-invocation.py'
       - 'scripts/test-installer-transport.mjs'
       - 'scripts/verify-team-coverage.mjs'
+      - 'scripts/verify-frontmatter.mjs'
+      - 'lib/utils/skill-frontmatter.js'
       - 'lib/installer/prompts.js'
   workflow_dispatch:
 
@@ -40,3 +44,7 @@ jobs:
         run: node scripts/test-installer-transport.mjs
       - name: Cobertura das equipes do installer
         run: node scripts/verify-team-coverage.mjs
+      - name: Instalar dependências
+        run: npm ci --ignore-scripts
+      - name: Cabeçalho das skills (YAML e limite da description)
+        run: node scripts/verify-frontmatter.mjs
