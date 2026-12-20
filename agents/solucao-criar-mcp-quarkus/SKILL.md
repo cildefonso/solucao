@@ -15,7 +15,7 @@ metadata:
 
 # Scaffold de servidor MCP Quarkus
 
-Gera um servidor MCP independente a partir do diretório [template/](template/), copiado e parametrizado pelo script [scripts/new-mcp-quarkus.ps1](scripts/new-mcp-quarkus.ps1). O template inclui `iniciar.ps1` e `parar.ps1` para iniciar e encerrar a aplicação no Windows; os dois caminhos devem permanecer listados no `.gitignore` do template. As funcionalidades (pacotes `resource` e `tools`) são criadas depois, pelo agente, seguindo [references/guia-geracao-funcionalidades.md](references/guia-geracao-funcionalidades.md).
+Gera um servidor MCP independente a partir do diretório [template/](template/), copiado e parametrizado pelo script [scripts/new-mcp-quarkus.ps1](scripts/new-mcp-quarkus.ps1). O template inclui `iniciar.ps1` e `parar.ps1` para iniciar e encerrar a aplicação no Windows; os dois caminhos devem permanecer listados no arquivo `gitignore` do template. Esse arquivo fica sem o ponto porque o npm não publica `.gitignore`, e o script o grava como `.gitignore` no projeto gerado; não o renomeie no template. As funcionalidades (pacotes `resource` e `tools`) são criadas depois, pelo agente, seguindo [references/guia-geracao-funcionalidades.md](references/guia-geracao-funcionalidades.md).
 
 Os arquivos de [references/exemplos/](references/exemplos/) (Resources, Tools, testes e coleção Postman do SIXPTO) servem **apenas como exemplo de padrão**. Nunca copie endpoints, domínios, regras ou textos deles para o projeto gerado. Nunca invente nomes, siglas, endpoints ou regras que o usuário ou os insumos não informaram.
 
