@@ -35,7 +35,7 @@ O Solucao é um time de especialistas. Cada agente faz uma coisa só — e faz b
 
 Os times de Pricing e Translators têm comandos especializados. Use `/solucao-perfil-precificacao`, `/solucao-fins-precificacao`, `/solucao-estimativa-preco` ou `/solucao-n8n` conforme a necessidade.
 
-O time Corporate Stack é acionado diretamente pela skill desejada: Angular (`/solucao-frontend-angular-atual`, `/solucao-frontend-angular-incremental`, `/solucao-frontend-angular-migracao`, `/solucao-criar-pop-ups-funcionalidade`, `/solucao-implementar-acao-botao-com-redirecionamento`), Quarkus (`/solucao-microservice-quarkus`, `/solucao-incremental-quarkus-microservice`), Postman (`/solucao-endpoint-postman`, `/solucao-endpoint-incremental-postman`), telas a partir de imagens (`/solucao-imagem-responsiva-web`, `/solucao-multi-imagens-responsiva-web`) e segurança (`/solucao-auditoria-codigo`).
+O time Corporate Stack é acionado diretamente pela skill desejada: Angular (`/solucao-frontend-angular-atual`, `/solucao-frontend-angular-incremental`, `/solucao-frontend-angular-migracao`, `/solucao-criar-pop-ups-funcionalidade`, `/solucao-implementar-acao-botao-com-redirecionamento`), Quarkus (`/solucao-microservice-quarkus`, `/solucao-incremental-quarkus-microservice`), Postman (`/solucao-endpoint-postman`, `/solucao-endpoint-incremental-postman`), telas a partir de imagens (`/solucao-imagem-responsiva-web`, `/solucao-multi-imagens-responsiva-web`) e segurança (`/solucao-auditoria-codigo`, `/solucao-auditoria-seguranca-software`, `/solucao-correcao-seguranca-software`).
 
 ---
 

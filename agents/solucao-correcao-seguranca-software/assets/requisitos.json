@@ -1,0 +1,1891 @@
+{
+ "AUTZ-01": {
+  "texto": "Cada operação não pública exige autenticação e autorização no servidor.",
+  "cwe": [
+   "CWE-862"
+  ],
+  "owasp": [
+   "A01",
+   "API5"
+  ]
+ },
+ "AUTZ-02": {
+  "texto": "A política é negar por padrão: rota nova sem regra explícita não fica acessível.",
+  "cwe": [
+   "CWE-276"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-03": {
+  "texto": "Funções administrativas exigem papel próprio; usuário comum não as alcança por método, versão ou rota alternativa.",
+  "cwe": [
+   "CWE-285"
+  ],
+  "owasp": [
+   "A01",
+   "API5"
+  ]
+ },
+ "AUTZ-04": {
+  "texto": "Tenant, organização e usuário usados em filtros vêm da identidade autenticada; valor enviado pelo cliente é comparado com ela.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-05": {
+  "texto": "O isolamento entre tenants tem mecanismo único e obrigatório (RLS, filtro global, schema ou banco), e a conta da aplicação não o contorna (`BYPASSRLS`, dono da tabela sem `FORCE ROW LEVEL SECURITY`, chave `service_role`).",
+  "cwe": [
+   "CWE-284"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-06": {
+  "texto": "Gateway, política por caminho e anotação por método são coerentes; divergência de normalização (barra final, maiúsculas, `;`, codificação dupla) não abre rota.",
+  "cwe": [
+   "CWE-863"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-07": {
+  "texto": "Usuário não altera o próprio papel, escopo ou tenant, nem concede permissão que não possui.",
+  "cwe": [
+   "CWE-269"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-08": {
+  "texto": "Jobs, filas e processamento assíncrono propagam e revalidam o contexto de segurança.",
+  "cwe": [
+   "CWE-862"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-09": {
+  "texto": "Chaves de cache incluem tenant, usuário e permissões; CDN e proxy não armazenam resposta autenticada.",
+  "cwe": [
+   "CWE-524"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-10": {
+  "texto": "Controles de frontend (guards, menu oculto) têm equivalente no servidor.",
+  "cwe": [
+   "CWE-602"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-11": {
+  "texto": "Revogar papel ou desativar usuário produz efeito em prazo definido, inclusive em tokens e sessões ativos.",
+  "cwe": [
+   "CWE-613"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "AUTZ-12": {
+  "texto": "Serviço interno que age em nome do usuário valida a permissão do usuário, não só a do serviço chamador (confused deputy).",
+  "cwe": [
+   "CWE-441"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "OBJ-01": {
+  "texto": "Todo acesso por identificador valida propriedade ou permissão sobre aquele objeto, em leitura, alteração, exclusão, download e exportação.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "A01",
+   "API1"
+  ]
+ },
+ "OBJ-02": {
+  "texto": "Relações pai e filho são conferidas: o filho pertence ao pai informado e ambos ao usuário.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "A01",
+   "API1"
+  ]
+ },
+ "OBJ-03": {
+  "texto": "Escrita usa DTO ou allowlist de campos; papel, dono, status e saldo não são vinculáveis pelo cliente.",
+  "cwe": [
+   "CWE-915"
+  ],
+  "owasp": [
+   "A01",
+   "API3"
+  ]
+ },
+ "OBJ-04": {
+  "texto": "Respostas trazem somente os campos que o perfil pode ler; entidade de banco não é serializada diretamente.",
+  "cwe": [
+   "CWE-213"
+  ],
+  "owasp": [
+   "A01",
+   "API3"
+  ]
+ },
+ "OBJ-05": {
+  "texto": "Operações em lote, buscas, agregações e relatórios aplicam o mesmo controle a cada item.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "A01",
+   "API1"
+  ]
+ },
+ "OBJ-06": {
+  "texto": "Arquivos e URLs pré-assinadas têm escopo por objeto, expiração curta e verificação antes da emissão.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "OBJ-07": {
+  "texto": "Objeto inexistente e objeto proibido não são distinguíveis quando a existência é informação sensível.",
+  "cwe": [
+   "CWE-204"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "OBJ-08": {
+  "texto": "GraphQL (nós, campos e resolvers aninhados) e canais WebSocket autorizam cada objeto e cada assinatura, não só a conexão.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "A01",
+   "API1"
+  ]
+ },
+ "AUTN-01": {
+  "texto": "Login, MFA, recuperação e códigos têm limite de tentativas por conta e por origem, sem permitir bloqueio abusivo de terceiros.",
+  "cwe": [
+   "CWE-307"
+  ],
+  "owasp": [
+   "A07",
+   "API2"
+  ]
+ },
+ "AUTN-02": {
+  "texto": "Login, cadastro e recuperação não revelam a existência da conta por mensagem, código HTTP ou tempo.",
+  "cwe": [
+   "CWE-204"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-03": {
+  "texto": "Senha segue NIST SP 800-63B-4: mínimo de 15 caracteres quando é fator único e 8 quando há MFA, aceita ao menos 64, consulta lista de senhas comprometidas e não impõe composição nem troca periódica.",
+  "cwe": [
+   "CWE-521"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-04": {
+  "texto": "Recuperação usa token aleatório, de uso único, curta duração, armazenado como hash, e invalida as sessões existentes; o link não é montado com o header `Host`.",
+  "cwe": [
+   "CWE-640"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-05": {
+  "texto": "MFA é exigido para perfis privilegiados, de preferência resistente a phishing (passkeys/WebAuthn), e vale em todos os caminhos de entrada (API, recuperação, dispositivo lembrado).",
+  "cwe": [
+   "CWE-308"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-06": {
+  "texto": "Troca de e-mail, senha ou fator exige reautenticação e notifica o titular.",
+  "cwe": [
+   "CWE-620"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-07": {
+  "texto": "Cada endpoint público é intencional e está justificado no inventário.",
+  "cwe": [
+   "CWE-306"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-08": {
+  "texto": "Não há conta, senha ou chave padrão ativa.",
+  "cwe": [
+   "CWE-1392"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-09": {
+  "texto": "Identidades não humanas (contas de serviço, API keys) têm dono, escopo mínimo, expiração e rotação.",
+  "cwe": [
+   "CWE-287"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "AUTN-10": {
+  "texto": "Vínculo de conta externa exige e-mail verificado pelo provedor e usa `iss` + `sub` como chave, não o e-mail.",
+  "cwe": [
+   "CWE-287"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "TOK-01": {
+  "texto": "Assinatura de JWT é verificada com algoritmo fixado no servidor; `none`, troca entre HS e RS e decodificação sem verificação são recusados.",
+  "cwe": [
+   "CWE-347"
+  ],
+  "owasp": [
+   "A07",
+   "API2"
+  ]
+ },
+ "TOK-02": {
+  "texto": "`iss`, `aud`, `exp` e `nbf` são validados, com tolerância de relógio pequena.",
+  "cwe": [
+   "CWE-287"
+  ],
+  "owasp": [
+   "A07",
+   "API2"
+  ]
+ },
+ "TOK-03": {
+  "texto": "Chave de verificação vem de JWKS de emissor confiável; `jku`, `x5u`, `jwk` e `kid` recebidos no token não escolhem origem nem caminho de arquivo.",
+  "cwe": [
+   "CWE-345"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "TOK-04": {
+  "texto": "A API aceita somente access token destinado a ela; ID token não serve como credencial de API.",
+  "cwe": [
+   "CWE-287"
+  ],
+  "owasp": [
+   "A07",
+   "API2"
+  ]
+ },
+ "TOK-05": {
+  "texto": "Authorization Code usa PKCE `S256`, `state` ou PKCE vinculado à sessão, `nonce` em OIDC e comparação exata do redirect URI. Implicit e Resource Owner Password não são usados (RFC 9700).",
+  "cwe": [
+   "CWE-352"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "TOK-06": {
+  "texto": "Access token é curto; refresh token é rotacionado com detecção de reuso ou vinculado ao cliente (DPoP ou mTLS).",
+  "cwe": [
+   "CWE-613"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "TOK-07": {
+  "texto": "No navegador, tokens não ficam em `localStorage`; preferir BFF com cookie ou memória.",
+  "cwe": [
+   "CWE-922"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "TOK-08": {
+  "texto": "Tokens não aparecem em URL, `Referer`, log ou telemetria.",
+  "cwe": [
+   "CWE-598"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "TOK-09": {
+  "texto": "Segredo HMAC de JWT tem entropia de ao menos 256 bits e é distinto por ambiente.",
+  "cwe": [
+   "CWE-326"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SESS-01": {
+  "texto": "Cookie de sessão tem `HttpOnly`, `Secure`, `SameSite` coerente e, quando possível, prefixo `__Host-`.",
+  "cwe": [
+   "CWE-1004",
+   "CWE-614"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SESS-02": {
+  "texto": "O identificador é regenerado no login e na elevação de privilégio.",
+  "cwe": [
+   "CWE-384"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SESS-03": {
+  "texto": "Há expiração por inatividade e absoluta, e o logout invalida a sessão no servidor (e no IdP quando aplicável).",
+  "cwe": [
+   "CWE-613"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SESS-04": {
+  "texto": "Operações com autenticação por cookie têm proteção contra CSRF, inclusive login e logout; `GET` não altera estado.",
+  "cwe": [
+   "CWE-352"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "SESS-05": {
+  "texto": "WebSocket autenticado por cookie valida `Origin` no handshake e revalida a sessão em conexões longas.",
+  "cwe": [
+   "CWE-1385"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "SEG-01": {
+  "texto": "Não há segredo em código, configuração versionada, imagem, documentação, exemplo ou teste.",
+  "cwe": [
+   "CWE-798"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SEG-02": {
+  "texto": "O histórico Git em escopo foi analisado com saída redigida; refs não disponíveis (clone raso, branches ausentes) constam como limitação.",
+  "cwe": [
+   "CWE-540"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SEG-03": {
+  "texto": "Segredos são injetados em runtime por cofre ou mecanismo da plataforma, com acesso mínimo e trilha de acesso.",
+  "cwe": [
+   "CWE-522"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "SEG-04": {
+  "texto": "A aplicação não inicia em produção com segredo ausente, vazio, padrão ou de exemplo.",
+  "cwe": [
+   "CWE-1188"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "SEG-05": {
+  "texto": "Segredos não aparecem em log, erro, telemetria, linha de comando ou dump.",
+  "cwe": [
+   "CWE-532"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "SEG-06": {
+  "texto": "Há rotação e revogação definidas, com segredos distintos por ambiente e por serviço.",
+  "cwe": [
+   "CWE-324"
+  ],
+  "owasp": [
+   "A07"
+  ]
+ },
+ "SEG-07": {
+  "texto": "Segredos no cliente (web, mobile, desktop) são tratados como públicos; nenhum dá acesso privilegiado.",
+  "cwe": [
+   "CWE-522"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CRI-01": {
+  "texto": "Senhas usam função dedicada com salt único e custo calibrado: Argon2id de preferência; scrypt, bcrypt (atenção ao limite de 72 bytes) ou PBKDF2 quando a plataforma ou a norma exigir.",
+  "cwe": [
+   "CWE-916"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-02": {
+  "texto": "Tokens, códigos e chaves vêm de gerador criptográfico.",
+  "cwe": [
+   "CWE-338"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-03": {
+  "texto": "Cifra é autenticada (AES-GCM, ChaCha20-Poly1305); não há ECB, DES, 3DES, RC4, nem MD5 ou SHA-1 em função de segurança.",
+  "cwe": [
+   "CWE-327"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-04": {
+  "texto": "Nonce ou IV nunca se repete com a mesma chave; há limite de uso ou rotação.",
+  "cwe": [
+   "CWE-323"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-05": {
+  "texto": "Chaves ficam em KMS ou HSM, separadas por ambiente e finalidade, com versão e rotação.",
+  "cwe": [
+   "CWE-321"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-06": {
+  "texto": "Certificado e hostname são validados em todo cliente TLS, inclusive banco, fila e SMTP.",
+  "cwe": [
+   "CWE-295"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-07": {
+  "texto": "TLS 1.2 no mínimo e 1.3 de preferência, sem suítes fracas.",
+  "cwe": [
+   "CWE-326"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-08": {
+  "texto": "Comparação de HMAC, token e código é feita em tempo constante.",
+  "cwe": [
+   "CWE-208"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-09": {
+  "texto": "Dados confidenciais são cifrados em trânsito interno, repouso e backup, conforme a classificação.",
+  "cwe": [
+   "CWE-311"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-10": {
+  "texto": "RSA tem 2048 bits ou mais; curvas são padronizadas (P-256, Ed25519, X25519).",
+  "cwe": [
+   "CWE-326"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "CRI-11": {
+  "texto": "Há inventário criptográfico e agilidade para trocar algoritmo, com plano pós-quântico (ML-KEM, ML-DSA) para dados de sigilo longo.",
+  "cwe": [
+   "CWE-327"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "LGPD-01": {
+  "texto": "Dados pessoais e sensíveis (art. 5º, II) estão inventariados: onde entram, ficam, saem e quem acessa.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LGPD-02": {
+  "texto": "Coleta, resposta e tela trazem somente o necessário; CPF, NIS, dados bancários e contatos são mascarados quando o valor completo não é preciso.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LGPD-03": {
+  "texto": "Logs, traces, métricas, filas mortas e ferramentas de erro não recebem dados pessoais sem necessidade.",
+  "cwe": [
+   "CWE-532"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LGPD-04": {
+  "texto": "Dados pessoais não trafegam em URL.",
+  "cwe": [
+   "CWE-598"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "LGPD-05": {
+  "texto": "Consultas e exportações em massa exigem permissão própria e deixam registro.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LGPD-06": {
+  "texto": "Há mecanismo de retenção, eliminação e anonimização que alcança réplicas, caches, índices, backups e bases vetoriais.",
+  "cwe": [
+   "CWE-212"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LGPD-07": {
+  "texto": "Existe suporte técnico aos direitos do titular (acesso, correção, portabilidade, eliminação).",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LGPD-08": {
+  "texto": "Teste e desenvolvimento não usam dados reais sem anonimização e controle equivalente.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "LGPD-09": {
+  "texto": "Operadores, suboperadores e transferência internacional (inclusive APIs de IA e telemetria) estão mapeados.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LGPD-10": {
+  "texto": "O sistema fornece dados para avaliar e comunicar incidente no prazo regulatório: quem, quais dados, quantos titulares, quando.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LGPD-11": {
+  "texto": "Pseudonimização não é tratada como anonimização; o risco de reidentificação por combinação foi avaliado.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LGPD-12": {
+  "texto": "Dados de crianças e adolescentes e decisões automatizadas (art. 20) foram identificados e encaminhados ao encarregado.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "INJ-01": {
+  "texto": "SQL usa parâmetros; nenhum valor externo é concatenado ou interpolado, inclusive em procedures e SQL dinâmico.",
+  "cwe": [
+   "CWE-89"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-02": {
+  "texto": "Identificadores dinâmicos (coluna, tabela, direção de ordenação) passam por allowlist, pois parâmetros não os protegem.",
+  "cwe": [
+   "CWE-89"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-03": {
+  "texto": "Consultas NoSQL rejeitam operadores e tipos vindos do cliente.",
+  "cwe": [
+   "CWE-943"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-04": {
+  "texto": "Processos externos são chamados com lista de argumentos, sem shell, e com proteção contra argumento iniciado por `-`.",
+  "cwe": [
+   "CWE-78",
+   "CWE-88"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-05": {
+  "texto": "Filtros LDAP e XPath escapam ou parametrizam a entrada.",
+  "cwe": [
+   "CWE-90",
+   "CWE-643"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-06": {
+  "texto": "Entrada do usuário não é compilada como template nem como expressão (SSTI, SpEL, OGNL, EL).",
+  "cwe": [
+   "CWE-1336",
+   "CWE-917"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-07": {
+  "texto": "Não há `eval`, `new Function`, `exec` ou equivalente com dado externo.",
+  "cwe": [
+   "CWE-95"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-08": {
+  "texto": "Desserialização de dado não confiável usa formato de dados puro, sem tipagem polimórfica aberta (`pickle`, `ObjectInputStream`, `BinaryFormatter`, YAML inseguro, `Id.CLASS`).",
+  "cwe": [
+   "CWE-502"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "INJ-09": {
+  "texto": "Cabeçalhos e redirecionamentos não recebem CR/LF nem valor externo sem validação.",
+  "cwe": [
+   "CWE-113"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-10": {
+  "texto": "Mesclagem de objetos em JavaScript bloqueia `__proto__`, `constructor` e `prototype`.",
+  "cwe": [
+   "CWE-1321"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-11": {
+  "texto": "Expressões regulares aplicadas a entrada externa têm tempo linear ou limite de tamanho e de tempo.",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "INJ-12": {
+  "texto": "Tipo, tamanho, formato e faixa são validados no servidor por allowlist, após canonicalização.",
+  "cwe": [
+   "CWE-20"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-13": {
+  "texto": "Dado armazenado continua não confiável ao ser reutilizado (injeção de segunda ordem).",
+  "cwe": [
+   "CWE-89"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "INJ-14": {
+  "texto": "Exportações CSV e planilhas neutralizam células iniciadas por `=`, `+`, `-`, `@`, tabulação e CR.",
+  "cwe": [
+   "CWE-1236"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "WEB-01": {
+  "texto": "Saída é codificada conforme o contexto (HTML, atributo, URL, JS, CSS); APIs que injetam HTML cru recebem somente conteúdo sanitizado por biblioteca mantida.",
+  "cwe": [
+   "CWE-79"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "WEB-02": {
+  "texto": "DOM não usa `location`, `postMessage`, `document.referrer` ou storage como origem de sinks perigosos.",
+  "cwe": [
+   "CWE-79"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "WEB-03": {
+  "texto": "Markdown, editor rico, SVG e HTML de e-mail são sanitizados no servidor ou imediatamente antes de renderizar.",
+  "cwe": [
+   "CWE-79"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "WEB-04": {
+  "texto": "Redirecionamentos e links aceitam somente destinos em allowlist e esquemas `https`/relativos.",
+  "cwe": [
+   "CWE-601"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "WEB-05": {
+  "texto": "CSP sem `unsafe-inline` e `unsafe-eval` para scripts (nonce ou hash), com `object-src 'none'`, `base-uri` e `frame-ancestors`; considerar Trusted Types.",
+  "cwe": [
+   "CWE-693"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "WEB-06": {
+  "texto": "HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy` e `Permissions-Policy` são servidos, inclusive em páginas de erro.",
+  "cwe": [
+   "CWE-319"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "WEB-07": {
+  "texto": "CORS usa allowlist exata; não reflete `Origin`, não aceita `null` nem sufixo frouxo, e não combina curinga com credenciais.",
+  "cwe": [
+   "CWE-942"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "WEB-08": {
+  "texto": "Receptores de `postMessage` validam `origin`; emissores definem destino exato.",
+  "cwe": [
+   "CWE-346"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "WEB-09": {
+  "texto": "Scripts de terceiros têm SRI ou são servidos localmente e constam do inventário.",
+  "cwe": [
+   "CWE-353"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "WEB-10": {
+  "texto": "Source maps, variáveis de build (`VITE_`, `NEXT_PUBLIC_`, `REACT_APP_`) e bundles não expõem segredo.",
+  "cwe": [
+   "CWE-540"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "WEB-11": {
+  "texto": "Telas com ação sensível não podem ser enquadradas por terceiros.",
+  "cwe": [
+   "CWE-1021"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "API-01": {
+  "texto": "Há limite de taxa, de tamanho de corpo, de página, de lote e de tempo de execução.",
+  "cwe": [
+   "CWE-770"
+  ],
+  "owasp": [
+   "A06",
+   "API4"
+  ]
+ },
+ "API-02": {
+  "texto": "GraphQL limita profundidade, complexidade, aliases e lote; introspecção em produção é decisão registrada.",
+  "cwe": [
+   "CWE-770"
+  ],
+  "owasp": [
+   "A06",
+   "API4"
+  ]
+ },
+ "API-03": {
+  "texto": "Fluxos sensíveis (cadastro, cupom, reserva, envio de SMS ou e-mail) têm proteção contra automação e custo abusivo.",
+  "cwe": [
+   "CWE-799"
+  ],
+  "owasp": [
+   "A06",
+   "API6"
+  ]
+ },
+ "API-04": {
+  "texto": "Erros não revelam stack trace, SQL, caminho, versão ou dado de outro usuário.",
+  "cwe": [
+   "CWE-209"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "API-05": {
+  "texto": "`Content-Type` é exigido e validado; não há parser alternativo inesperado.",
+  "cwe": [
+   "CWE-436"
+  ],
+  "owasp": [
+   "A02",
+   "API8"
+  ]
+ },
+ "API-06": {
+  "texto": "Inventário de rotas confere com o exposto; versões antigas, debug e ambientes de teste estão desativados ou protegidos.",
+  "cwe": [
+   "CWE-1059"
+  ],
+  "owasp": [
+   "A02",
+   "API9"
+  ]
+ },
+ "API-07": {
+  "texto": "Webhooks recebidos verificam assinatura sobre o corpo bruto, em tempo constante, com timestamp e proteção contra repetição.",
+  "cwe": [
+   "CWE-345"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "API-08": {
+  "texto": "Operações de escrita sensíveis são idempotentes e vinculam a chave ao usuário e ao conteúdo.",
+  "cwe": [
+   "CWE-837"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "API-09": {
+  "texto": "Resposta de terceiro é validada como entrada; TLS, timeout, limite de tamanho e política de redirect estão definidos.",
+  "cwe": [
+   "CWE-346"
+  ],
+  "owasp": [
+   "A08",
+   "API10"
+  ]
+ },
+ "API-10": {
+  "texto": "Proxy e backend interpretam requisições do mesmo modo (HTTP request smuggling, HTTP/2 para HTTP/1.1).",
+  "cwe": [
+   "CWE-444"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "API-11": {
+  "texto": "`Host` e `X-Forwarded-*` são aceitos somente do proxy confiável; não compõem links nem decisão de acesso.",
+  "cwe": [
+   "CWE-644"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "API-12": {
+  "texto": "Conteúdo autenticado não é cacheável por extensão ou caminho ambíguo (web cache deception) e a chave de cache inclui entradas que mudam a resposta.",
+  "cwe": [
+   "CWE-525"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "ARQ-01": {
+  "texto": "Requisição a URL influenciada pelo usuário usa allowlist de destino, esquema e porta.",
+  "cwe": [
+   "CWE-918"
+  ],
+  "owasp": [
+   "A01",
+   "API7"
+  ]
+ },
+ "ARQ-02": {
+  "texto": "O IP efetivamente conectado é validado (redes privadas, loopback, link-local, IPv6 e formas alternativas), inclusive após redirect e nova resolução de DNS.",
+  "cwe": [
+   "CWE-918"
+  ],
+  "owasp": [
+   "A01",
+   "API7"
+  ]
+ },
+ "ARQ-03": {
+  "texto": "Metadados de nuvem são inacessíveis à aplicação quando não necessários; em AWS, IMDSv2 obrigatório.",
+  "cwe": [
+   "CWE-918"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "ARQ-04": {
+  "texto": "Upload valida tipo por conteúdo e extensão em allowlist, limita tamanho e gera nome no servidor.",
+  "cwe": [
+   "CWE-434"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "ARQ-05": {
+  "texto": "Arquivos ficam fora do webroot, sem execução, e são servidos de domínio separado ou com `Content-Disposition: attachment` e `nosniff`.",
+  "cwe": [
+   "CWE-434"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "ARQ-06": {
+  "texto": "Caminho é canonicalizado e confinado ao diretório base, com tratamento de symlink.",
+  "cwe": [
+   "CWE-22"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "ARQ-07": {
+  "texto": "Descompactação rejeita caminho externo e symlink e limita tamanho, quantidade e razão de compressão.",
+  "cwe": [
+   "CWE-22",
+   "CWE-409"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "ARQ-08": {
+  "texto": "Parsers XML desabilitam DTD e entidades externas, inclusive em SOAP, SAML, SVG e documentos Office.",
+  "cwe": [
+   "CWE-611",
+   "CWE-776"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "ARQ-09": {
+  "texto": "Conversores de imagem, PDF e Office rodam atualizados e isolados, sem rede quando possível.",
+  "cwe": [
+   "CWE-1395"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "ARQ-10": {
+  "texto": "Arquivos temporários têm nome imprevisível, permissão restrita, cota e remoção.",
+  "cwe": [
+   "CWE-400"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "LOG-01": {
+  "texto": "Autenticação, falha de autorização, mudança de permissão, operação administrativa, exclusão e exportação geram evento.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LOG-02": {
+  "texto": "Evento traz quem, o quê, quando (UTC), origem, resultado e correlação; a identidade vem da sessão, não do corpo.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LOG-03": {
+  "texto": "Dado externo em log é codificado ou estruturado, sem injeção de linha ou de marcação no visualizador.",
+  "cwe": [
+   "CWE-117"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LOG-04": {
+  "texto": "Logs são centralizados, com acesso restrito, retenção definida e proteção contra alteração.",
+  "cwe": [
+   "CWE-779"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LOG-05": {
+  "texto": "Há alerta para eventos críticos, com destinatário e procedimento testado.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "LOG-06": {
+  "texto": "Falha do próprio registro é detectada e não abre a operação.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "EXC-01": {
+  "texto": "Erro em verificação de segurança resulta em negação (fail closed), inclusive timeout do IdP, do cache de permissões e do antifraude.",
+  "cwe": [
+   "CWE-636"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "EXC-02": {
+  "texto": "Exceções não são engolidas em fluxo de segurança ou financeiro; retorno de erro é verificado.",
+  "cwe": [
+   "CWE-390",
+   "CWE-754"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "EXC-03": {
+  "texto": "Falha no meio da operação reverte a transação e libera recursos.",
+  "cwe": [
+   "CWE-460"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "EXC-04": {
+  "texto": "Timeouts, limites de pool, retentativa com recuo e circuit breaker evitam esgotamento em cascata.",
+  "cwe": [
+   "CWE-400"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "EXC-05": {
+  "texto": "Existe tratamento global que padroniza a resposta e registra o detalhe internamente.",
+  "cwe": [
+   "CWE-755"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "EXC-06": {
+  "texto": "Feature flag ou configuração remota indisponível assume o valor seguro.",
+  "cwe": [
+   "CWE-1188"
+  ],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "EXC-07": {
+  "texto": "Backup tem restauração comprovada em ambiente isolado, com RPO e RTO, e cópia fora do alcance da conta de produção.",
+  "cwe": [],
+  "owasp": [
+   "A10"
+  ]
+ },
+ "NEG-01": {
+  "texto": "Preço, desconto, limite, saldo e elegibilidade são recalculados no servidor.",
+  "cwe": [
+   "CWE-840"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "NEG-02": {
+  "texto": "Transições de estado são validadas; etapa não pode ser pulada, repetida ou invertida.",
+  "cwe": [
+   "CWE-841"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "NEG-03": {
+  "texto": "Operações concorrentes de saldo, estoque, cupom ou estado usam transação, lock ou restrição única (TOCTOU).",
+  "cwe": [
+   "CWE-362"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "NEG-04": {
+  "texto": "Valores negativos, zero, extremos, arredondamento e moeda são tratados; dinheiro não usa ponto flutuante.",
+  "cwe": [
+   "CWE-20"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "NEG-05": {
+  "texto": "Há limite por usuário e período em operação de valor.",
+  "cwe": [
+   "CWE-770"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "NEG-06": {
+  "texto": "Quem solicita não aprova a própria operação quando a regra exige segregação.",
+  "cwe": [
+   "CWE-653"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "NEG-07": {
+  "texto": "Casos de abuso do modelo de ameaças têm controle e teste.",
+  "cwe": [
+   "CWE-799"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "IA-01": {
+  "texto": "Conteúdo externo (documento, página, e-mail, imagem, saída de ferramenta) é tratado como dado; o desenho supõe que a injeção de prompt terá sucesso e limita o dano.",
+  "cwe": [
+   "CWE-1427"
+  ],
+  "owasp": [
+   "LLM01",
+   "ASI01"
+  ]
+ },
+ "IA-02": {
+  "texto": "Saída do modelo é validada como entrada não confiável antes de HTML, SQL, shell, código, URL ou ferramenta; código gerado roda em sandbox.",
+  "cwe": [
+   "CWE-1426"
+  ],
+  "owasp": [
+   "LLM10",
+   "ASI05"
+  ]
+ },
+ "IA-03": {
+  "texto": "Cada ferramenta tem escopo mínimo e executa com a permissão do usuário, verificada fora do modelo.",
+  "cwe": [],
+  "owasp": [
+   "LLM03",
+   "ASI02",
+   "ASI03"
+  ]
+ },
+ "IA-04": {
+  "texto": "Ação irreversível, financeira, de envio externo ou de permissão exige aprovação humana que mostra o efeito real.",
+  "cwe": [],
+  "owasp": [
+   "LLM03",
+   "ASI09"
+  ]
+ },
+ "IA-05": {
+  "texto": "O agente não reúne, sem barreira, acesso a dado privado, exposição a conteúdo não confiável e canal de saída (inclusive imagem ou link renderizado).",
+  "cwe": [],
+  "owasp": [
+   "LLM02",
+   "LLM01"
+  ]
+ },
+ "IA-06": {
+  "texto": "RAG filtra por permissão e tenant antes da recuperação; índice, metadados e cache de resposta herdam a permissão da fonte.",
+  "cwe": [
+   "CWE-639"
+  ],
+  "owasp": [
+   "LLM09",
+   "LLM02"
+  ]
+ },
+ "IA-07": {
+  "texto": "Prompt de sistema e contexto oculto não contêm segredo nem servem como controle de acesso.",
+  "cwe": [],
+  "owasp": [
+   "LLM08"
+  ]
+ },
+ "IA-08": {
+  "texto": "Há limites de tokens, custo, passos, profundidade e tempo por usuário e por tarefa.",
+  "cwe": [
+   "CWE-770"
+  ],
+  "owasp": [
+   "LLM06"
+  ]
+ },
+ "IA-09": {
+  "texto": "Modelos, adaptadores e datasets têm origem, hash e licença; pesos usam formato sem execução (safetensors, GGUF de fonte confiável) em vez de pickle, e `trust_remote_code` fica desligado.",
+  "cwe": [
+   "CWE-502"
+  ],
+  "owasp": [
+   "LLM04",
+   "ASI04"
+  ]
+ },
+ "IA-10": {
+  "texto": "Dados de treino, fine-tuning, base vetorial e memória têm controle de escrita, proveniência, revisão e possibilidade de reversão.",
+  "cwe": [],
+  "owasp": [
+   "LLM05",
+   "ASI06"
+  ]
+ },
+ "IA-11": {
+  "texto": "Servidores MCP, skills e plugins vêm de allowlist e versão fixa; mudança na descrição de ferramenta é revisada; servidor remoto exige autenticação, valida audiência e não repassa o token do cliente.",
+  "cwe": [],
+  "owasp": [
+   "ASI04",
+   "ASI02"
+  ]
+ },
+ "IA-12": {
+  "texto": "Agentes autenticam mensagens entre si e há contenção de falha em cascata.",
+  "cwe": [],
+  "owasp": [
+   "ASI07",
+   "ASI08"
+  ]
+ },
+ "IA-13": {
+  "texto": "Ações do agente são registradas com identidade, entrada, ferramenta e aprovação, com meio de interrupção, sem gravar conteúdo sensível desnecessário.",
+  "cwe": [],
+  "owasp": [
+   "ASI10",
+   "A09"
+  ]
+ },
+ "IA-14": {
+  "texto": "Dados pessoais enviados a provedor de IA estão mapeados; retenção e uso para treino foram definidos. Dataset de fine-tuning foi anonimizado e avaliado quanto à memorização.",
+  "cwe": [
+   "CWE-359"
+  ],
+  "owasp": [
+   "LLM02"
+  ]
+ },
+ "IA-15": {
+  "texto": "Respostas com efeito jurídico, financeiro ou de saúde têm fonte verificável e revisão humana.",
+  "cwe": [],
+  "owasp": [
+   "LLM07"
+  ]
+ },
+ "IA-16": {
+  "texto": "Configurações de assistentes no repositório (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, `.mcp.json`, hooks, skills) são revisadas como código executável e cobertas por `CODEOWNERS`.",
+  "cwe": [],
+  "owasp": [
+   "A03",
+   "ASI04"
+  ]
+ },
+ "SUP-01": {
+  "texto": "Dependências diretas e transitivas foram comparadas com base de vulnerabilidades, pela versão resolvida no lockfile.",
+  "cwe": [
+   "CWE-1395"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-02": {
+  "texto": "Runtime, framework e bibliotecas estão em suporte; componentes abandonados têm plano.",
+  "cwe": [
+   "CWE-1104"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-03": {
+  "texto": "Lockfile com hash está versionado e o build o respeita (`npm ci`, `pip --require-hashes`, `--locked`).",
+  "cwe": [
+   "CWE-494"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-04": {
+  "texto": "Pacotes internos têm escopo e registry fixos, sem confusão de dependência; nomes foram conferidos contra typosquatting e nomes inventados por IA.",
+  "cwe": [
+   "CWE-427"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-05": {
+  "texto": "Scripts de instalação são bloqueados ou permitidos por allowlist.",
+  "cwe": [
+   "CWE-506"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-06": {
+  "texto": "Atualizações têm revisão e intervalo de carência para versões recém-publicadas, com exceção para correção de segurança.",
+  "cwe": [
+   "CWE-829"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-07": {
+  "texto": "SBOM (CycloneDX ou SPDX) é gerado por build e corresponde ao artefato entregue.",
+  "cwe": [
+   "CWE-1395"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-08": {
+  "texto": "Artefatos são assinados e a proveniência (SLSA Build) é verificada na implantação, não só gerada.",
+  "cwe": [
+   "CWE-345"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "SUP-09": {
+  "texto": "Wrappers, binários e scripts baixados no build têm checksum verificado (sem `curl | sh`).",
+  "cwe": [
+   "CWE-494"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "SUP-10": {
+  "texto": "Licenças atendem à política da organização.",
+  "cwe": [],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-01": {
+  "texto": "Token do pipeline tem permissão mínima declarada por job.",
+  "cwe": [
+   "CWE-250"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-02": {
+  "texto": "Actions e templates de terceiros são fixados por SHA completo; tag é mutável.",
+  "cwe": [
+   "CWE-829"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-03": {
+  "texto": "Código de fork não executa com segredos ou token de escrita (`pull_request_target`, `workflow_run`, comentário em PR).",
+  "cwe": [
+   "CWE-94"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-04": {
+  "texto": "Campos controláveis (título, branch, corpo de issue) não são interpolados em `run:`; passam por variável de ambiente entre aspas.",
+  "cwe": [
+   "CWE-78"
+  ],
+  "owasp": [
+   "A05"
+  ]
+ },
+ "CICD-05": {
+  "texto": "Acesso à nuvem usa OIDC, com confiança restrita por repositório, branch ou ambiente no `sub`; não há curinga amplo.",
+  "cwe": [
+   "CWE-522"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-06": {
+  "texto": "Branch principal exige revisão, checks e proteção contra push forçado, inclusive para administradores; `CODEOWNERS` cobre workflows e infraestrutura.",
+  "cwe": [
+   "CWE-345"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "CICD-07": {
+  "texto": "Runners próprios são efêmeros e não atendem repositório público.",
+  "cwe": [
+   "CWE-653"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-08": {
+  "texto": "Cache e artefatos de execução não confiável não alimentam build de release.",
+  "cwe": [
+   "CWE-349"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "CICD-09": {
+  "texto": "Verificações de SAST, SCA, segredos e IaC rodam no pipeline e bloqueiam conforme política.",
+  "cwe": [
+   "CWE-1053"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "CICD-10": {
+  "texto": "Publicação de pacote usa identidade federada ou token restrito, com MFA.",
+  "cwe": [
+   "CWE-522"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CICD-11": {
+  "texto": "Implantação em produção exige aprovação e segrega funções.",
+  "cwe": [
+   "CWE-653"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "CONT-01": {
+  "texto": "Processo roda como usuário não root.",
+  "cwe": [
+   "CWE-250"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CONT-02": {
+  "texto": "Imagem base é mínima, fixada por digest, atualizada e analisada.",
+  "cwe": [
+   "CWE-1395"
+  ],
+  "owasp": [
+   "A03"
+  ]
+ },
+ "CONT-03": {
+  "texto": "Segredos não ficam em camada, `ARG` ou `ENV`; `.dockerignore` exclui `.git`, `.env` e credenciais.",
+  "cwe": [
+   "CWE-538"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CONT-04": {
+  "texto": "Imagem final não contém ferramentas de build, código-fonte desnecessário nem shell quando dispensável.",
+  "cwe": [
+   "CWE-1188"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CONT-05": {
+  "texto": "Runtime usa raiz somente leitura, `no-new-privileges`, capabilities removidas, sem `--privileged` e sem socket do Docker.",
+  "cwe": [
+   "CWE-250"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CONT-06": {
+  "texto": "Portas são publicadas somente onde necessário; Compose não expõe banco ou cache em todas as interfaces.",
+  "cwe": [
+   "CWE-668"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "K8S-01": {
+  "texto": "Namespaces aplicam Pod Security Standard `restricted`, ou a exceção está justificada.",
+  "cwe": [
+   "CWE-250"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "K8S-02": {
+  "texto": "RBAC é mínimo, sem curinga nem `cluster-admin` para cargas; atenção a `escalate`, `bind`, `impersonate`, criação de pods e leitura de secrets.",
+  "cwe": [
+   "CWE-269"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "K8S-03": {
+  "texto": "ServiceAccount é dedicada e o token não é montado quando não usado.",
+  "cwe": [
+   "CWE-522"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "K8S-04": {
+  "texto": "NetworkPolicy nega entrada e saída por padrão, e o CNI a aplica de fato.",
+  "cwe": [
+   "CWE-923"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "K8S-05": {
+  "texto": "Secrets têm criptografia em repouso ou vêm de cofre externo; base64 não é proteção.",
+  "cwe": [
+   "CWE-312"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "K8S-06": {
+  "texto": "Não há `hostPath`, `hostNetwork`, `hostPID` ou `hostIPC` sem justificativa.",
+  "cwe": [
+   "CWE-668"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "K8S-07": {
+  "texto": "Requests, limits e cotas estão definidos.",
+  "cwe": [
+   "CWE-770"
+  ],
+  "owasp": [
+   "A06"
+  ]
+ },
+ "K8S-08": {
+  "texto": "Ingress, Gateway e `LoadBalancer` expõem somente o previsto, com TLS; painéis administrativos não são públicos.",
+  "cwe": [
+   "CWE-668"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "K8S-09": {
+  "texto": "Política de admissão verifica origem e assinatura de imagem.",
+  "cwe": [
+   "CWE-345"
+  ],
+  "owasp": [
+   "A08"
+  ]
+ },
+ "IAC-01": {
+  "texto": "Nenhum armazenamento, banco, snapshot ou fila é público sem decisão registrada.",
+  "cwe": [
+   "CWE-732"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "IAC-02": {
+  "texto": "IAM não usa curinga amplo em ação e recurso; não há caminho de escalonamento (`PassRole`, criação de política, troca de função).",
+  "cwe": [
+   "CWE-269"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "IAC-03": {
+  "texto": "Regras de rede não abrem portas administrativas ou de dados para qualquer origem.",
+  "cwe": [
+   "CWE-284"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "IAC-04": {
+  "texto": "Criptografia em repouso e em trânsito está habilitada.",
+  "cwe": [
+   "CWE-311"
+  ],
+  "owasp": [
+   "A04"
+  ]
+ },
+ "IAC-05": {
+  "texto": "Estado remoto é cifrado, tem lock e acesso restrito; contém segredos em claro.",
+  "cwe": [
+   "CWE-312"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "IAC-06": {
+  "texto": "Trilha de auditoria do provedor está ativa, centralizada e protegida contra exclusão.",
+  "cwe": [
+   "CWE-778"
+  ],
+  "owasp": [
+   "A09"
+  ]
+ },
+ "IAC-07": {
+  "texto": "Tráfego de saída é restrito para cargas sensíveis.",
+  "cwe": [
+   "CWE-923"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "IAC-08": {
+  "texto": "Registros DNS não apontam para recurso removido (subdomain takeover).",
+  "cwe": [
+   "CWE-350"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "IAC-09": {
+  "texto": "Diferença entre código e ambiente real (drift) é detectada.",
+  "cwe": [
+   "CWE-1188"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CFG-01": {
+  "texto": "Debug, console, dev services e hot reload estão desligados no perfil de produção.",
+  "cwe": [
+   "CWE-489"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CFG-02": {
+  "texto": "Endpoints de gestão (`/actuator`, `/q/*`, `/metrics`, perfis de memória) exigem autenticação ou rede interna.",
+  "cwe": [
+   "CWE-200"
+  ],
+  "owasp": [
+   "A02",
+   "API8"
+  ]
+ },
+ "CFG-03": {
+  "texto": "A configuração efetiva foi determinada pela ordem de precedência (arquivo, perfil, variável, cofre), não só pelo arquivo.",
+  "cwe": [
+   "CWE-1188"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CFG-04": {
+  "texto": "Cabeçalhos e páginas não revelam versão sem necessidade.",
+  "cwe": [
+   "CWE-497"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ },
+ "CFG-05": {
+  "texto": "Conta de banco da aplicação não é dona do schema nem superusuária; migração usa conta separada.",
+  "cwe": [
+   "CWE-250"
+  ],
+  "owasp": [
+   "A01"
+  ]
+ },
+ "CFG-06": {
+  "texto": "Redis, filas, buscadores e bancos exigem autenticação e não aceitam rede pública.",
+  "cwe": [
+   "CWE-306"
+  ],
+  "owasp": [
+   "A02"
+  ]
+ }
+}

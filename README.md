@@ -268,6 +268,8 @@ Skills da stack corporativa de referência (frontend Angular baseado no `XPTO-fr
 | **Imagem para Web** | Converte uma captura de tela em um ZIP com HTML, CSS e JS responsivos. Ativação: `/solucao-imagem-responsiva-web` |
 | **Imagens para Web** | Converte uma sequência de capturas em páginas responsivas navegáveis. Ativação: `/solucao-multi-imagens-responsiva-web` |
 | **Auditoria de Segurança de Código** | Auditoria estática de segurança com relatório em PDF e issues para o GitHub. Ativação: `/solucao-auditoria-codigo` |
+| **Auditoria de Segurança de Software** | Auditoria defensiva de código, APIs, infraestrutura e sistemas com IA, com matriz de cobertura, plano de correção e relatório em PDF. Ativação: `/solucao-auditoria-seguranca-software` |
+| **Correção de Segurança de Software** | Corrige achados de auditoria, SARIF e scanners com causa raiz, busca de variantes e prova por teste. Ativação: `/solucao-correcao-seguranca-software` |
 
 ### Equipe de Documentação (minissite em HTML)
 
