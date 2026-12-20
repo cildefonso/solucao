@@ -111,6 +111,8 @@ $verbatim = @('mvnw', 'mvnw.cmd')
 $plan = @()
 foreach ($file in Get-ChildItem -LiteralPath $template -Recurse -File -Force) {
   $relative = $file.FullName.Substring($template.Length + 1).Replace('@@PACKAGE_DIR@@', $packageDir).Replace('@@ARTIFACT_ID@@', $ArtifactId)
+  # O npm nao publica .gitignore: no template ele se chama "gitignore" e recupera o ponto aqui.
+  if ($relative -eq 'gitignore') { $relative = '.gitignore' }
   $target = Join-Path $Destination $relative
   if ($verbatim -contains $file.Name -or $file.Extension -in @('.jar', '.crt')) {
     $plan += [pscustomobject]@{ Source = $file.FullName; Target = $target; Text = $null }
