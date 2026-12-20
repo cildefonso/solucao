@@ -1,0 +1,53 @@
+{
+  "achados": [
+    {
+      "id": "SEC-001",
+      "titulo": "Consulta de pedido não verifica o dono do registro",
+      "resumoPublico": "Falta verificação de autorização por objeto na consulta de pedidos.",
+      "situacao": "Confirmado",
+      "confianca": "Alta",
+      "justificativaConfianca": "Handler, serviço e consulta lidos; não há filtro global nem RLS.",
+      "severidade": "Alta",
+      "cvss": null,
+      "justificativaSemCVSS": "Aguardando cálculo em calculadora oficial.",
+      "cwe": ["CWE-639"],
+      "owasp": ["A01:2025", "API1:2023"],
+      "requisitos": ["OBJ-01"],
+      "componentes": ["EP-001"],
+      "evidencias": [
+        {
+          "id": "EVD-001",
+          "arquivo": "src/pedidos.py",
+          "linha": 42,
+          "trecho": "pedido = repo.buscar(id)",
+          "descricao": "O identificador da rota é a única condição da busca."
+        }
+      ],
+      "descricao": "O que o código faz e por que viola o requisito.",
+      "controleEsperado": "Filtrar por id e pelo usuário autenticado.",
+      "preCondicoes": "Usuário autenticado com qualquer perfil.",
+      "controlesCompensatorios": "Procurados: middleware, RLS e gateway. Nenhum encontrado no escopo.",
+      "impacto": "Leitura de dados pessoais de outros clientes.",
+      "correcao": {
+        "imediata": "Comparar o dono do pedido com o usuário da sessão antes de responder.",
+        "definitiva": "Exigir o usuário na assinatura do repositório e testar o caso negativo."
+      },
+      "testeRegressao": "Usuário B consulta pedido de A e recebe 404, sem dados no corpo.",
+      "criteriosAceite": ["Teste negativo automatizado passa", "Todos os handlers por id usam o novo método"],
+      "prioridade": "P2",
+      "justificativaPrioridade": "",
+      "relacionados": [],
+      "status": "Aberto",
+      "revisor": ""
+    }
+  ],
+  "hardening": [
+    {"titulo": "", "recomendacao": "", "requisito": "", "arquivo": ""}
+  ],
+  "descartados": [
+    {"candidato": "", "origem": "", "motivo": "", "controle": "", "arquivo": "", "linha": 1}
+  ],
+  "pontosFortes": [
+    {"requisito": "INJ-01", "descricao": "Todas as consultas usam parâmetros.", "arquivo": "src/repo.py", "linha": 10, "limitacao": ""}
+  ]
+}

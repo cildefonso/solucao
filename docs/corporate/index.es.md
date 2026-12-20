@@ -42,6 +42,8 @@ A diferencia de los demás Teams, estas skills no dependen de `_solucao_sdd/`: c
 | Skill | Función | Comando |
 |-------|---------|---------|
 | **Auditoría de Seguridad de Código** | Auditoría estática y contextual de seguridad (aislamiento de inquilino, autorización en el cliente, IDOR, claves expuestas, inputs sin tratar) con informe en PDF e issues listas para GitHub | `/solucao-auditoria-codigo` |
+| **Auditoría de Seguridad de Software** | Auditoría defensiva de código, APIs, infraestructura y sistemas con IA, con evidencia trazable, matriz de cobertura, plan de corrección e informe en PDF | `/solucao-auditoria-seguranca-software` |
+| **Corrección de Seguridad de Software** | Corrige hallazgos de auditoría, SARIF y escáneres con causa raíz, búsqueda de variantes y una prueba que falla antes y pasa después | `/solucao-correcao-seguranca-software` |
 
 ---
 

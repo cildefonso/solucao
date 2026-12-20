@@ -42,6 +42,8 @@ Unlike the other Teams, these skills do not depend on `_solucao_sdd/`: each one 
 | Skill | Role | Command |
 |-------|------|---------|
 | **Code Security Audit** | Static and contextual security audit (tenant isolation, client-side authorization, IDOR, exposed keys, unsanitized inputs) with a PDF report and ready-to-use GitHub issues | `/solucao-auditoria-codigo` |
+| **Software Security Audit** | Defensive audit of code, APIs, infrastructure and AI systems, with traceable evidence, a coverage matrix, a remediation plan and a PDF report | `/solucao-auditoria-seguranca-software` |
+| **Software Security Fixes** | Fixes audit, SARIF and scanner findings at the root cause, with a search for variants and a test that fails before and passes after | `/solucao-correcao-seguranca-software` |
 
 ---
 
