@@ -1,6 +1,6 @@
 ---
 name: solucao-auditoria-seguranca-software
-description: Auditoria defensiva de segurança de código, APIs, infraestrutura e sistemas com IA, com evidência rastreável, matriz de cobertura, achados validados, plano de correção e relatório PDF. Use sempre que o usuário pedir para auditar, revisar ou checar a segurança de um repositório, projeto, PR, API, Dockerfile, Kubernetes, pipeline, RAG, agente ou MCP; procurar vulnerabilidades, segredos expostos ou falhas de OWASP, CWE, ASVS ou LGPD; fazer modelo de ameaças; validar se um alerta de scanner é falso positivo; ou retestar correções, mesmo que ele diga só "vê se isso está seguro". Não use para teste de intrusão ativo, exploração de sistemas ou parecer jurídico.
+description: Auditoria defensiva de segurança de código, APIs, infraestrutura e sistemas com IA. Entrega evidência rastreável, matriz de cobertura, achados validados, plano de correção e relatório PDF. Não serve para teste de intrusão ativo, exploração de sistemas ou parecer jurídico. Deve ser utilizada quando o usuário pedir para auditar, revisar ou checar a segurança de um repositório, projeto, PR, API, Dockerfile, Kubernetes, pipeline, RAG, agente ou MCP; procurar vulnerabilidades, segredos expostos ou falhas de OWASP, CWE, ASVS ou LGPD; fazer modelo de ameaças; validar se um alerta de scanner é falso positivo; ou retestar correções, mesmo que ele diga só "vê se isso está seguro".
 ---
 
 # Auditoria de segurança de software

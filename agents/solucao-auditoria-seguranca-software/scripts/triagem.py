@@ -19,10 +19,13 @@ YML = (".yml", ".yaml")
 CFG = YML + (".properties", ".env", ".json", ".toml", ".conf", ".ini")
 HTML = (".html", ".htm", ".vue", ".svelte", ".jinja", ".jinja2", ".j2", ".ejs", ".hbs", ".erb", ".twig", ".php")
 
+# texto entre aspas do mesmo tipo: aceita a outra aspa e escapes por dentro, como em "nome = '" + nome
+LITERAL = r"""(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)"""
+
 # (requisito, CWE, extensões, expressão, observação)
 REGRAS = [
-    ("INJ-01", "CWE-89", None, r"(?i)(?:execute|query|raw|prepare|createNativeQuery|createQuery|FromSqlRaw|ExecuteSqlRaw|text)\w*\s*\(\s*(?:f[\"']|\$@?\"|`[^`]*\$\{|[\"'][^\"']*[\"']\s*(?:\+|%|\.format|\.concat))", "SQL montado com valor variável"),
-    ("INJ-01", "CWE-89", None, r"(?i)[\"'`](?:select\s.+\sfrom|insert\s+into|update\s+\S+\s+set|delete\s+from)\b[^\"'`]*[\"'`]\s*(?:\+|%\s*[\w(]|\.format\(|\|\|)", "texto SQL concatenado"),
+    ("INJ-01", "CWE-89", None, r"(?i)(?:execute|query|raw|prepare|createNativeQuery|createQuery|FromSqlRaw|ExecuteSqlRaw|text)\w*\s*\(\s*(?:f[\"']|\$@?\"|`[^`]*\$\{|{LIT}\s*(?:\+|%|\.format|\.concat))".replace("{LIT}", LITERAL), "SQL montado com valor variável"),
+    ("INJ-01", "CWE-89", None, r"(?i)(?=[\"'`](?:select\s.+\sfrom|insert\s+into|update\s+\S+\s+set|delete\s+from)\b){LIT}\s*(?:\+|%\s*[\w(]|\.format\(|\|\|)".replace("{LIT}", LITERAL), "texto SQL concatenado"),
     ("INJ-01", "CWE-89", None, r"(?i)(?:\bf[\"']|`)[^\"'`]*\b(?:select\s.+\sfrom|insert\s+into|update\s+\S+\s+set|delete\s+from)\b[^`]*\{", "texto SQL interpolado"),
     ("INJ-01", "CWE-89", JS, r"\$(?:queryRawUnsafe|executeRawUnsafe)\b|\.literal\(", "consulta crua do ORM"),
     ("INJ-04", "CWE-78", PY, r"shell\s*=\s*True|os\.(?:system|popen)\s*\(", "execução por shell"),
