@@ -16,6 +16,8 @@ In the root of the legacy project you want to analyze:
 npx github:cildefonso/solucao install
 ```
 
+![Solucao installer, in Portuguese, on the engine selection screen](img/solucao-installer.png)
+
 The installer does all of this for you:
 
 1. Detects the AI engines present in the environment (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
@@ -25,6 +27,9 @@ The installer does all of this for you:
 5. Creates the engine entry file (`CLAUDE.md`, `AGENTS.md`, etc.)
 6. Creates the `.solucao/` structure with state, configuration, and plan
 7. Generates the SHA-256 manifest for safe future updates
+
+!!! tip "The installer is in Portuguese"
+    Use `space` to select, `a` to select or clear all, and `enter` to continue. See [Keys and confirmations](cli.md#keys-and-confirmations).
 
 It's like `npm install`, but for your reverse engineering agent team.
 

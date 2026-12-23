@@ -16,6 +16,8 @@ En la raíz del proyecto heredado que quieres analizar:
 npx github:cildefonso/solucao install
 ```
 
+![Instalador de Solucao, en portugués, en la pantalla de selección de motores](img/solucao-installer.png)
+
 El instalador hace todo esto por ti:
 
 1. Detecta los motores de IA presentes en el entorno (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
@@ -25,6 +27,9 @@ El instalador hace todo esto por ti:
 5. Crea el archivo de entrada del motor (`CLAUDE.md`, `AGENTS.md`, etc.)
 6. Crea la estructura `.solucao/` con estado, configuración y plano
 7. Genera el manifiesto SHA-256 para actualizaciones seguras en el futuro
+
+!!! tip "El instalador está en portugués"
+    Usa `espacio` para marcar, `a` para marcar o desmarcar todos y `enter` para continuar. Consulta [Teclas y confirmaciones](cli.md#teclas-y-confirmaciones).
 
 Es como `npm install`, pero para tu equipo de agentes de ingeniería inversa.
 
