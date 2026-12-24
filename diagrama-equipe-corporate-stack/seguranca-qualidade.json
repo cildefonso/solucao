@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Corporate Stack: segurança e qualidade",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-corporate-stack/seguranca-qualidade.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "Fora do Solucao"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "code",
+      "type": "external",
+      "label": "Código do projeto",
+      "sublabel": "Alvo das auditorias",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria-seguranca-software/SKILL.md",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "sw",
+      "type": "backend",
+      "label": "auditoria-seguranca-software",
+      "sublabel": "Matriz, achados e PDF",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria-seguranca-software/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ac",
+      "type": "backend",
+      "label": "auditoria-codigo",
+      "sublabel": "5 dimensões, com PDF",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria-codigo/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "acc",
+      "type": "backend",
+      "label": "auditoria-codigo-completo",
+      "sublabel": "Todos os arquivos, com PDF",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria-codigo-completo/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "type": "backend",
+      "label": "auditoria-sql-inject",
+      "sublabel": "Só injeção de SQL",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria-sql-inject/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "type": "database",
+      "label": "auditoria-seguranca-*/",
+      "sublabel": "Uma pasta por execução",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria-codigo/SKILL.md",
+          "line": 36
+        },
+        {
+          "path": "agents/solucao-auditoria-seguranca-software/scripts/comum.py",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "cor",
+      "type": "backend",
+      "label": "correcao-seguranca-software",
+      "sublabel": "Corrige e prova com teste",
+      "sources": [
+        {
+          "path": "agents/solucao-correcao-seguranca-software/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "sonar",
+      "type": "external",
+      "label": "SonarQube ou SonarLint",
+      "sublabel": "Problema apontado",
+      "sources": [
+        {
+          "path": "agents/solucao-ajustes-sonar/SKILL.md",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "aj",
+      "type": "backend",
+      "label": "ajustes-sonar",
+      "sublabel": "Correção mínima",
+      "sources": [
+        {
+          "path": "agents/solucao-ajustes-sonar/SKILL.md",
+          "line": 2
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "code",
+      "to": "sw",
+      "label": "Só leitura",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-seguranca-software/SKILL.md",
+          "line": 16
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "code",
+      "to": "ac",
+      "label": "Analisa",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-codigo/SKILL.md",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "from": "code",
+      "to": "acc",
+      "label": "Analisa",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-codigo-completo/SKILL.md",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "from": "code",
+      "to": "sql",
+      "label": "Rastreia entradas",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-sql-inject/SKILL.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "from": "sw",
+      "to": "pasta",
+      "label": "achados.json e PDF",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-seguranca-software/SKILL.md",
+          "line": 35
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ac",
+      "to": "pasta",
+      "label": "Relatório PDF",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-codigo/SKILL.md",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "from": "acc",
+      "to": "pasta",
+      "label": "Relatório PDF",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria-codigo-completo/SKILL.md",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "from": "pasta",
+      "to": "cor",
+      "label": "achados.json",
+      "citations": [
+        {
+          "path": "agents/solucao-correcao-seguranca-software/SKILL.md",
+          "line": 43
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "cor",
+      "to": "sw",
+      "label": "Pede o reteste",
+      "citations": [
+        {
+          "path": "agents/solucao-correcao-seguranca-software/SKILL.md",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "from": "sonar",
+      "to": "aj",
+      "label": "Mensagem e pasta",
+      "citations": [
+        {
+          "path": "agents/solucao-ajustes-sonar/SKILL.md",
+          "line": 22
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Só uma auditoria alimenta a correção",
+      "items": [
+        "O achados.json vem da auditoria-seguranca-software. As outras entregam PDF ou relatório para leitura."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Correções",
+      "items": [
+        "A correção de segurança e o ajuste do Sonar alteram o código; as auditorias, não."
+      ]
+    }
+  ]
+}

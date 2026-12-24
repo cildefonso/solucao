@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando export-diagrams: Mermaid em imagem",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-export-diagrams/export-diagrams.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "export-diagrams",
+      "sublabel": "--format e --output",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "type": "security",
+      "label": "findMmdc",
+      "sublabel": "Mermaid CLI instalado?",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/state.json",
+      "sublabel": "Nome da pasta de specs",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "Arquivos .md",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "type": "backend",
+      "label": "extractMermaidBlocks",
+      "sublabel": "Separa cada diagrama",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 185
+        }
+      ]
+    },
+    {
+      "id": "mmdc",
+      "type": "external",
+      "label": "mermaid-cli",
+      "sublabel": "Local ou global, até 60 s",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "id": "img",
+      "type": "database",
+      "label": "diagrams/",
+      "sublabel": "Imagens SVG ou PNG",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "type": "external",
+      "label": "Aviso no terminal",
+      "sublabel": "Mostra como instalar",
+      "sources": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 24
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "find",
+      "label": "Procura mmdc",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 21
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "find",
+      "to": "stop",
+      "label": "Não encontrado",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "from": "find",
+      "to": "extract",
+      "label": "Encontrado",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 64
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "state",
+      "to": "specs",
+      "label": "Indica a pasta",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "from": "specs",
+      "to": "extract",
+      "label": "Texto Markdown",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "from": "extract",
+      "to": "mmdc",
+      "label": "Arquivo .mmd temporário",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 96
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "mmdc",
+      "to": "img",
+      "label": "Gera imagem",
+      "citations": [
+        {
+          "path": "lib/commands/export-diagrams.js",
+          "line": 97
+        }
+      ],
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Falha em um diagrama",
+      "items": [
+        "O erro é contado e a exportação segue com os demais."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Destino",
+      "items": [
+        "Com --output, a pasta precisa ficar dentro do projeto."
+      ]
+    }
+  ]
+}

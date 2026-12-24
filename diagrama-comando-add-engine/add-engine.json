@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando add-engine: inclusão de motores",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-add-engine/add-engine.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "add-engine",
+      "sublabel": "npx solucao add-engine",
+      "sources": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "security",
+      "label": "validator",
+      "sublabel": "Exige instalação e agentes",
+      "sources": [
+        {
+          "path": "lib/installer/validator.js",
+          "line": 5
+        },
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "detect",
+      "type": "backend",
+      "label": "detector",
+      "sublabel": "13 motores suportados",
+      "sources": [
+        {
+          "path": "lib/installer/detector.js",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "type": "backend",
+      "label": "Seleção de motores",
+      "sublabel": "Detectados vêm marcados",
+      "sources": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "writer",
+      "sublabel": "Grava skills e entrada",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "type": "backend",
+      "label": "policy",
+      "sublabel": "Pastas permitidas",
+      "sources": [
+        {
+          "path": "lib/installer/policy.js",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "database",
+      "label": "Arquivo de entrada",
+      "sublabel": "CLAUDE.md, AGENTS.md...",
+      "sources": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "database",
+      "label": "Skills instaladas",
+      "sublabel": "Pastas do novo motor",
+      "sources": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/",
+      "sublabel": "state.json e manifesto",
+      "sources": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 80
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "valid",
+      "label": "Lê state.json",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 19
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "valid",
+      "to": "select",
+      "label": "Já configurados",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 35
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "detect",
+      "to": "select",
+      "label": "Ainda não instalados",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "from": "select",
+      "to": "writer",
+      "label": "Motores escolhidos",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 65
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "writer",
+      "to": "skills",
+      "label": "Copia as skills",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 73
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "writer",
+      "to": "entry",
+      "label": "Cria ou mescla",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "from": "policy",
+      "to": "entry",
+      "label": "Regra de escrita",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "state",
+      "label": "Atualiza registro",
+      "citations": [
+        {
+          "path": "lib/commands/add-engine.js",
+          "line": 83
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Mesmos agentes",
+      "items": [
+        "O novo motor recebe os agentes que já estão no state.json."
+      ]
+    }
+  ]
+}

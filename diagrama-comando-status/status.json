@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando status: situação da análise",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-status/status.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "status",
+      "sublabel": "npx solucao status",
+      "sources": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "security",
+      "label": "state.json existe?",
+      "sublabel": "Verificação inicial",
+      "sources": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/state.json",
+      "sublabel": "Escrito por install e agentes",
+      "sources": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "type": "backend",
+      "label": "json-safe",
+      "sublabel": "Leitura do JSON",
+      "sources": [
+        {
+          "path": "lib/utils/json-safe.js",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "ok",
+      "type": "external",
+      "label": "Resumo no terminal",
+      "sublabel": "Projeto, fase e pendências",
+      "sources": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "type": "external",
+      "label": "Aviso no terminal",
+      "sublabel": "Orienta rodar install",
+      "sources": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 11
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "check",
+      "label": "Procura o arquivo",
+      "citations": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 10
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "json",
+      "label": "Existe",
+      "citations": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 16
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "state",
+      "to": "json",
+      "label": "Conteúdo",
+      "citations": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "from": "json",
+      "to": "ok",
+      "label": "Fases e idioma",
+      "citations": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 26
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "fail",
+      "label": "Não existe",
+      "citations": [
+        {
+          "path": "lib/commands/status.js",
+          "line": 11
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Somente leitura",
+      "items": [
+        "O comando não altera nenhum arquivo."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe de Migração: das specs ao sistema novo",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-migracao/migracao.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Specs do legado",
+      "sublabel": "Geradas pela Descoberta",
+      "sources": [
+        {
+          "path": "agents/solucao-migrar/SKILL.md",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "orq",
+      "type": "frontend",
+      "label": "/solucao-migrar",
+      "sublabel": "Orquestra e coleta o brief",
+      "sources": [
+        {
+          "path": "agents/solucao-migrar/SKILL.md",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "id": "par",
+      "type": "backend",
+      "label": "Consultor de Paradigma",
+      "sublabel": "paradigm_decision.md",
+      "sources": [
+        {
+          "path": "agents/solucao-consultor-paradigma/SKILL.md",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "cur",
+      "type": "backend",
+      "label": "Curador",
+      "sublabel": "Regras a migrar",
+      "sources": [
+        {
+          "path": "agents/solucao-curador/SKILL.md",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "est",
+      "type": "backend",
+      "label": "Estrategista",
+      "sublabel": "Estratégia, riscos e virada",
+      "sources": [
+        {
+          "path": "agents/solucao-estrategista/SKILL.md",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "des",
+      "type": "backend",
+      "label": "Designer",
+      "sublabel": "Topologia e arquitetura",
+      "sources": [
+        {
+          "path": "agents/solucao-designer/SKILL.md",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "backend",
+      "label": "Visor e Sistema Design",
+      "sublabel": "Telas e tokens do legado",
+      "sources": [
+        {
+          "path": "agents/solucao-tradutor-tela/SKILL.md",
+          "line": 34
+        },
+        {
+          "path": "agents/solucao-tradutor-tela/SKILL.md",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "tela",
+      "type": "backend",
+      "label": "Tradutor de Tela",
+      "sublabel": "target_screens.md",
+      "sources": [
+        {
+          "path": "agents/solucao-tradutor-tela/SKILL.md",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "insp",
+      "type": "backend",
+      "label": "Inspetor",
+      "sublabel": "Testes de paridade",
+      "sources": [
+        {
+          "path": "agents/solucao-inspetor/SKILL.md",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "type": "database",
+      "label": "handoff.md",
+      "sublabel": "Pacote para codificar",
+      "sources": [
+        {
+          "path": "agents/solucao-migrar/SKILL.md",
+          "line": 165
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "specs",
+      "to": "orq",
+      "label": "Pré-condição",
+      "citations": [
+        {
+          "path": "agents/solucao-migrar/SKILL.md",
+          "line": 49
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "orq",
+      "to": "par",
+      "label": "migration_brief.md",
+      "citations": [
+        {
+          "path": "agents/solucao-consultor-paradigma/SKILL.md",
+          "line": 27
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "par",
+      "to": "cur",
+      "label": "Paradigma decidido",
+      "citations": [
+        {
+          "path": "agents/solucao-curador/SKILL.md",
+          "line": 28
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "cur",
+      "to": "est",
+      "label": "Regras curadas",
+      "citations": [
+        {
+          "path": "agents/solucao-estrategista/SKILL.md",
+          "line": 27
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "est",
+      "to": "des",
+      "label": "Estratégia aprovada",
+      "citations": [
+        {
+          "path": "agents/solucao-designer/SKILL.md",
+          "line": 26
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "des",
+      "to": "tela",
+      "label": "Arquitetura alvo",
+      "citations": [
+        {
+          "path": "agents/solucao-tradutor-tela/SKILL.md",
+          "line": 27
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ui",
+      "to": "tela",
+      "label": "Telas e tokens",
+      "citations": [
+        {
+          "path": "agents/solucao-tradutor-tela/SKILL.md",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "from": "tela",
+      "to": "insp",
+      "label": "Sem desvios pendentes",
+      "citations": [
+        {
+          "path": "agents/solucao-inspetor/SKILL.md",
+          "line": 29
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "insp",
+      "to": "hand",
+      "label": "parity_specs.md",
+      "citations": [
+        {
+          "path": "agents/solucao-migrar/SKILL.md",
+          "line": 169
+        }
+      ],
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Paradas para aprovação",
+      "items": [
+        "O usuário aprova a topologia do Designer e o modo de telas do Tradutor.",
+        "Com --auto, as decisões seguem padrões e ficam no ambiguity_log.md."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Projeto sem telas",
+      "items": [
+        "O Tradutor de Tela é concluído como skipped e o fluxo segue."
+      ]
+    }
+  ]
+}

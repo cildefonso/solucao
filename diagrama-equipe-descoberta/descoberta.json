@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe de Descoberta: do código legado às specs",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-descoberta/descoberta.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "orq",
+      "type": "frontend",
+      "label": "/solucao",
+      "sublabel": "Orquestrador do plano",
+      "sources": [
+        {
+          "path": "agents/solucao/SKILL.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "type": "frontend",
+      "label": "/solucao-autonoma",
+      "sublabel": "Mesmo plano, sem pausas",
+      "sources": [
+        {
+          "path": "agents/solucao-autonoma/SKILL.md",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "exp",
+      "type": "backend",
+      "label": "Explorador",
+      "sublabel": "Estrutura e tecnologias",
+      "sources": [
+        {
+          "path": "agents/solucao-explorador/SKILL.md",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "id": "arq",
+      "type": "backend",
+      "label": "Arqueólogo",
+      "sublabel": "Análise por módulo",
+      "sources": [
+        {
+          "path": "agents/solucao-arqueologo/SKILL.md",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "det",
+      "type": "backend",
+      "label": "Detetive",
+      "sublabel": "Regras de negócio",
+      "sources": [
+        {
+          "path": "agents/solucao-detetive/SKILL.md",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "arqt",
+      "type": "backend",
+      "label": "Arquiteto",
+      "sublabel": "C4, ERD e integrações",
+      "sources": [
+        {
+          "path": "agents/solucao-arquiteto/SKILL.md",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "esc",
+      "type": "backend",
+      "label": "Escritor",
+      "sublabel": "Specs por unidade",
+      "sources": [
+        {
+          "path": "agents/solucao-escritor/SKILL.md",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "ava",
+      "type": "backend",
+      "label": "Avaliador",
+      "sublabel": "Confiança e lacunas",
+      "sources": [
+        {
+          "path": "agents/solucao-avaliador/SKILL.md",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "id": "ind",
+      "type": "backend",
+      "label": "Visor, Data Master, Design",
+      "sublabel": "Rodam em qualquer fase",
+      "sources": [
+        {
+          "path": "agents/solucao-visor/SKILL.md",
+          "line": 2
+        },
+        {
+          "path": "agents/solucao-data-master/SKILL.md",
+          "line": 2
+        },
+        {
+          "path": "agents/solucao-sistema-design/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "alma",
+      "type": "backend",
+      "label": "Extração da parte principal",
+      "sublabel": "Gera soul.md, uso manual",
+      "sources": [
+        {
+          "path": "agents/solucao-extracao-parte-principal/SKILL.md",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "_solucao_sdd ou nome escolhido",
+      "sources": [
+        {
+          "path": "agents/solucao-escritor/SKILL.md",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "rec",
+      "type": "backend",
+      "label": "Reconstrutor",
+      "sublabel": "Plano de reimplementação",
+      "sources": [
+        {
+          "path": "agents/solucao-reconstrutor/SKILL.md",
+          "line": 24
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "auto",
+      "to": "orq",
+      "label": "Herda o fluxo",
+      "citations": [
+        {
+          "path": "agents/solucao-autonoma/SKILL.md",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "from": "orq",
+      "to": "exp",
+      "label": "Inicia o plano",
+      "citations": [
+        {
+          "path": "agents/solucao/SKILL.md",
+          "line": 26
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "exp",
+      "to": "arq",
+      "label": "surface.json",
+      "citations": [
+        {
+          "path": "agents/solucao-arqueologo/SKILL.md",
+          "line": 20
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "arq",
+      "to": "det",
+      "label": "Análise do código",
+      "citations": [
+        {
+          "path": "agents/solucao-detetive/SKILL.md",
+          "line": 18
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "det",
+      "to": "arqt",
+      "label": "dominio.md",
+      "citations": [
+        {
+          "path": "agents/solucao-arquiteto/SKILL.md",
+          "line": 19
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "arqt",
+      "to": "esc",
+      "label": "arquitetura.md",
+      "citations": [
+        {
+          "path": "agents/solucao-escritor/SKILL.md",
+          "line": 23
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "esc",
+      "to": "ava",
+      "label": "Specs por unidade",
+      "citations": [
+        {
+          "path": "agents/solucao-avaliador/SKILL.md",
+          "line": 20
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ava",
+      "to": "specs",
+      "label": "relatorio-confianca.md",
+      "citations": [
+        {
+          "path": "agents/solucao-avaliador/SKILL.md",
+          "line": 130
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "exp",
+      "to": "alma",
+      "label": "surface.json obrigatório",
+      "citations": [
+        {
+          "path": "agents/solucao-extracao-parte-principal/SKILL.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "from": "alma",
+      "to": "specs",
+      "label": "soul.md",
+      "citations": [
+        {
+          "path": "agents/solucao-extracao-parte-principal/SKILL.md",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "from": "ind",
+      "to": "specs",
+      "label": "ui, database, design",
+      "citations": [
+        {
+          "path": "agents/solucao-visor/SKILL.md",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "from": "specs",
+      "to": "rec",
+      "label": "Specs prontas",
+      "citations": [
+        {
+          "path": "agents/solucao-reconstrutor/SKILL.md",
+          "line": 26
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Leitura do diagrama",
+      "items": [
+        "Todos os agentes gravam na pasta de specs; as setas entre eles mostram de quem cada um depende.",
+        "O Explorador aparece como Observador nos textos das skills."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Fora do fluxo",
+      "items": [
+        "O /solucao-agents-help só consulta o catálogo de agentes."
+      ]
+    }
+  ]
+}

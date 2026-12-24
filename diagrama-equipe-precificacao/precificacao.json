@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe de Precificação: da feature ao preço",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-precificacao/precificacao.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "Fora do Solucao"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Usuário",
+      "sublabel": "Taxa, regime e cobrança",
+      "sources": [
+        {
+          "path": "agents/solucao-perfil-precificacao/SKILL.md",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "perfil",
+      "type": "backend",
+      "label": "Perfil de Precificação",
+      "sublabel": "Entrevista única",
+      "sources": [
+        {
+          "path": "agents/solucao-perfil-precificacao/SKILL.md",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "id": "feat",
+      "type": "database",
+      "label": "Feature do Forward",
+      "sublabel": "requisitos, plano e ações",
+      "sources": [
+        {
+          "path": "agents/solucao-fins-precificacao/SKILL.md",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "type": "backend",
+      "label": "Fins de Precificação",
+      "sublabel": "Mede o tamanho",
+      "sources": [
+        {
+          "path": "agents/solucao-fins-precificacao/SKILL.md",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "_pricing/",
+      "sublabel": "Dentro da pasta de specs",
+      "sources": [
+        {
+          "path": "agents/solucao-perfil-precificacao/SKILL.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "security",
+      "label": "Pré-requisitos",
+      "sublabel": "Perfil e tamanho existem?",
+      "sources": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "est",
+      "type": "backend",
+      "label": "Estimativa de Preço",
+      "sublabel": "Esforço, valor e mercado",
+      "sources": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "type": "external",
+      "label": "Para com aviso",
+      "sublabel": "Indica a skill que falta",
+      "sources": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 47
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "perfil",
+      "label": "Respostas",
+      "citations": [
+        {
+          "path": "agents/solucao-perfil-precificacao/SKILL.md",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "from": "perfil",
+      "to": "store",
+      "label": "profile.json",
+      "citations": [
+        {
+          "path": "agents/solucao-perfil-precificacao/SKILL.md",
+          "line": 228
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "feat",
+      "to": "size",
+      "label": "Artefatos da feature",
+      "citations": [
+        {
+          "path": "agents/solucao-fins-precificacao/SKILL.md",
+          "line": 36
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "size",
+      "to": "store",
+      "label": "size.json",
+      "citations": [
+        {
+          "path": "agents/solucao-fins-precificacao/SKILL.md",
+          "line": 158
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "store",
+      "to": "check",
+      "label": "Perfil e tamanho",
+      "citations": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 45
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "est",
+      "label": "Os dois existem",
+      "citations": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 43
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "stop",
+      "label": "Falta um deles",
+      "citations": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "from": "est",
+      "to": "store",
+      "label": "estimate.md",
+      "citations": [
+        {
+          "path": "agents/solucao-estimativa-preco/SKILL.md",
+          "line": 216
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ordem de uso",
+      "items": [
+        "O perfil é feito uma vez por projeto; tamanho e estimativa, a cada feature."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Valor aproximado",
+      "items": [
+        "As estimativas orientam o orçamento e não substituem a validação do contador."
+      ]
+    }
+  ]
+}

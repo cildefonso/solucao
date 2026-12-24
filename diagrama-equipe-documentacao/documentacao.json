@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe de Documentação: mini-site HTML",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-documentacao/documentacao.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "src",
+      "type": "database",
+      "label": "Fontes do projeto",
+      "sublabel": "Specs, soul.md e código",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos/SKILL.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "orq",
+      "type": "frontend",
+      "label": "/solucao-documentos",
+      "sublabel": "Entrevista e sequência",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos/SKILL.md",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "type": "backend",
+      "label": "Mapeador",
+      "sublabel": "Arquitetura e módulos",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-mapeador/SKILL.md",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "ana",
+      "type": "backend",
+      "label": "Analista",
+      "sublabel": "Métricas e linha do tempo",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-analista/SKILL.md",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "cont",
+      "type": "backend",
+      "label": "Contador de Histórias",
+      "sublabel": "Glossário, deck e features",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-contador-historias/SKILL.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "edi",
+      "type": "backend",
+      "label": "Editor",
+      "sublabel": "Índice, selo e bibliotecas",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-editor/SKILL.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "s3d",
+      "type": "backend",
+      "label": "arquitetura-3d",
+      "sublabel": "Obrigatória",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-mapeador/SKILL.md",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "id": "high",
+      "type": "backend",
+      "label": "highcharts-visualizer",
+      "sublabel": "Obrigatória",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-analista/SKILL.md",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "id": "img",
+      "type": "backend",
+      "label": "prompt-de-imagem-json",
+      "sublabel": "Opcional, capas",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-contador-historias/SKILL.md",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "id": "selo",
+      "type": "backend",
+      "label": "selo-generativo",
+      "sublabel": "Opcional, usa placeholder",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos-editor/SKILL.md",
+          "line": 288
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "type": "database",
+      "label": "_solucao_documentos/",
+      "sublabel": "index.html e páginas",
+      "sources": [
+        {
+          "path": "agents/solucao-documentos/SKILL.md",
+          "line": 153
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "src",
+      "to": "orq",
+      "label": "Somente leitura",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos/SKILL.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "from": "orq",
+      "to": "map",
+      "label": ".config.json",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-mapeador/SKILL.md",
+          "line": 23
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "map",
+      "to": "ana",
+      "label": "modules.json e deps.json",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-analista/SKILL.md",
+          "line": 24
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ana",
+      "to": "cont",
+      "label": "Próximo na sequência",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-contador-historias/SKILL.md",
+          "line": 19
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "cont",
+      "to": "edi",
+      "label": "Páginas prontas",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-editor/SKILL.md",
+          "line": 19
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "edi",
+      "to": "site",
+      "label": "Publica o índice",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-editor/SKILL.md",
+          "line": 31
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "s3d",
+      "to": "map",
+      "label": "Cena 3D",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-mapeador/SKILL.md",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "from": "high",
+      "to": "ana",
+      "label": "Gráficos",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-analista/SKILL.md",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "from": "img",
+      "to": "cont",
+      "label": "Capas",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-contador-historias/SKILL.md",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "from": "selo",
+      "to": "edi",
+      "label": "Selo SVG",
+      "citations": [
+        {
+          "path": "agents/solucao-documentos-editor/SKILL.md",
+          "line": 78
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Também nesta equipe",
+      "items": [
+        "O Mapeador usa a skill de D3 para gráficos 2D.",
+        "O /solucao-cria-wiki-frontend gera um portal Angular à parte, fora deste fluxo."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dependência entre agentes",
+      "items": [
+        "O Contador segue a ordem, mas não exige os resultados do Mapeador nem do Analista."
+      ]
+    }
+  ]
+}

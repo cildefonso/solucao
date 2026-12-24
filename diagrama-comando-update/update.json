@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando update: atualização das skills",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-update/update.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "cloud": {
+          "label": "Serviço na internet"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "update",
+      "sublabel": "npx solucao update",
+      "sources": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "security",
+      "label": "validator",
+      "sublabel": "Exige instalação",
+      "sources": [
+        {
+          "path": "lib/installer/validator.js",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "npm",
+      "type": "cloud",
+      "label": "registry.npmjs.org",
+      "sublabel": "Versão mais recente",
+      "sources": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "manifest",
+      "type": "backend",
+      "label": "manifest",
+      "sublabel": "Compara os hashes",
+      "sources": [
+        {
+          "path": "lib/installer/manifest.js",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "type": "security",
+      "label": "Confirmação",
+      "sublabel": "Usuário aceita ou cancela",
+      "sources": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "writer",
+      "sublabel": "Regrava o que mudou",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 310
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "type": "database",
+      "label": "agents/ e templates/",
+      "sublabel": "Conteúdo do pacote",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "proj",
+      "type": "database",
+      "label": "Arquivos do projeto",
+      "sublabel": "Skills, scripts e entrada",
+      "sources": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/",
+      "sublabel": "Versão e manifesto",
+      "sources": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 160
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "valid",
+      "label": "Lê state.json",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 32
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "valid",
+      "to": "npm",
+      "label": "Consulta a versão",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "from": "valid",
+      "to": "manifest",
+      "label": "Há versão nova ou offline",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 65
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "proj",
+      "to": "manifest",
+      "label": "Hash atual",
+      "citations": [
+        {
+          "path": "lib/installer/manifest.js",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "from": "manifest",
+      "to": "confirm",
+      "label": "Intactos e ausentes",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 95
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "confirm",
+      "to": "writer",
+      "label": "Confirmado",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 111
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "pkg",
+      "to": "writer",
+      "label": "Versão nova",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "proj",
+      "label": "Regrava não modificados",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 126
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "writer",
+      "to": "state",
+      "label": "Atualiza manifesto",
+      "citations": [
+        {
+          "path": "lib/commands/update.js",
+          "line": 177
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Suas edições são mantidas",
+      "items": [
+        "Se um arquivo de uma skill foi alterado por você, a skill inteira fica como está."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Quando nada acontece",
+      "items": [
+        "Se a versão instalada não é menor que a do npm, o comando termina sem regravar."
+      ]
+    }
+  ]
+}

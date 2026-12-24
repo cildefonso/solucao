@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe Novo Projeto: da ideia às specs",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-novo-projeto/novo-projeto.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "orq",
+      "type": "frontend",
+      "label": "/solucao-novo",
+      "sublabel": "Coleta o brief e o modo",
+      "sources": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "id": "ide",
+      "type": "backend",
+      "label": "Idealizador",
+      "sublabel": "ideation.md",
+      "sources": [
+        {
+          "path": "agents/solucao-idealizador/SKILL.md",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "id": "pes",
+      "type": "backend",
+      "label": "Pesquisador",
+      "sublabel": "personas.md",
+      "sources": [
+        {
+          "path": "agents/solucao-pesquisador/SKILL.md",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "id": "dt",
+      "type": "backend",
+      "label": "Desenhista Técnico",
+      "sublabel": "prd.md",
+      "sources": [
+        {
+          "path": "agents/solucao-desenhista-tecnico/SKILL.md",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "type": "backend",
+      "label": "Spec SDD",
+      "sublabel": "Uma spec por componente",
+      "sources": [
+        {
+          "path": "agents/solucao-spec-sdd/SKILL.md",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "prd.md e sdd/",
+      "sources": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 211
+        }
+      ]
+    },
+    {
+      "id": "modo",
+      "type": "security",
+      "label": "Modo de execução",
+      "sublabel": "Guiado ou expresso",
+      "sources": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "id": "fwd",
+      "type": "backend",
+      "label": "Equipe Forward",
+      "sublabel": "Dependência obrigatória",
+      "sources": [
+        {
+          "path": "lib/installer/prompts.js",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "id": "impl",
+      "type": "backend",
+      "label": "Skill de implementação",
+      "sublabel": "Codificação ou scaffold",
+      "sources": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 47
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "orq",
+      "to": "ide",
+      "label": "newproject-brief.md",
+      "citations": [
+        {
+          "path": "agents/solucao-idealizador/SKILL.md",
+          "line": 20
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ide",
+      "to": "pes",
+      "label": "ideation.md",
+      "citations": [
+        {
+          "path": "agents/solucao-pesquisador/SKILL.md",
+          "line": 20
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "pes",
+      "to": "dt",
+      "label": "personas.md",
+      "citations": [
+        {
+          "path": "agents/solucao-desenhista-tecnico/SKILL.md",
+          "line": 21
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ide",
+      "to": "dt",
+      "label": "ideation.md",
+      "citations": [
+        {
+          "path": "agents/solucao-desenhista-tecnico/SKILL.md",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "from": "dt",
+      "to": "spec",
+      "label": "prd.md",
+      "citations": [
+        {
+          "path": "agents/solucao-spec-sdd/SKILL.md",
+          "line": 34
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "spec",
+      "to": "specs",
+      "label": "Grava specs",
+      "citations": [
+        {
+          "path": "agents/solucao-spec-sdd/SKILL.md",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "from": "spec",
+      "to": "modo",
+      "label": "Specs prontas",
+      "citations": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 213
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "modo",
+      "to": "fwd",
+      "label": "Guiado sugere, expresso segue",
+      "citations": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 133
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "fwd",
+      "to": "impl",
+      "label": "Após a pendência",
+      "citations": [
+        {
+          "path": "agents/solucao-novo/SKILL.md",
+          "line": 100
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "specs",
+      "to": "fwd",
+      "label": "Âncora do código",
+      "citations": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 27
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Instalação",
+      "items": [
+        "Marcar esta equipe no install inclui a equipe Forward automaticamente."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Modo guiado",
+      "items": [
+        "Termina nas specs. O usuário decide quando chamar o /solucao-enviar."
+      ]
+    }
+  ]
+}

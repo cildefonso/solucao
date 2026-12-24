@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe de Bugs: do relato à correção",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-bugs/bugs.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "dep",
+      "type": "frontend",
+      "label": "/solucao-depuracao",
+      "sublabel": "Registra o relato",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao/SKILL.md",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "id": "ins",
+      "type": "backend",
+      "label": "Inspeção Detalhada",
+      "sublabel": "Procura defeitos",
+      "sources": [
+        {
+          "path": "agents/solucao-inspecao-detalhada/SKILL.md",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "Comportamento esperado",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao/SKILL.md",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "bugs",
+      "type": "database",
+      "label": "_solucao_bugs/",
+      "sublabel": "Um bug.md por defeito",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao/SKILL.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "res",
+      "type": "backend",
+      "label": "Resolver",
+      "sublabel": "Reproduz e acha a causa",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "con",
+      "type": "backend",
+      "label": "Considerar",
+      "sublabel": "Debate opcional com juiz",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao-considerar/SKILL.md",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Aprovações do usuário",
+      "sublabel": "Plano, testes e correção",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 103
+        },
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "type": "external",
+      "label": "Código do projeto",
+      "sublabel": "Testes e correção",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "id": "gra",
+      "type": "backend",
+      "label": "Gráfico",
+      "sublabel": "Catálogo e grafo",
+      "sources": [
+        {
+          "path": "agents/solucao-depuracao-grafico/SKILL.md",
+          "line": 36
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "specs",
+      "to": "dep",
+      "label": "Spec do defeito",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao/SKILL.md",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "from": "dep",
+      "to": "bugs",
+      "label": "bug.md",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao/SKILL.md",
+          "line": 122
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ins",
+      "to": "bugs",
+      "label": "Achados aceitos",
+      "citations": [
+        {
+          "path": "agents/solucao-inspecao-detalhada/SKILL.md",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "from": "bugs",
+      "to": "res",
+      "label": "Bug sem DONE.md",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 29
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "res",
+      "to": "con",
+      "label": "Hipóteses em disputa",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "from": "con",
+      "to": "res",
+      "label": "Recomendação",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-considerar/SKILL.md",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "from": "res",
+      "to": "gate",
+      "label": "plano.html",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 101
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "gate",
+      "to": "code",
+      "label": "Aprovado",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-resolver/SKILL.md",
+          "line": 106
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "bugs",
+      "to": "gra",
+      "label": "Lê todos os bug.md",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-grafico/SKILL.md",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "from": "gra",
+      "to": "specs",
+      "label": "Espelho bugs.md",
+      "citations": [
+        {
+          "path": "agents/solucao-depuracao-grafico/SKILL.md",
+          "line": 74
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Bug encerrado",
+      "items": [
+        "Com DONE.md na pasta, o registro vira somente leitura. Se o defeito voltar, abre-se um bug novo."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Views automáticas",
+      "items": [
+        "Depuração, Resolver e Inspeção atualizam o catálogo pelo protocolo do Gráfico."
+      ]
+    }
+  ]
+}

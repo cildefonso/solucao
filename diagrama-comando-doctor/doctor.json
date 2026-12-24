@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando doctor: verificação das skills",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-doctor/doctor.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "doctor",
+      "sublabel": "Opções --fix e --verbose",
+      "sources": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "security",
+      "label": "validator",
+      "sublabel": "Exige instalação",
+      "sources": [
+        {
+          "path": "lib/installer/validator.js",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "type": "backend",
+      "label": "prompts e detector",
+      "sublabel": "Equipes e motores",
+      "sources": [
+        {
+          "path": "lib/installer/prompts.js",
+          "line": 149
+        },
+        {
+          "path": "lib/installer/detector.js",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "backend",
+      "label": "checkSkill",
+      "sublabel": "ok, ausente ou inválida",
+      "sources": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "front",
+      "type": "backend",
+      "label": "skill-frontmatter",
+      "sublabel": "Valida o cabeçalho",
+      "sources": [
+        {
+          "path": "lib/utils/skill-frontmatter.js",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "proj",
+      "type": "database",
+      "label": "Skills do projeto",
+      "sublabel": "Pastas de cada motor",
+      "sources": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "writer",
+      "sublabel": "Reinstala ausentes",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "type": "database",
+      "label": "agents/",
+      "sublabel": "Skills do pacote",
+      "sources": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "external",
+      "label": "Relatório no terminal",
+      "sublabel": "Sai com erro se há problema",
+      "sources": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 188
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "valid",
+      "label": "Lê state.json",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 59
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "valid",
+      "to": "check",
+      "label": "Skills esperadas",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 93
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "teams",
+      "to": "check",
+      "label": "Pastas por motor",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "from": "proj",
+      "to": "check",
+      "label": "SKILL.md",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "from": "check",
+      "to": "front",
+      "label": "Verifica cabeçalho",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "from": "check",
+      "to": "result",
+      "label": "Situação",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 108
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "writer",
+      "label": "Ausente e --fix",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "from": "pkg",
+      "to": "writer",
+      "label": "Cópia original",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "proj",
+      "label": "Reinstala",
+      "citations": [
+        {
+          "path": "lib/commands/doctor.js",
+          "line": 168
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Limite do --fix",
+      "items": [
+        "Só reinstala skills ausentes que existem no pacote. As inválidas não são alteradas."
+      ]
+    }
+  ]
+}

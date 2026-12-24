@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Corporate Stack: Angular e telas por imagem",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-corporate-stack/frontend-telas.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "novo",
+      "type": "backend",
+      "label": "frontend-angular-atual",
+      "sublabel": "Cria a aplicação",
+      "sources": [
+        {
+          "path": "agents/solucao-frontend-angular-atual/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "novo2",
+      "type": "backend",
+      "label": "angular-frontend",
+      "sublabel": "Cria e registra no plano",
+      "sources": [
+        {
+          "path": "agents/solucao-angular-frontend/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "database",
+      "label": "Aplicação Angular",
+      "sublabel": "Projeto do usuário",
+      "sources": [
+        {
+          "path": "agents/solucao-frontend-angular-incremental/SKILL.md",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "inc",
+      "type": "backend",
+      "label": "frontend-angular-incremental",
+      "sublabel": "Nova funcionalidade",
+      "sources": [
+        {
+          "path": "agents/solucao-frontend-angular-incremental/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "inc2",
+      "type": "backend",
+      "label": "angular-incremental-frontend",
+      "sublabel": "Nova, com registro no plano",
+      "sources": [
+        {
+          "path": "agents/solucao-angular-incremental-frontend/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "mig",
+      "type": "backend",
+      "label": "frontend-angular-migracao",
+      "sublabel": "Angular 16 para a atual",
+      "sources": [
+        {
+          "path": "agents/solucao-frontend-angular-migracao/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "pop",
+      "type": "backend",
+      "label": "criar-pop-ups",
+      "sublabel": "Seleção entre resultados",
+      "sources": [
+        {
+          "path": "agents/solucao-criar-pop-ups-funcionalidade/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "type": "backend",
+      "label": "acao-botao-redirecionamento",
+      "sublabel": "Só navegação entre telas",
+      "sources": [
+        {
+          "path": "agents/solucao-implementar-acao-botao-com-redirecionamento/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "imgs",
+      "type": "external",
+      "label": "Imagens de telas",
+      "sublabel": "PNG, JPG ou WEBP",
+      "sources": [
+        {
+          "path": "agents/solucao-imagem-responsiva-web/SKILL.md",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "uma",
+      "type": "backend",
+      "label": "imagem-responsiva-web",
+      "sublabel": "Uma tela",
+      "sources": [
+        {
+          "path": "agents/solucao-imagem-responsiva-web/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "multi",
+      "type": "backend",
+      "label": "multi-imagens-responsiva",
+      "sublabel": "Duas ou mais telas",
+      "sources": [
+        {
+          "path": "agents/solucao-multi-imagens-responsiva-web/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "zip",
+      "type": "database",
+      "label": "Pacote ZIP",
+      "sublabel": "HTML, CSS e JavaScript",
+      "sources": [
+        {
+          "path": "agents/solucao-imagem-responsiva-web/SKILL.md",
+          "line": 4
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "novo",
+      "to": "app",
+      "label": "Cria",
+      "citations": [
+        {
+          "path": "agents/solucao-frontend-angular-atual/SKILL.md",
+          "line": 4
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "novo2",
+      "to": "app",
+      "label": "Cria",
+      "citations": [
+        {
+          "path": "agents/solucao-angular-frontend/SKILL.md",
+          "line": 3
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "inc",
+      "to": "app",
+      "label": "Acrescenta tela",
+      "citations": [
+        {
+          "path": "agents/solucao-frontend-angular-incremental/SKILL.md",
+          "line": 4
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "inc2",
+      "to": "app",
+      "label": "Acrescenta tela",
+      "citations": [
+        {
+          "path": "agents/solucao-angular-incremental-frontend/SKILL.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "from": "mig",
+      "to": "app",
+      "label": "Atualiza versão",
+      "citations": [
+        {
+          "path": "agents/solucao-frontend-angular-migracao/SKILL.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "from": "pop",
+      "to": "app",
+      "label": "Acrescenta pop-up",
+      "citations": [
+        {
+          "path": "agents/solucao-criar-pop-ups-funcionalidade/SKILL.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "from": "bot",
+      "to": "app",
+      "label": "Liga o botão",
+      "citations": [
+        {
+          "path": "agents/solucao-implementar-acao-botao-com-redirecionamento/SKILL.md",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "from": "bot",
+      "to": "inc",
+      "label": "Regra de negócio no destino",
+      "citations": [
+        {
+          "path": "agents/solucao-implementar-acao-botao-com-redirecionamento/SKILL.md",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "from": "imgs",
+      "to": "uma",
+      "label": "Uma imagem",
+      "citations": [
+        {
+          "path": "agents/solucao-imagem-responsiva-web/SKILL.md",
+          "line": 4
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "imgs",
+      "to": "multi",
+      "label": "Sequência de imagens",
+      "citations": [
+        {
+          "path": "agents/solucao-multi-imagens-responsiva-web/SKILL.md",
+          "line": 3
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "uma",
+      "to": "zip",
+      "label": "Projeto web",
+      "citations": [
+        {
+          "path": "agents/solucao-imagem-responsiva-web/SKILL.md",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "from": "multi",
+      "to": "zip",
+      "label": "Protótipo navegável",
+      "citations": [
+        {
+          "path": "agents/solucao-multi-imagens-responsiva-web/SKILL.md",
+          "line": 3
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dois fluxos separados",
+      "items": [
+        "As skills de imagem geram HTML próprio e não alteram a aplicação Angular."
+      ]
+    }
+  ]
+}

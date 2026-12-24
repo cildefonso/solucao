@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando install: instalação no projeto",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-install/install.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "install",
+      "sublabel": "npx solucao install",
+      "sources": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "security",
+      "label": "validator",
+      "sublabel": "Já existe instalação?",
+      "sources": [
+        {
+          "path": "lib/installer/validator.js",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "detect",
+      "type": "backend",
+      "label": "detector",
+      "sublabel": "Descobre os motores de IA",
+      "sources": [
+        {
+          "path": "lib/installer/detector.js",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "id": "prompts",
+      "type": "backend",
+      "label": "prompts",
+      "sublabel": "9 perguntas ao usuário",
+      "sources": [
+        {
+          "path": "lib/installer/prompts.js",
+          "line": 207
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "writer",
+      "sublabel": "Grava os arquivos",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "type": "backend",
+      "label": "policy",
+      "sublabel": "Pastas permitidas",
+      "sources": [
+        {
+          "path": "lib/installer/policy.js",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "type": "database",
+      "label": "agents/ e templates/",
+      "sublabel": "Conteúdo do pacote",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 17
+        },
+        {
+          "path": "lib/installer/writer.js",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "database",
+      "label": "Skills instaladas",
+      "sublabel": ".claude/skills, .agents/skills...",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "database",
+      "label": "Arquivo de entrada",
+      "sublabel": "CLAUDE.md, AGENTS.md...",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/",
+      "sublabel": "state.json, config.toml, plano.md",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "Nome dado na pergunta 7",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 242
+        }
+      ]
+    },
+    {
+      "id": "manifest",
+      "type": "backend",
+      "label": "manifest",
+      "sublabel": "Hash SHA-256 dos arquivos",
+      "sources": [
+        {
+          "path": "lib/installer/manifest.js",
+          "line": 21
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "valid",
+      "label": "Verifica state.json",
+      "citations": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "from": "cmd",
+      "to": "detect",
+      "label": "Detecta motores",
+      "citations": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "from": "detect",
+      "to": "prompts",
+      "label": "Motores pré-marcados",
+      "citations": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "from": "prompts",
+      "to": "writer",
+      "label": "Respostas",
+      "citations": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 85
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "pkg",
+      "to": "writer",
+      "label": "Skills e modelos",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "skills",
+      "label": "Copia skills",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 121
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "policy",
+      "to": "entry",
+      "label": "Regra de escrita",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "entry",
+      "label": "Cria ou mescla",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "state",
+      "label": "Cria estrutura",
+      "citations": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 105
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "writer",
+      "to": "specs",
+      "label": "Cria pasta vazia",
+      "citations": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "from": "writer",
+      "to": "manifest",
+      "label": "Arquivos criados",
+      "citations": [
+        {
+          "path": "lib/commands/install.js",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "from": "manifest",
+      "to": "state",
+      "label": "files-manifest.json",
+      "citations": [
+        {
+          "path": "lib/installer/manifest.js",
+          "line": 31
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Reinstalação",
+      "items": [
+        "Se já houver instalação, o comando pede confirmação; a resposta padrão é não.",
+        "Skills que já existem são mantidas."
+      ]
+    }
+  ]
+}
