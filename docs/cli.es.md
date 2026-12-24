@@ -25,6 +25,30 @@ Formato esperado:
 
 ---
 
+## Teclas y confirmaciones
+
+Desde la versión 1.2.77, todas las preguntas y mensajes del CLI están en portugués. En las listas de selección de `install`, `add-agent` y `add-engine`:
+
+| Tecla | En pantalla | Acción |
+|-------|-------------|--------|
+| `↑` / `↓` | `↑ e ↓` | Navega por la lista |
+| `espacio` | `<espaço>` | Marca o desmarca el elemento |
+| `a` | `<a>` | Marca o desmarca todos |
+| `i` | `<i>` | Invierte la selección |
+| `enter` | `<enter>` | Confirma y continúa |
+
+Las preguntas de sí o no muestran `(S/n)` o `(s/N)`. Responde `s` (*sim*, sí) o `n` (*não*, no); `y` también vale como sí. La letra mayúscula es la respuesta por defecto, que se usa si solo presionas `enter`.
+
+---
+
+## Novedades de la versión 1.2.77
+
+- **CLI en portugués:** las preguntas, los avisos y los mensajes finales de `install`, `add-agent`, `add-engine`, `update`, `status`, `uninstall` y `export-diagrams` ahora están en portugués.
+- **Las confirmaciones aceptan `s`:** antes, solo `y` valía como sí, y cualquier otra letra tomaba la respuesta por defecto.
+- **Todos los agentes tienen descripción:** la lista de `add-agent` ahora explica qué hace cada agente. Antes, 27 agentes mostraban solo su nombre técnico.
+
+---
+
 ## Comandos disponibles
 
 ### `install`
@@ -91,6 +115,8 @@ npx solucao add-agent
 
 Agrega un agente específico al proyecto. Útil si no instalaste todos los agentes en la instalación inicial y ahora quieres incluir, por ejemplo, el Data Master o el Design System.
 
+La lista muestra una breve descripción de cada agente, en portugués. Todos los agentes vienen marcados: presiona `a` para desmarcarlos todos y marca solo los que quieras.
+
 ---
 
 ### `add-engine`
@@ -111,5 +137,13 @@ npx solucao uninstall
 
 Elimina Solucao del proyecto: borra los archivos creados por la instalación.
 
+Pide confirmación dos veces:
+
+1. `Digite "remove" para confirmar a desinstalação`: escribe `remove` para confirmar la desinstalación.
+2. `Remover também a pasta de especificações?`: ¿eliminar también la carpeta de especificaciones? Solo aparece si la carpeta existe, y la respuesta por defecto es no.
+
+!!! warning "Responder `s` elimina las especificaciones"
+    Desde la versión 1.2.77, `s` significa sí en la segunda pregunta y elimina la carpeta de especificaciones. En versiones anteriores, `s` se interpretaba como no.
+
 !!! info "Tus archivos quedan intactos"
-    `uninstall` elimina **solo** lo que Solucao creó. Ningún archivo original del proyecto es tocado. Las especificaciones generadas en `_solucao_sdd/` también se conservan por defecto.
+    `uninstall` elimina **solo** lo que Solucao creó. Ningún archivo original del proyecto es tocado. Las especificaciones generadas en `_solucao_sdd/` también se conservan, salvo que elijas eliminarlas en la segunda pregunta.

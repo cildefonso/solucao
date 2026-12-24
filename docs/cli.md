@@ -25,6 +25,30 @@ Expected format:
 
 ---
 
+## Keys and confirmations
+
+Since version 1.2.77, all CLI prompts and messages are in Portuguese. In the selection lists of `install`, `add-agent` and `add-engine`:
+
+| Key | On screen | Action |
+|-----|-----------|--------|
+| `↑` / `↓` | `↑ e ↓` | Move through the list |
+| `space` | `<espaço>` | Select or clear the item |
+| `a` | `<a>` | Select or clear all items |
+| `i` | `<i>` | Invert the selection |
+| `enter` | `<enter>` | Confirm and continue |
+
+Yes/no questions show `(S/n)` or `(s/N)`. Answer `s` (*sim*, yes) or `n` (*não*, no); `y` also works as yes. The uppercase letter is the default, used when you just press `enter`.
+
+---
+
+## What's new in 1.2.77
+
+- **CLI in Portuguese:** the prompts, warnings and final messages of `install`, `add-agent`, `add-engine`, `update`, `status`, `uninstall` and `export-diagrams` are now in Portuguese.
+- **Confirmations accept `s`:** before, only `y` counted as yes, and any other letter fell back to the default answer.
+- **Every agent has a description:** the `add-agent` list now explains what each agent does. Before, 27 agents showed only their technical name.
+
+---
+
 ## Available commands
 
 ### `install`
@@ -91,6 +115,8 @@ npx solucao add-agent
 
 Adds a specific agent to the project. Useful if you didn't install all agents during the initial installation and now want to include, for example, Data Master or Design System.
 
+The list shows a short description of each agent, in Portuguese. All agents come selected: press `a` to clear them all, then select only the ones you want.
+
 ---
 
 ### `add-engine`
@@ -111,5 +137,13 @@ npx solucao uninstall
 
 Removes Solucao from the project: deletes the files created by the installation (`.solucao/`, `.agents/skills/solucao-*/`, engine entry files).
 
+It asks for confirmation twice:
+
+1. `Digite "remove" para confirmar a desinstalação`: type `remove` to confirm the uninstallation.
+2. `Remover também a pasta de especificações?`: also delete the specifications folder? This appears only if the folder exists, and the default is no.
+
+!!! warning "Answering `s` deletes the specifications"
+    Since 1.2.77, `s` means yes in the second question and deletes the specifications folder. In earlier versions, `s` was treated as no.
+
 !!! info "Your files stay intact"
-    `uninstall` removes **only** what Solucao created. No original project file is touched. Specifications generated in `_solucao_sdd/` are also preserved by default.
+    `uninstall` removes **only** what Solucao created. No original project file is touched. Specifications generated in `_solucao_sdd/` are also preserved, unless you choose to delete them in the second question.

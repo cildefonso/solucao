@@ -57,7 +57,37 @@ O instalador irá:
 > Solução **nunca exclui nem modifica** os arquivos existentes em seu projeto.
 > Os agentes gravam apenas em `.solucao/` e na pasta de saída (`_solucao_sdd/`, por padrão).
 
+### Teclas do instalador
+
+Nas listas de seleção do `install`, do `add-agent` e do `add-engine`:
+
+| Tecla | Ação |
+|-------|------|
+| `↑` / `↓` | Navega pela lista |
+| `espaço` | Marca ou desmarca o item |
+| `a` | Marca ou desmarca todos |
+| `i` | Inverte a seleção |
+| `enter` | Confirma e continua |
+
+Nas perguntas de sim ou não, responda `s` ou `n`. A letra maiúscula indica a resposta padrão, usada quando você apenas pressiona `enter`: em `(S/n)` é sim, em `(s/N)` é não.
+
 **Requisitos:** Node.js 18+
+
+---
+
+## Novidades da versão 1.2.77
+
+- **Comandos em português:** instruções, perguntas, avisos e mensagens finais de `install`, `add-agent`, `add-engine`, `update`, `status`, `uninstall` e `export-diagrams`.
+- **Confirmações aceitam `s`:** as perguntas de sim ou não agora reconhecem `s` e `sim`. Antes, só `y` valia como sim, e qualquer outra letra assumia a resposta padrão. O `y` continua funcionando.
+- **Descrição em todos os agentes:** a lista do `add-agent` explica o que cada agente faz. Antes, 27 deles apareciam só com o nome técnico.
+
+> **Atenção no `uninstall`:** responder `s` à pergunta sobre a pasta de especificações agora exclui essa pasta. Nas versões anteriores, `s` era entendido como não.
+
+Para atualizar um projeto que já usa a Solução:
+
+```bash
+npx --prefer-online solucao@latest update
+```
 
 ---
 
@@ -419,7 +449,7 @@ npx solucao uninstall    # Remove o Solução do projeto
 ```
 
 O comando `update` identifica, por meio de SHA-256, os arquivos que você modificou e nunca sobrescreve personalizações.
-O comando `uninstall` remove apenas os arquivos criados pelo Solução — nada do projeto legado é afetado.
+O comando `uninstall` remove apenas os arquivos criados pelo Solução — nada do projeto legado é afetado. Para confirmar, digite `remove`. Se a pasta de especificações (`_solucao_sdd/`, por padrão) existir, ele pergunta separadamente se deve excluí-la; o padrão é mantê-la.
 
 ---
 

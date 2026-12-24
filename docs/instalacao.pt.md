@@ -16,6 +16,8 @@ Na raiz do projeto legado que você quer analisar:
 npx github:cildefonso/solucao install
 ```
 
+![Instalador do Solucao na tela de seleção de motores](img/solucao-installer.png)
+
 O instalador faz tudo isso pra você:
 
 1. Detecta as engines de IA presentes no ambiente (Claude Code, Codex, Cursor, Gemini CLI, Windsurf)
@@ -25,6 +27,9 @@ O instalador faz tudo isso pra você:
 5. Cria o arquivo de entrada da engine escolhida (`CLAUDE.md`, `AGENTS.md`, etc.)
 6. Cria a estrutura `.solucao/` com estado, configuração e plano
 7. Gera o manifesto SHA-256 para atualizações seguras no futuro
+
+!!! tip "Teclas do instalador"
+    Use `espaço` para marcar, `a` para marcar ou desmarcar todos e `enter` para continuar. Veja [Teclas e confirmações](cli.md#teclas-e-confirmacoes).
 
 É tipo um `npm install`, mas para o seu time de agentes de engenharia solucao.
 

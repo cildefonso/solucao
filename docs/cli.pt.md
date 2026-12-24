@@ -25,6 +25,30 @@ Formato esperado:
 
 ---
 
+## Teclas e confirmações
+
+Nas listas de seleção do `install`, do `add-agent` e do `add-engine`:
+
+| Tecla | Ação |
+|-------|------|
+| `↑` / `↓` | Navega pela lista |
+| `espaço` | Marca ou desmarca o item |
+| `a` | Marca ou desmarca todos |
+| `i` | Inverte a seleção |
+| `enter` | Confirma e continua |
+
+As perguntas de sim ou não mostram `(S/n)` ou `(s/N)`. Responda `s` ou `n`; `y` também vale como sim. A letra maiúscula é a resposta padrão, usada quando você apenas pressiona `enter`.
+
+---
+
+## Novidades da versão 1.2.77
+
+- **CLI em português:** as perguntas, os avisos e as mensagens finais de `install`, `add-agent`, `add-engine`, `update`, `status`, `uninstall` e `export-diagrams` agora estão em português.
+- **As confirmações aceitam `s`:** antes, só `y` valia como sim, e qualquer outra letra assumia a resposta padrão.
+- **Todos os agentes têm descrição:** a lista do `add-agent` agora explica o que cada agente faz. Antes, 27 agentes mostravam só o nome técnico.
+
+---
+
 ## Comandos disponíveis
 
 ### `install`
@@ -91,6 +115,8 @@ npx solucao add-agent
 
 Adiciona um agente específico ao projeto. Útil se você não instalou todos os agentes na instalação inicial e agora quer incluir, por exemplo, o Data Master ou o Design System.
 
+A lista mostra uma breve descrição de cada agente. Todos os agentes vêm marcados: pressione `a` para desmarcar todos e marque só os que quiser.
+
 ---
 
 ### `add-engine`
@@ -111,5 +137,13 @@ npx solucao uninstall
 
 Remove o Solucao do projeto: apaga os arquivos criados pela instalação (`.solucao/`, `.agents/skills/solucao-*/`, os arquivos de entrada das engines).
 
+Ele pede confirmação duas vezes:
+
+1. `Digite "remove" para confirmar a desinstalação`: digite `remove` para confirmar.
+2. `Remover também a pasta de especificações?`: só aparece se a pasta existir, e a resposta padrão é não.
+
+!!! warning "Responder `s` exclui as especificações"
+    Desde a versão 1.2.77, `s` significa sim na segunda pergunta e exclui a pasta de especificações. Nas versões anteriores, `s` era entendido como não.
+
 !!! info "Seus arquivos continuam intactos"
-    O `uninstall` remove **apenas** o que o Solucao criou. Nenhum arquivo original do projeto é tocado. As especificações geradas em `_solucao_sdd/` também são preservadas por padrão.
+    O `uninstall` remove **apenas** o que o Solucao criou. Nenhum arquivo original do projeto é tocado. As especificações geradas em `_solucao_sdd/` também são preservadas, a menos que você escolha excluí-las na segunda pergunta.
