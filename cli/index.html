@@ -483,6 +483,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keys-and-confirmations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys and confirmations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-new-in-1277" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's new in 1.2.77
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#available-commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2201,6 +2223,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keys-and-confirmations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys and confirmations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-new-in-1277" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's new in 1.2.77
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#available-commands" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2337,6 +2381,53 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  Framework de Engenharia Solução Baseado em IA
 </code></pre></div>
 <hr />
+<h2 id="keys-and-confirmations">Keys and confirmations<a class="headerlink" href="#keys-and-confirmations" title="Permanent link">&para;</a></h2>
+<p>Since version 1.2.77, all CLI prompts and messages are in Portuguese. In the selection lists of <code>install</code>, <code>add-agent</code> and <code>add-engine</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>On screen</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> / <code>↓</code></td>
+<td><code>↑ e ↓</code></td>
+<td>Move through the list</td>
+</tr>
+<tr>
+<td><code>space</code></td>
+<td><code>&lt;espaço&gt;</code></td>
+<td>Select or clear the item</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>&lt;a&gt;</code></td>
+<td>Select or clear all items</td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td><code>&lt;i&gt;</code></td>
+<td>Invert the selection</td>
+</tr>
+<tr>
+<td><code>enter</code></td>
+<td><code>&lt;enter&gt;</code></td>
+<td>Confirm and continue</td>
+</tr>
+</tbody>
+</table>
+<p>Yes/no questions show <code>(S/n)</code> or <code>(s/N)</code>. Answer <code>s</code> (<em>sim</em>, yes) or <code>n</code> (<em>não</em>, no); <code>y</code> also works as yes. The uppercase letter is the default, used when you just press <code>enter</code>.</p>
+<hr />
+<h2 id="whats-new-in-1277">What's new in 1.2.77<a class="headerlink" href="#whats-new-in-1277" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>CLI in Portuguese:</strong> the prompts, warnings and final messages of <code>install</code>, <code>add-agent</code>, <code>add-engine</code>, <code>update</code>, <code>status</code>, <code>uninstall</code> and <code>export-diagrams</code> are now in Portuguese.</li>
+<li><strong>Confirmations accept <code>s</code>:</strong> before, only <code>y</code> counted as yes, and any other letter fell back to the default answer.</li>
+<li><strong>Every agent has a description:</strong> the <code>add-agent</code> list now explains what each agent does. Before, 27 agents showed only their technical name.</li>
+</ul>
+<hr />
 <h2 id="available-commands">Available commands<a class="headerlink" href="#available-commands" title="Permanent link">&para;</a></h2>
 <h3 id="install"><code>install</code><a class="headerlink" href="#install" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npx<span class="w"> </span>github:cildefonso/solucao<span class="w"> </span>install
@@ -2377,6 +2468,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npx<span class="w"> </span>solucao<span class="w"> </span>add-agent
 </code></pre></div>
 <p>Adds a specific agent to the project. Useful if you didn't install all agents during the initial installation and now want to include, for example, Data Master or Design System.</p>
+<p>The list shows a short description of each agent, in Portuguese. All agents come selected: press <code>a</code> to clear them all, then select only the ones you want.</p>
 <hr />
 <h3 id="add-engine"><code>add-engine</code><a class="headerlink" href="#add-engine" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npx<span class="w"> </span>solucao<span class="w"> </span>add-engine
@@ -2387,9 +2479,18 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>npx<span class="w"> </span>solucao<span class="w"> </span>uninstall
 </code></pre></div>
 <p>Removes Solucao from the project: deletes the files created by the installation (<code>.solucao/</code>, <code>.agents/skills/solucao-*/</code>, engine entry files).</p>
+<p>It asks for confirmation twice:</p>
+<ol>
+<li><code>Digite "remove" para confirmar a desinstalação</code>: type <code>remove</code> to confirm the uninstallation.</li>
+<li><code>Remover também a pasta de especificações?</code>: also delete the specifications folder? This appears only if the folder exists, and the default is no.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Answering <code>s</code> deletes the specifications</p>
+<p>Since 1.2.77, <code>s</code> means yes in the second question and deletes the specifications folder. In earlier versions, <code>s</code> was treated as no.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Your files stay intact</p>
-<p><code>uninstall</code> removes <strong>only</strong> what Solucao created. No original project file is touched. Specifications generated in <code>_solucao_sdd/</code> are also preserved by default.</p>
+<p><code>uninstall</code> removes <strong>only</strong> what Solucao created. No original project file is touched. Specifications generated in <code>_solucao_sdd/</code> are also preserved, unless you choose to delete them in the second question.</p>
 </div>
 
 

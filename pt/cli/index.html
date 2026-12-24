@@ -483,6 +483,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#teclas-e-confirmacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teclas e confirmações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#novidades-da-versao-1277" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Novidades da versão 1.2.77
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#comandos-disponiveis" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2201,6 +2223,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#teclas-e-confirmacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teclas e confirmações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#novidades-da-versao-1277" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Novidades da versão 1.2.77
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#comandos-disponiveis" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2337,6 +2381,47 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  Framework de Engenharia Solução Baseado em IA
 </code></pre></div>
 <hr />
+<h2 id="teclas-e-confirmacoes">Teclas e confirmações<a class="headerlink" href="#teclas-e-confirmacoes" title="Permanent link">&para;</a></h2>
+<p>Nas listas de seleção do <code>install</code>, do <code>add-agent</code> e do <code>add-engine</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> / <code>↓</code></td>
+<td>Navega pela lista</td>
+</tr>
+<tr>
+<td><code>espaço</code></td>
+<td>Marca ou desmarca o item</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>Marca ou desmarca todos</td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td>Inverte a seleção</td>
+</tr>
+<tr>
+<td><code>enter</code></td>
+<td>Confirma e continua</td>
+</tr>
+</tbody>
+</table>
+<p>As perguntas de sim ou não mostram <code>(S/n)</code> ou <code>(s/N)</code>. Responda <code>s</code> ou <code>n</code>; <code>y</code> também vale como sim. A letra maiúscula é a resposta padrão, usada quando você apenas pressiona <code>enter</code>.</p>
+<hr />
+<h2 id="novidades-da-versao-1277">Novidades da versão 1.2.77<a class="headerlink" href="#novidades-da-versao-1277" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>CLI em português:</strong> as perguntas, os avisos e as mensagens finais de <code>install</code>, <code>add-agent</code>, <code>add-engine</code>, <code>update</code>, <code>status</code>, <code>uninstall</code> e <code>export-diagrams</code> agora estão em português.</li>
+<li><strong>As confirmações aceitam <code>s</code>:</strong> antes, só <code>y</code> valia como sim, e qualquer outra letra assumia a resposta padrão.</li>
+<li><strong>Todos os agentes têm descrição:</strong> a lista do <code>add-agent</code> agora explica o que cada agente faz. Antes, 27 agentes mostravam só o nome técnico.</li>
+</ul>
+<hr />
 <h2 id="comandos-disponiveis">Comandos disponíveis<a class="headerlink" href="#comandos-disponiveis" title="Permanent link">&para;</a></h2>
 <h3 id="install"><code>install</code><a class="headerlink" href="#install" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npx<span class="w"> </span>github:cildefonso/solucao<span class="w"> </span>install
@@ -2377,6 +2462,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npx<span class="w"> </span>solucao<span class="w"> </span>add-agent
 </code></pre></div>
 <p>Adiciona um agente específico ao projeto. Útil se você não instalou todos os agentes na instalação inicial e agora quer incluir, por exemplo, o Data Master ou o Design System.</p>
+<p>A lista mostra uma breve descrição de cada agente. Todos os agentes vêm marcados: pressione <code>a</code> para desmarcar todos e marque só os que quiser.</p>
 <hr />
 <h3 id="add-engine"><code>add-engine</code><a class="headerlink" href="#add-engine" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npx<span class="w"> </span>solucao<span class="w"> </span>add-engine
@@ -2387,9 +2473,18 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>npx<span class="w"> </span>solucao<span class="w"> </span>uninstall
 </code></pre></div>
 <p>Remove o Solucao do projeto: apaga os arquivos criados pela instalação (<code>.solucao/</code>, <code>.agents/skills/solucao-*/</code>, os arquivos de entrada das engines).</p>
+<p>Ele pede confirmação duas vezes:</p>
+<ol>
+<li><code>Digite "remove" para confirmar a desinstalação</code>: digite <code>remove</code> para confirmar.</li>
+<li><code>Remover também a pasta de especificações?</code>: só aparece se a pasta existir, e a resposta padrão é não.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Responder <code>s</code> exclui as especificações</p>
+<p>Desde a versão 1.2.77, <code>s</code> significa sim na segunda pergunta e exclui a pasta de especificações. Nas versões anteriores, <code>s</code> era entendido como não.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Seus arquivos continuam intactos</p>
-<p>O <code>uninstall</code> remove <strong>apenas</strong> o que o Solucao criou. Nenhum arquivo original do projeto é tocado. As especificações geradas em <code>_solucao_sdd/</code> também são preservadas por padrão.</p>
+<p>O <code>uninstall</code> remove <strong>apenas</strong> o que o Solucao criou. Nenhum arquivo original do projeto é tocado. As especificações geradas em <code>_solucao_sdd/</code> também são preservadas, a menos que você escolha excluí-las na segunda pergunta.</p>
 </div>
 
 
