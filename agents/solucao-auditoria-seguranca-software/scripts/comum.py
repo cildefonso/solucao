@@ -18,6 +18,9 @@ SITUACOES = ["PENDENTE", "EM_ANDAMENTO", "VERIFICADO", "NAO_APLICAVEL", "NAO_VER
 IGNORAR_DIRS = {".git", "node_modules", "vendor", "dist", "build", "target", ".venv", "venv",
                 "__pycache__", ".next", ".gradle", ".terraform", "coverage", ".idea"}
 MAX_ARQUIVO = 1_500_000
+# Pasta criada por iniciar.py na raiz do projeto: auditoria-seguranca-AAAAMMDD-HHMMSS
+PREFIXO_SAIDA = "auditoria-seguranca-"
+RE_PASTA_SAIDA = re.compile(r"^auditoria-seguranca-\d{8}-\d{6}$")
 
 for fluxo in (sys.stdout, sys.stderr):
     if hasattr(fluxo, "reconfigure"):
@@ -156,7 +159,8 @@ class Fonte:
             return [(c, t) for c, (_, t) in self._blobs.items()]
         saida = []
         for base, dirs, arqs in os.walk(self.repo, followlinks=False):
-            dirs[:] = [d for d in dirs if d not in IGNORAR_DIRS and not Path(base, d).is_symlink()]
+            dirs[:] = [d for d in dirs if d not in IGNORAR_DIRS and not Path(base, d).is_symlink()
+                       and not (Path(base) == self.repo and RE_PASTA_SAIDA.match(d))]
             for a in arqs:
                 p = Path(base, a)
                 if not p.is_symlink() and p.is_file():

@@ -19,9 +19,19 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $scriptDir   = Split-Path -Parent $PSCommandPath
-$projectRoot = (Resolve-Path (Join-Path $scriptDir '..\..')).Path
+$projectRoot = (Resolve-Path (Join-Path $scriptDir '..\..\..')).Path
 $solucaoDir  = Join-Path $projectRoot '.solucao'
-$sddDir      = Join-Path $projectRoot '_solucao_sdd'
+$sddName     = '_solucao_sdd'
+$statePath   = Join-Path $projectRoot '.solucao\state.json'
+if (Test-Path -LiteralPath $statePath) {
+  try {
+    $configured = (Get-Content -LiteralPath $statePath -Raw -Encoding utf8 | ConvertFrom-Json).output_folder
+    if ($configured) { $sddName = $configured }
+  } catch {
+    # state.json invalido, mantem a pasta padrao
+  }
+}
+$sddDir      = Join-Path $projectRoot $sddName
 $forwardDir  = Join-Path $projectRoot '_solucao_forward'
 $active      = Join-Path $solucaoDir 'active-requisitos.json'
 
@@ -65,7 +75,7 @@ function Test-One {
       }
     }
     'sdd' {
-      if (-not (Test-Path -LiteralPath $sddDir -PathType Container)) { $missing.Add('sdd') | Out-Null }
+      if (-not (Get-ChildItem -LiteralPath $sddDir -Force -ErrorAction SilentlyContinue | Select-Object -First 1)) { $missing.Add('sdd') | Out-Null }
     }
     'principios' {
       if (-not (Test-Path -LiteralPath (Join-Path $solucaoDir 'principios.md'))) { $missing.Add('principios') | Out-Null }

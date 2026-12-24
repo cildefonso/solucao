@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cria a pasta da auditoria e mantém a matriz de cobertura.
 
-  iniciar.py --repo CAMINHO --saida PASTA --modo {rapido,padrao,completo,diff} --solicitante "NOME" [--base REF]
+  iniciar.py --repo CAMINHO --modo {rapido,padrao,completo,diff} --solicitante "NOME" [--base REF] [--saida PASTA]
+      sem --saida, cria auditoria-seguranca-AAAAMMDD-HHMMSS na raiz do projeto
   iniciar.py --saida PASTA --expandir                      cria as linhas por endpoint do inventário
   iniciar.py --saida PASTA --nao-aplicavel "K8S=motivo"    marca um domínio ou requisito
 """
@@ -10,7 +11,7 @@ import datetime
 import os
 from pathlib import Path
 
-from comum import (Fonte, catalogo, git, gravar, gravar_json, gravar_matriz, ler_json, ler_matriz,
+from comum import (PREFIXO_SAIDA, RE_PASTA_SAIDA, Fonte, catalogo, git, gravar, gravar_json, gravar_matriz, ler_json, ler_matriz,
                    resolver_commit, sair)
 
 AMEACAS = """# Modelo de ameaças
@@ -56,11 +57,12 @@ def criar(a):
     repo = Path(a.repo).resolve()
     if not repo.is_dir():
         sair(f"repositório não encontrado: {repo}")
-    saida = Path(a.saida).resolve()
+    carimbo = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    saida = Path(a.saida).resolve() if a.saida else repo / f"{PREFIXO_SAIDA}{carimbo}"
     if (saida / "contexto.json").exists():
         sair("já existe uma auditoria nessa pasta; retome-a ou escolha outra")
-    if saida.is_relative_to(repo) and not a.permitir_dentro:
-        sair("a saída fica dentro do repositório auditado. Escolha outra pasta ou, se o usuário pediu, use --permitir-dentro")
+    if a.saida and saida.is_relative_to(repo) and not a.permitir_dentro:
+        sair("a saída fica dentro do repositório auditado. Omita --saida para usar a pasta padrão, escolha outra ou, se o usuário pediu, use --permitir-dentro")
     if a.modo == "diff" and not a.base:
         sair("o modo diff exige --base")
 
@@ -80,6 +82,9 @@ def criar(a):
         if a.modo == "diff":
             sair("o modo diff exige um repositório Git")
         limitacoes.append("Análise da árvore de arquivos, sem commit; o histórico não foi avaliado.")
+        anteriores = sorted(p.name for p in repo.iterdir() if p.is_dir() and RE_PASTA_SAIDA.match(p.name))
+        if anteriores:
+            limitacoes.append("Pastas de auditorias anteriores não analisadas: " + ", ".join(anteriores) + ".")
     if a.modo in ("rapido", "diff"):
         limitacoes.append(f"Modo {a.modo}: somente requisitos essenciais foram incluídos na matriz.")
     base = None
@@ -97,6 +102,9 @@ def criar(a):
         os.chmod(saida, 0o700)
     except OSError:
         pass
+    if saida.is_relative_to(repo):
+        # achado aberto é sensível: a pasta se ignora no Git sem alterar o .gitignore do projeto
+        gravar(saida / ".gitignore", "*\n")
     sel = selecionados(catalogo(), a.modo)
     gravar_json(saida / "contexto.json", {
         "versaoEsquema": "1.0", "projeto": a.projeto or repo.name, "repositorio": str(repo),
@@ -159,7 +167,7 @@ def nao_aplicavel(saida, itens):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--saida", required=True)
+    p.add_argument("--saida")
     p.add_argument("--repo")
     p.add_argument("--ref", default="HEAD")
     p.add_argument("--base")
@@ -173,6 +181,8 @@ def main():
     p.add_argument("--nao-aplicavel", action="append", default=[])
     a = p.parse_args()
     if a.expandir or a.nao_aplicavel:
+        if not a.saida:
+            p.error("--expandir e --nao-aplicavel exigem --saida com a pasta da auditoria")
         if a.nao_aplicavel:
             nao_aplicavel(Path(a.saida), a.nao_aplicavel)
         if a.expandir:

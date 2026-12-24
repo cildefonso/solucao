@@ -33,6 +33,26 @@ A auditoria opera sob o princípio de **Fato Comprovado**: não relata vulnerabi
 
 ---
 
+## Pasta de Saída (`OUT`)
+
+Antes de iniciar a auditoria, crie na **raiz do projeto auditado** a pasta `auditoria-seguranca-AAAAMMDD-HHMMSS`, com a data e a hora locais do início. Neste documento, `OUT` é essa pasta.
+
+```bash
+# Linux/macOS, na raiz do projeto
+OUT="auditoria-seguranca-$(date +%Y%m%d-%H%M%S)"; mkdir "$OUT" && printf '*\n' > "$OUT/.gitignore"; echo "$OUT"
+```
+
+```powershell
+# Windows, na raiz do projeto
+$OUT = "auditoria-seguranca-$(Get-Date -Format 'yyyyMMdd-HHmmss')"; New-Item -ItemType Directory $OUT | Out-Null; Set-Content "$OUT\.gitignore" '*' -Encoding ascii; $OUT
+```
+
+- Crie a pasta uma única vez por auditoria, anote o nome exibido e use-o em todos os passos. Uma nova auditoria cria outra pasta.
+- Grave todos os arquivos da auditoria somente em `OUT`. O `.gitignore` interno mantém falhas ainda abertas e o `.venv` fora dos commits; não o remova sem pedido do usuário.
+- Não inclua pastas `auditoria-seguranca-*` da raiz no código auditado.
+
+---
+
 ## 1. Fase 1: Reconhecimento e Adaptação Contextual à Stack
 
 Antes de iniciar a busca por falhas, o agente **DEVE INSPECIONAR O REPOSITÓRIO** para detectar a composição tecnológica e definir a matriz de equivalência:
@@ -126,13 +146,13 @@ Para evitar qualquer falso positivo ou ruído na entrega:
 ## 4. Fase 3: Geração Automatizada do Relatório em PDF
 
 A skill deve gerar um relatório executivo e técnico em PDF no caminho:
-`docs/security-audit/relatorio-auditoria-seguranca.pdf`
+`OUT/relatorio-auditoria-seguranca.pdf`
 
 ### 4.1. Requisitos Técnicos de Execução Isolada
 - **NUNCA instalar pacotes globalmente na máquina**.
-- Utilizar um ambiente Python isolado (`.venv` criado temporariamente ou reaproveitado dentro de `docs/security-audit/.venv`) contendo as bibliotecas `reportlab` e `matplotlib` para compor o documento e renderizar os gráficos de rosca e barras.
+- Utilizar um ambiente Python isolado (`OUT/.venv`) contendo as bibliotecas `reportlab` e `matplotlib` para compor o documento e renderizar os gráficos de rosca e barras.
 - Caso o ambiente já disponha de Chromium headless, Pandoc ou ferramenta equivalente compatível com a stack local, a conversão HTML5/CSS Print para PDF também é aceita, desde que respeite rigorosamente o padrão visual A4.
-- O script gerador DEVE ser salvo em `docs/security-audit/generate_audit_report.py` para permitir que o usuário regere o relatório a qualquer momento com um único comando.
+- O script gerador DEVE ser salvo em `OUT/generate_audit_report.py` para permitir que o usuário regere o relatório a qualquer momento com um único comando.
 
 ### 4.2. Estrutura e Identidade Visual do PDF (Padrão A4)
 - **Margens**: ~2 cm em todas as bordas.
@@ -210,20 +230,22 @@ graph TD
 ```
 
 ### Passo 1: Detecção e Mapeamento
+Crie a pasta `OUT` conforme a seção [Pasta de Saída](#pasta-de-saída-out). Depois:
+
 Identifique `pom.xml`, `package.json`, `requirements.txt`, `Dockerfile`, configurações e mapeie o pacote corporativo (ex: `br.com.imac.<projeto>.api`).
 
 ### Passo 2: Execução das Varreduras
 Use buscas por padrões (`grep_search` / `file_search`) para encontrar pontos sensíveis em DAOs, Services, Resources/Controllers, templates e arquivos de configuração.
 
 ### Passo 3: Geração do Script e PDF
-Crie `docs/security-audit/generate_audit_report.py` utilizando o template padrão em [pdf-generator-template.py](./references/pdf-generator-template.py), instale em ambiente isolado as dependências (`reportlab`, `matplotlib`) e execute o script.
+Crie `OUT/generate_audit_report.py` utilizando o template padrão em [pdf-generator-template.py](./references/pdf-generator-template.py), instale em ambiente isolado as dependências (`reportlab`, `matplotlib`) e execute o script. Sem argumento, ele grava o PDF na própria pasta `OUT`.
 
 ### Passo 4: Verificação da Integridade
-Valide se `docs/security-audit/relatorio-auditoria-seguranca.pdf` foi gerado sem erros, verifique o número de páginas e assegure que os gráficos estão legíveis e bem formatados.
+Valide se `OUT/relatorio-auditoria-seguranca.pdf` foi gerado sem erros, verifique o número de páginas e assegure que os gráficos estão legíveis e bem formatados.
 
 ### Passo 5: Entrega Final
 Apresente no chat:
-1. Caminho do PDF gerado.
+1. Caminho da pasta `OUT` e do PDF gerado.
 2. Tabela resumida de achados linha a linha.
 3. Relação dos pontos fortes auditados.
 4. Lista de todos os arquivos criados ou atualizados.

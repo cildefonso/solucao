@@ -297,5 +297,7 @@ if __name__ == "__main__":
             }
         ]
     }
-    destino = sys.argv[1] if len(sys.argv) > 1 else "relatorio-auditoria-seguranca.pdf"
+    # Sem argumento, grava ao lado do script (pasta auditoria-seguranca-AAAAMMDD-HHMMSS)
+    pasta_saida = os.path.dirname(os.path.abspath(__file__))
+    destino = sys.argv[1] if len(sys.argv) > 1 else os.path.join(pasta_saida, "relatorio-auditoria-seguranca.pdf")
     compilar_relatorio_pdf(destino, exemplo_dados)

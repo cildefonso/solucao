@@ -32,16 +32,18 @@ Se o pedido não deixar claro, use `rapido` para pedido informal e `padrao` para
 
 ## Fluxo
 
-`SKILL` é a pasta desta skill; `OUT`, uma pasta de saída **fora** do repositório. Scripts exigem Python 3.9+; só o PDF precisa de `reportlab`. Em ambiente sem execução de código, siga o mesmo fluxo manualmente e diga que a validação automática não ocorreu.
+`SKILL` é a pasta desta skill; `OUT`, a pasta `auditoria-seguranca-AAAAMMDD-HHMMSS` (data e hora locais do início) que `iniciar.py` cria na raiz do projeto auditado. Cada auditoria tem a sua. Scripts exigem Python 3.9+; só o PDF precisa de `reportlab`. Em ambiente sem execução de código, crie a pasta com o mesmo nome e um `.gitignore` contendo `*`, siga o mesmo fluxo manualmente e diga que a validação automática não ocorreu.
 
 ### 1. Preparar
 
 Leia `references/execucao-segura.md`. Depois:
 
 ```bash
-python3 SKILL/scripts/iniciar.py --repo REPO --saida OUT --modo padrao --solicitante "Nome"
+python3 SKILL/scripts/iniciar.py --repo REPO --modo padrao --solicitante "Nome"
 # diff: --modo diff --base main
 ```
+
+O script informa o caminho em `Auditoria criada em ...`: use-o como `OUT` em todos os comandos seguintes. Não crie outra pasta para a mesma auditoria. Só passe `--saida` se o usuário pedir outro local.
 
 ### 2. Reconhecer
 
@@ -96,7 +98,7 @@ Erro de trecho ou linha significa que a evidência está errada: volte ao códig
 
 ### 6. Entregar
 
-Na conversa: os achados mais graves em linguagem clara, a cobertura, o que ficou de fora e a primeira ação recomendada. Não publique issues nem compartilhe o relatório sem autorização específica.
+Na conversa: os achados mais graves em linguagem clara, o caminho de `OUT`, a cobertura, o que ficou de fora e a primeira ação recomendada. Não publique issues nem compartilhe o relatório sem autorização específica.
 
 ## Reteste
 
