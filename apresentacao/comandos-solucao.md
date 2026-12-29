@@ -1,6 +1,6 @@
 # Comandos do Solucao
 
-Guia de consulta dos comandos do Solucao, versão 1.2.83. Há dois tipos:
+Guia de consulta dos comandos do Solucao, versão 1.2.84. Há dois tipos:
 
 | Tipo | Onde usar | Para que serve |
 |---|---|---|
@@ -343,5 +343,5 @@ Instale com `add-agent`, se precisar.
 | Uma skill está faltando | Execute `doctor`. Se ela foi instalada e sumiu, use `doctor --fix`; se nunca foi instalada, use `add-agent` |
 | O `--gui` foi usado, mas os menus apareceram no terminal | Execute somente a linha que termina com `--gui`. Se as duas linhas forem coladas juntas, a primeira abre os menus |
 | O `--gui` não abre a janela, mesmo sozinho | No `install`, use `--gui=navegador` (versão 1.2.83 ou superior). O aviso "Não foi possível" no terminal mostra o motivo |
-| O `--gui` não tem efeito e nenhum aviso aparece | Confira a versão com `--version`: o `install` exige a 1.2.80 ou superior; os demais, a 1.2.81 |
+| O `--gui` não tem efeito e nenhum aviso aparece | O computador pode estar usando uma versão antiga. Confira com `--version` ou, a partir da 1.2.84, no início da instalação: o `install` exige a 1.2.80 ou superior; os demais, a 1.2.81 |
 | O PDF da auditoria de segurança não é gerado | Instale a biblioteca necessária: `python -m pip install reportlab` |
