@@ -18,7 +18,7 @@ O orquestrador central (o próprio Solucao) coordena quem entra quando, em que o
 | **Documentation Team** | Renderiza o conhecimento extraído como mini-site HTML autocontido. Veja [Time de Documentação](../documentation/index.md). | Marcado por padrão |
 | **Bug Agents** | Rastreia, debate e corrige defeitos com rastreabilidade causal até as specs. Veja [Bug Agents](../bugs/index.md). | Sempre instalado |
 | **Corporate Stack** | Criam, evoluem e migram aplicações na stack corporativa: frontend Angular, microsserviços Java Quarkus, contratos Postman, telas a partir de imagens e auditoria de segurança de código. Veja [Corporate Stack](../corporate/index.md). | Marcado por padrão |
-| **Translators N8N->Specs->Python** | Adaptadores que transformam artefatos estruturados (ex.: workflow N8N) em specs. Veja [N8N Translator](n8n.md). | Desmarcado |
+| **Translators N8N->Specs->Python** | Adaptadores que transformam artefatos estruturados (ex.: workflow N8N) em specs. Veja [N8N Translator](n8n.md). | Marcado por padrão |
 
 As tabelas abaixo detalham os agentes que compõem o Team **Solucao Agents Core**.
 
