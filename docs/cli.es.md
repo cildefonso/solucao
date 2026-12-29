@@ -113,6 +113,8 @@ Actualiza los agentes a la versión más reciente de Solucao.
 
 El comando es inteligente: verifica el manifiesto SHA-256 de cada archivo y nunca sobreescribe archivos que hayas personalizado. Si hay skills que el proyecto todavía no tiene, el comando las lista y pregunta cuáles agregar.
 
+En Windows, `--gui` hace las preguntas en una ventana: `npx solucao update --gui`. En los demás sistemas, el comando avisa y continúa con los menús.
+
 ---
 
 ### `add-agent`
@@ -125,6 +127,8 @@ Agrega un agente específico al proyecto. Útil si no instalaste todos los agent
 
 La lista muestra una breve descripción de cada agente, en portugués. Todos los agentes vienen marcados: presiona `a` para desmarcarlos todos y marca solo los que quieras.
 
+En Windows, `--gui` hace las preguntas en una ventana: `npx solucao add-agent --gui`. En los demás sistemas, el comando avisa y continúa con los menús.
+
 ---
 
 ### `add-engine`
@@ -134,6 +138,8 @@ npx solucao add-engine
 ```
 
 Agrega soporte para un motor de IA que no estaba presente cuando instalaste.
+
+En Windows, `--gui` hace las preguntas en una ventana: `npx solucao add-engine --gui`. En los demás sistemas, el comando avisa y continúa con los menús.
 
 ---
 

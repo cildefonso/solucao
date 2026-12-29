@@ -34,12 +34,15 @@ if (!command || command === '--help' || command === '-h') {
     install            Instala o Solucao no projeto atual
                        Opções: --gui (interface gráfica, no Windows e no Mac)
     update             Atualiza os agentes para a última versão
+                       Opções: --gui (janela, no Windows)
     status             Mostra o estado atual da análise
     doctor             Verifica se as skills estão instaladas e válidas
                        Opções: --fix (reinstala as ausentes)  --verbose
     uninstall          Remove o Solucao do projeto
     add-agent          Adiciona um agente ao projeto
+                       Opções: --gui (janela, no Windows)
     add-engine         Adiciona suporte a uma engine
+                       Opções: --gui (janela, no Windows)
     export-diagrams    Exporta diagramas Mermaid como imagens SVG/PNG
                        Opções: --format=svg|png  --output=<pasta>
                        Requer: npm install -g @mermaid-js/mermaid-cli

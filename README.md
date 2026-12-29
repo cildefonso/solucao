@@ -446,6 +446,7 @@ npx solucao doctor       # Verifica se as skills estão instaladas e válidas (-
 npx solucao update       # Atualiza os agentes para a versão mais recente
 npx solucao add-agent    # Adiciona um agente ao projeto
 npx solucao add-engine   # Adiciona suporte a um novo motor
+# update, add-agent e add-engine também aceitam --gui (janela, só no Windows)
 npx solucao uninstall    # Remove o Solução do projeto
 ```
 
