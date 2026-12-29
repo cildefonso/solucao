@@ -94,11 +94,13 @@ python3 SKILL/scripts/validar.py --saida OUT      # corrija a causa, não a mens
 python3 SKILL/scripts/relatorio.py --saida OUT    # PDF, issues, SARIF e hashes
 ```
 
+O PDF é gravado em `OUT/relatorio-auditoria-AAAAMMDDHHMMSS.pdf`, com a data e a hora locais da geração.
+
 Erro de trecho ou linha significa que a evidência está errada: volte ao código. Não apague linha da matriz nem achado para passar. Inspecione o PDF como imagem.
 
 ### 6. Entregar
 
-Na conversa: os achados mais graves em linguagem clara, o caminho de `OUT`, a cobertura, o que ficou de fora e a primeira ação recomendada. Não publique issues nem compartilhe o relatório sem autorização específica.
+Na conversa: os achados mais graves em linguagem clara, o caminho do PDF mais recente em `OUT`, a cobertura, o que ficou de fora e a primeira ação recomendada. Não publique issues nem compartilhe o relatório sem autorização específica.
 
 ## Reteste
 
