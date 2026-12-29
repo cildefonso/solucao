@@ -441,6 +441,7 @@ Every statement in the specs is marked with:
 ```bash
 npx solucao install      # Instala o Solução no projeto
 npx solucao install --gui  # Instala com interface gráfica (Windows e Mac)
+npx solucao install --gui=navegador  # Usa a página no navegador, em vez da janela
 npx solucao status       # Exibe o estado atual da análise
 npx solucao doctor       # Verifica se as skills estão instaladas e válidas (--fix reinstala as ausentes)
 npx solucao update       # Atualiza os agentes para a versão mais recente

@@ -67,7 +67,7 @@ Instala Solucao en el proyecto heredado actual. Detecta los motores presentes, p
 npx solucao@latest install --gui
 ```
 
-Con `--gui`, el instalador identifica el sistema operativo y muestra las mismas preguntas en una sola pantalla: una ventana en Windows y una página en el navegador predeterminado en Mac. La página solo es accesible desde tu propio equipo, y cerrarla cancela la instalación. La pantalla solo recoge las respuestas; el progreso y el resumen siguen en la terminal. Si no se puede abrir (Linux, acceso remoto o PowerShell bloqueado), el instalador avisa y continúa con los menús.
+Con `--gui`, el instalador identifica el sistema operativo y muestra las mismas preguntas en una sola pantalla: una ventana en Windows y una página en el navegador predeterminado en Mac. La página solo es accesible desde tu propio equipo, y cerrarla cancela la instalación. La pantalla solo recoge las respuestas; el progreso y el resumen siguen en la terminal. En Windows, si la ventana no se puede abrir (PowerShell bloqueado, por ejemplo), el instalador muestra el motivo y abre la página en el navegador; para ir directamente a la página, usa `--gui=navegador`. Si no se puede usar ninguna de las dos (Linux o acceso remoto), avisa y continúa con los menús.
 
 #### Layout del menú de instalación
 
