@@ -15,7 +15,7 @@
 #   requisitos          Exige feature-dir/requisitos.md.
 #   roadmap               Exige feature-dir/roadmap.md.
 #   actions               Exige feature-dir/actions.md.
-#   sdd                   Exige _solucao_sdd/ presente.
+#   sdd                   Exige a pasta de specs (output_folder) com conteúdo.
 #   principios            Exige .solucao/principios.md.
 #
 # Códigos de saída:
@@ -26,9 +26,10 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 SOLUCAO_DIR="$PROJECT_ROOT/.solucao"
-SDD_DIR="$PROJECT_ROOT/_solucao_sdd"
+SDD_NAME="$(grep -o '"output_folder"[[:space:]]*:[[:space:]]*"[^"]*"' "$PROJECT_ROOT/.solucao/state.json" 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | head -n 1)"
+SDD_DIR="$PROJECT_ROOT/${SDD_NAME:-_solucao_sdd}"
 FORWARD_DIR="$PROJECT_ROOT/_solucao_forward"
 ACTIVE="$SOLUCAO_DIR/active-requisitos.json"
 
@@ -74,7 +75,7 @@ check_one() {
       [ -n "$feature_dir" ] && [ -f "$feature_dir/actions.md" ] || missing+=("actions")
       ;;
     sdd)
-      [ -d "$SDD_DIR" ] || missing+=("sdd")
+      [ -n "$(ls -A "$SDD_DIR" 2>/dev/null)" ] || missing+=("sdd")
       ;;
     principios)
       [ -f "$SOLUCAO_DIR/principios.md" ] || missing+=("principios")

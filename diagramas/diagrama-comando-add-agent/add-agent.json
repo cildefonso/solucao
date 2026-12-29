@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando add-agent: inclusão de agentes",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-add-agent/add-agent.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "add-agent",
+      "sublabel": "npx solucao add-agent",
+      "sources": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "security",
+      "label": "validator",
+      "sublabel": "Exige instalação e motores",
+      "sources": [
+        {
+          "path": "lib/installer/validator.js",
+          "line": 5
+        },
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "type": "database",
+      "label": "agents/",
+      "sublabel": "Skills do pacote",
+      "sources": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "type": "backend",
+      "label": "Seleção de agentes",
+      "sublabel": "Lista os não instalados",
+      "sources": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "id": "writer",
+      "type": "backend",
+      "label": "writer",
+      "sublabel": "Copia as skills",
+      "sources": [
+        {
+          "path": "lib/installer/writer.js",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "database",
+      "label": "Skills instaladas",
+      "sublabel": "Pasta do motor e universal",
+      "sources": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "id": "manifest",
+      "type": "backend",
+      "label": "manifest",
+      "sublabel": "Registra os hashes",
+      "sources": [
+        {
+          "path": "lib/installer/manifest.js",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/",
+      "sublabel": "state.json e manifesto",
+      "sources": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 183
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "valid",
+      "label": "Lê state.json",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 118
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "valid",
+      "to": "select",
+      "label": "Já instalados",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 134
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "pkg",
+      "to": "select",
+      "label": "Disponíveis",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "from": "select",
+      "to": "writer",
+      "label": "Agentes escolhidos",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 170
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "writer",
+      "to": "skills",
+      "label": "Copia por motor",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 172
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "writer",
+      "to": "manifest",
+      "label": "Arquivos copiados",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 190
+        }
+      ]
+    },
+    {
+      "from": "manifest",
+      "to": "state",
+      "label": "Atualiza manifesto",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 191
+        }
+      ]
+    },
+    {
+      "from": "select",
+      "to": "state",
+      "label": "Atualiza a lista",
+      "citations": [
+        {
+          "path": "lib/commands/add-agent.js",
+          "line": 183
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Atenção na seleção",
+      "items": [
+        "Todos os agentes ainda não instalados vêm marcados."
+      ]
+    }
+  ]
+}

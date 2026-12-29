@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Equipe Forward: da ideia da feature ao código",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-forward/forward.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "orq",
+      "type": "frontend",
+      "label": "/solucao-enviar",
+      "sublabel": "Indica a próxima etapa",
+      "sources": [
+        {
+          "path": "agents/solucao-enviar/SKILL.md",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "type": "frontend",
+      "label": "/solucao-enviar-autonomo",
+      "sublabel": "Fila de features sem pausas",
+      "sources": [
+        {
+          "path": "agents/solucao-enviar-autonomo/SKILL.md",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "req",
+      "type": "backend",
+      "label": "Requisitos",
+      "sublabel": "requisitos.md",
+      "sources": [
+        {
+          "path": "agents/solucao-requisitos/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "cla",
+      "type": "backend",
+      "label": "Clarificar e Qualidade",
+      "sublabel": "Opcionais, antes do plano",
+      "sources": [
+        {
+          "path": "agents/solucao-clarificar/SKILL.md",
+          "line": 2
+        },
+        {
+          "path": "agents/solucao-qualidade/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "pla",
+      "type": "backend",
+      "label": "Plano",
+      "sublabel": "roadmap.md",
+      "sources": [
+        {
+          "path": "agents/solucao-plano/SKILL.md",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "pri",
+      "type": "backend",
+      "label": "Princípios",
+      "sublabel": "principios.md",
+      "sources": [
+        {
+          "path": "agents/solucao-principios/SKILL.md",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "pen",
+      "type": "backend",
+      "label": "Pendência",
+      "sublabel": "actions.md",
+      "sources": [
+        {
+          "path": "agents/solucao-pendencia/SKILL.md",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "aud",
+      "type": "security",
+      "label": "Auditoria",
+      "sublabel": "Opcional, só leitura",
+      "sources": [
+        {
+          "path": "agents/solucao-auditoria/SKILL.md",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "cod",
+      "type": "backend",
+      "label": "Codificação",
+      "sublabel": "Executa as ações",
+      "sources": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "Âncora: legado ou projeto novo",
+      "sources": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "type": "external",
+      "label": "Código do projeto",
+      "sublabel": "Alterado pela codificação",
+      "sources": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "sin",
+      "type": "backend",
+      "label": "Sincronizar",
+      "sublabel": "Adendo com a entrega",
+      "sources": [
+        {
+          "path": "agents/solucao-sincronizar/SKILL.md",
+          "line": 53
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "orq",
+      "to": "req",
+      "label": "Sem feature ativa",
+      "citations": [
+        {
+          "path": "agents/solucao-enviar/SKILL.md",
+          "line": 127
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "auto",
+      "to": "orq",
+      "label": "Usa o roteamento",
+      "citations": [
+        {
+          "path": "agents/solucao-enviar-autonomo/SKILL.md",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "from": "req",
+      "to": "pla",
+      "label": "requisitos.md",
+      "citations": [
+        {
+          "path": "agents/solucao-plano/SKILL.md",
+          "line": 26
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "req",
+      "to": "cla",
+      "label": "Dúvidas e revisão",
+      "citations": [
+        {
+          "path": "agents/solucao-clarificar/SKILL.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "from": "cla",
+      "to": "pla",
+      "label": "Sem dúvidas",
+      "citations": [
+        {
+          "path": "agents/solucao-clarificar/SKILL.md",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "from": "pri",
+      "to": "pla",
+      "label": "Regras obrigatórias",
+      "citations": [
+        {
+          "path": "agents/solucao-plano/SKILL.md",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "from": "pla",
+      "to": "pen",
+      "label": "roadmap.md",
+      "citations": [
+        {
+          "path": "agents/solucao-pendencia/SKILL.md",
+          "line": 26
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "pen",
+      "to": "cod",
+      "label": "actions.md",
+      "citations": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 37
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "pen",
+      "to": "aud",
+      "label": "Cruza os 3 arquivos",
+      "citations": [
+        {
+          "path": "agents/solucao-auditoria/SKILL.md",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "from": "specs",
+      "to": "cod",
+      "label": "Exigida",
+      "citations": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 24
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "cod",
+      "to": "code",
+      "label": "Grava código",
+      "citations": [
+        {
+          "path": "agents/solucao-codificacao/SKILL.md",
+          "line": 15
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "cod",
+      "to": "sin",
+      "label": "legacy-impact.md",
+      "citations": [
+        {
+          "path": "agents/solucao-sincronizar/SKILL.md",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "from": "sin",
+      "to": "specs",
+      "label": "addenda/",
+      "citations": [
+        {
+          "path": "agents/solucao-sincronizar/SKILL.md",
+          "line": 55
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Codificação bloqueada",
+      "items": [
+        "Sem arquitetura.md e dominio.md, ou prd.md e specs em sdd/, a codificação para sem escrever nada."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Troca de feature",
+      "items": [
+        "O /solucao-resumo alterna entre a feature ativa e as pausadas."
+      ]
+    }
+  ]
+}

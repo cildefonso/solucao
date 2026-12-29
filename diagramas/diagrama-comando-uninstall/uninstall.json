@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Comando uninstall: remoção do Solucao",
+    "locale": "pt-BR",
+    "output": "diagrama-comando-uninstall/uninstall.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "security": {
+          "label": "Verificação ou aprovação"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        },
+        "database": {
+          "label": "Arquivos e pastas"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cmd",
+      "type": "frontend",
+      "label": "uninstall",
+      "sublabel": "npx solucao uninstall",
+      "sources": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "security",
+      "label": "validator",
+      "sublabel": "Exige instalação",
+      "sources": [
+        {
+          "path": "lib/installer/validator.js",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "manifest",
+      "type": "backend",
+      "label": "manifest",
+      "sublabel": "Separa os modificados",
+      "sources": [
+        {
+          "path": "lib/installer/manifest.js",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "type": "security",
+      "label": "Digitar \"remove\"",
+      "sublabel": "Confirmação obrigatória",
+      "sources": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "type": "database",
+      "label": "Arquivos criados",
+      "sublabel": "Skills e arquivos de entrada",
+      "sources": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/",
+      "sublabel": "Estado e configuração",
+      "sources": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "security",
+      "label": "Remover as specs?",
+      "sublabel": "Resposta padrão: não",
+      "sources": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "database",
+      "label": "Pasta de specs",
+      "sublabel": "Perguntada à parte",
+      "sources": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 73
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cmd",
+      "to": "valid",
+      "label": "Lê state.json",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 16
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "valid",
+      "to": "manifest",
+      "label": "created_files",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 23
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "manifest",
+      "to": "confirm",
+      "label": "Lista a remover",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 41
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "confirm",
+      "to": "files",
+      "label": "Remove intactos",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 104
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "confirm",
+      "to": "state",
+      "label": "Remove a pasta inteira",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "from": "confirm",
+      "to": "ask",
+      "label": "Se a pasta existe",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "from": "ask",
+      "to": "specs",
+      "label": "Só com sim",
+      "citations": [
+        {
+          "path": "lib/commands/uninstall.js",
+          "line": 145
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "O que é preservado",
+      "items": [
+        "Arquivos rastreados por hash que você modificou são mantidos.",
+        "As specs só saem com uma segunda confirmação."
+      ]
+    }
+  ]
+}

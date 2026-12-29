@@ -183,7 +183,7 @@ Para um projeto **greenfield** (sem sistema legado a ser extraído), comece pelo
 
 ## Agents
 
-A Solução organiza seus agentes em **nove equipes especializadas**. A equipe Discovery (núcleo de agentes da Solução) e os agentes de defeitos vêm sempre instalados; seis equipes já vêm selecionadas no instalador, enquanto a instalação da equipe de tradutores é opcional.
+A Solução organiza seus agentes em **nove equipes especializadas**. A equipe Discovery (núcleo de agentes da Solução) e os agentes de defeitos vêm sempre instalados; as outras sete já vêm selecionadas no instalador e podem ser desmarcadas.
 
 | Equipe | Finalidade | Comando de entrada |
 |--------|------------|--------------------|

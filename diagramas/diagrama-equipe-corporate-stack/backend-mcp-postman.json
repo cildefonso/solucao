@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Corporate Stack: microsserviços, MCP e Postman",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-corporate-stack/backend-mcp-postman.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "Módulo ou agente"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "q",
+      "type": "backend",
+      "label": "microservice-quarkus",
+      "sublabel": "Cria o projeto Java",
+      "sources": [
+        {
+          "path": "agents/solucao-microservice-quarkus/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "qi",
+      "type": "backend",
+      "label": "incremental-quarkus",
+      "sublabel": "Acrescenta funcionalidade",
+      "sources": [
+        {
+          "path": "agents/solucao-incremental-quarkus-microservice/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "s",
+      "type": "backend",
+      "label": "springboot-microservice",
+      "sublabel": "Cria o projeto Java",
+      "sources": [
+        {
+          "path": "agents/solucao-springboot-microservice/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "si",
+      "type": "backend",
+      "label": "incremental-springboot",
+      "sublabel": "Acrescenta funcionalidade",
+      "sources": [
+        {
+          "path": "agents/solucao-incremental-springboot-microservice/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "type": "backend",
+      "label": "c-sharp-microservice",
+      "sublabel": "Cria o projeto .NET",
+      "sources": [
+        {
+          "path": "agents/solucao-c-sharp-microservice/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "type": "backend",
+      "label": "incremental-c-sharp",
+      "sublabel": "Acrescenta funcionalidade",
+      "sources": [
+        {
+          "path": "agents/solucao-incremental-c-sharp-microservice/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "type": "backend",
+      "label": "endpoint-postman",
+      "sublabel": "Coleção completa",
+      "sources": [
+        {
+          "path": "agents/solucao-endpoint-postman/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "pi",
+      "type": "backend",
+      "label": "endpoint-incremental-postman",
+      "sublabel": "Mescla novos endpoints",
+      "sources": [
+        {
+          "path": "agents/solucao-endpoint-incremental-postman/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "m",
+      "type": "backend",
+      "label": "criar-mcp-quarkus",
+      "sublabel": "Servidor MCP Java",
+      "sources": [
+        {
+          "path": "agents/solucao-criar-mcp-quarkus/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "mi",
+      "type": "backend",
+      "label": "criar-mcp-incremental-quarkus",
+      "sublabel": "Acrescenta tools",
+      "sources": [
+        {
+          "path": "agents/solucao-criar-mcp-incremental-quarkus/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "ms",
+      "type": "backend",
+      "label": "criar-mcp-springboot",
+      "sublabel": "Servidor MCP Java",
+      "sources": [
+        {
+          "path": "agents/solucao-criar-mcp-springboot/SKILL.md",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "mc",
+      "type": "backend",
+      "label": "criar-mcp-c-sharp",
+      "sublabel": "Servidor MCP .NET",
+      "sources": [
+        {
+          "path": "agents/solucao-criar-mcp-c-sharp/SKILL.md",
+          "line": 2
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "q",
+      "to": "qi",
+      "label": "Projeto base",
+      "citations": [
+        {
+          "path": "agents/solucao-incremental-quarkus-microservice/SKILL.md",
+          "line": 30
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "q",
+      "to": "s",
+      "label": "Arquitetura adaptada",
+      "citations": [
+        {
+          "path": "agents/solucao-springboot-microservice/SKILL.md",
+          "line": 18
+        }
+      ],
+      "variant": "dashed"
+    },
+    {
+      "from": "q",
+      "to": "c",
+      "label": "Arquitetura adaptada",
+      "citations": [
+        {
+          "path": "agents/solucao-c-sharp-microservice/SKILL.md",
+          "line": 18
+        }
+      ],
+      "variant": "dashed"
+    },
+    {
+      "from": "s",
+      "to": "si",
+      "label": "Projeto base",
+      "citations": [
+        {
+          "path": "agents/solucao-incremental-springboot-microservice/SKILL.md",
+          "line": 28
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "c",
+      "to": "ci",
+      "label": "Projeto base",
+      "citations": [
+        {
+          "path": "agents/solucao-incremental-c-sharp-microservice/SKILL.md",
+          "line": 30
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "qi",
+      "to": "pi",
+      "label": "Nova classe Resource",
+      "citations": [
+        {
+          "path": "agents/solucao-endpoint-incremental-postman/SKILL.md",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "from": "p",
+      "to": "pi",
+      "label": "Coleção obrigatória",
+      "citations": [
+        {
+          "path": "agents/solucao-endpoint-incremental-postman/SKILL.md",
+          "line": 36
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "m",
+      "to": "mi",
+      "label": "Projeto base",
+      "citations": [
+        {
+          "path": "agents/solucao-criar-mcp-incremental-quarkus/SKILL.md",
+          "line": 18
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "m",
+      "to": "ms",
+      "label": "Requisitos adaptados",
+      "citations": [
+        {
+          "path": "agents/solucao-criar-mcp-springboot/SKILL.md",
+          "line": 18
+        }
+      ],
+      "variant": "dashed"
+    },
+    {
+      "from": "m",
+      "to": "mc",
+      "label": "Requisitos adaptados",
+      "citations": [
+        {
+          "path": "agents/solucao-criar-mcp-c-sharp/SKILL.md",
+          "line": 18
+        }
+      ],
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Como ler as setas",
+      "items": [
+        "Cheia: a skill de destino parte do resultado da anterior.",
+        "Tracejada: a skill só reaproveita o modelo da outra; dá para usá-la sozinha."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Nomes abreviados",
+      "items": [
+        "Todas as skills começam com solucao-. As incrementais terminam em -microservice."
+      ]
+    }
+  ]
+}

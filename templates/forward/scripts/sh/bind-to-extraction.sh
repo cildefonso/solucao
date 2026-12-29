@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # bind-to-extraction.sh
-# Helper que lê _solucao_sdd/ e devolve um JSON com as fontes canônicas que os skills forward devem consultar como contexto.
+# Helper que lê a pasta de specs (output_folder do state.json, padrão _solucao_sdd) e devolve um JSON com as fontes canônicas que os skills forward devem consultar como contexto.
 # Diferencial SOLUCAO: skills forward jamais partem do zero, sempre amarram raciocínio nos artefatos da pipeline solucao.
 #
 # Uso:
@@ -13,18 +13,19 @@
 #   --for pendencia          Lista arquiteto, code-analysis
 #   --for auditoria          Lista arquiteto, dominio
 #   --for codificacao         Lista arquiteto, dominio, code-analysis (para gerar legacy-impact)
-#   sem --for            Lista todos os arquivos presentes em _solucao_sdd/
+#   sem --for            Lista todos os arquivos presentes na pasta de specs
 #
 # Códigos de saída:
 #   0 = sucesso
-#   1 = _solucao_sdd ausente
+#   1 = pasta de specs ausente ou vazia
 #   2 = uso inválido
 
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-SDD_DIR="$PROJECT_ROOT/_solucao_sdd"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+SDD_NAME="$(grep -o '"output_folder"[[:space:]]*:[[:space:]]*"[^"]*"' "$PROJECT_ROOT/.solucao/state.json" 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | head -n 1)"
+SDD_DIR="$PROJECT_ROOT/${SDD_NAME:-_solucao_sdd}"
 
 JSON_MODE=0
 TARGET=""
@@ -37,8 +38,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-if [ ! -d "$SDD_DIR" ]; then
-  echo "erro: $SDD_DIR nao existe. rode a pipeline solucao antes." >&2
+if [ -z "$(ls -A "$SDD_DIR" 2>/dev/null)" ]; then
+  echo "erro: $SDD_DIR nao existe ou esta vazia. rode a pipeline solucao antes." >&2
   exit 1
 fi
 

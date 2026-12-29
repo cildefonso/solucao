@@ -77,7 +77,7 @@ O menu de agentes lista times, não agentes individuais. O usuário escolhe na g
 3. `Code Forward Agents`
 4. `Pricing and Size Agents`
 5. `Corporate Stack`
-6. `Translators N8N->Specs->Python` (desmarcado por padrão)
+6. `Translators N8N->Specs->Python` (marcado por padrão)
 
 O `Solucao Agents Core` é renderizado como um separator cinza não selecionável que visualmente mostra `(*)` como se fosse um item marcado e desabilitado: o usuário enxerga, sabe que está incluído, e o cursor pula por cima. Ele contém todos os agentes de descoberta (Solucao, Scout, Soul Extractor, Archaeologist, Detective, Architect, Writer, Reviewer, Visor, Data Master, Design System, Agents Help, Reconstructor), então o antigo grupo "Discovery Add-ons" deixou de existir como conceito separado. Mesmo o menu escondendo o detalhe por agente, o resumo final da instalação continua quebrando a contagem por time (Discovery, Migration, Code Forward, New Project, Documentation, Translators, Pricing e Corporate Stack).
 
@@ -103,7 +103,7 @@ npx solucao update
 
 Atualiza os agentes para a versão mais recente do Solucao.
 
-O comando é inteligente: ele verifica o manifesto SHA-256 de cada arquivo e nunca sobrescreve arquivos que você personalizou. Se você fez ajustes em algum agente, eles ficam intactos.
+O comando é inteligente: ele verifica o manifesto SHA-256 de cada arquivo e nunca sobrescreve arquivos que você personalizou. Se você fez ajustes em algum agente, eles ficam intactos. Se houver skills que o projeto ainda não tem, o comando lista quais são e pergunta quais adicionar.
 
 ---
 

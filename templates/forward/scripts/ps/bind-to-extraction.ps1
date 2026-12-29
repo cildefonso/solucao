@@ -1,5 +1,5 @@
 # bind-to-extraction.ps1
-# Helper que lê _solucao_sdd/ e devolve um JSON com as fontes canônicas que os skills forward devem consultar.
+# Helper que lê a pasta de specs (output_folder do state.json, padrão _solucao_sdd) e devolve um JSON com as fontes canônicas que os skills forward devem consultar.
 #
 # Uso:
 #   bind-to-extraction.ps1 [-Json] [-For <comando>]
@@ -9,9 +9,9 @@
 # -For pendencia          architecture, code-analysis
 # -For auditoria          architecture, dominio
 # -For codificacao         architecture, dominio, code-analysis
-# sem -For            todos os arquivos do _solucao_sdd
+# sem -For            todos os arquivos da pasta de specs
 #
-# Códigos de saída: 0 ok, 1 _solucao_sdd ausente, 2 uso inválido.
+# Códigos de saída: 0 ok, 1 pasta de specs ausente ou vazia, 2 uso inválido.
 
 [CmdletBinding()]
 param(
@@ -22,11 +22,21 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $scriptDir   = Split-Path -Parent $PSCommandPath
-$projectRoot = (Resolve-Path (Join-Path $scriptDir '..\..')).Path
-$sddDir      = Join-Path $projectRoot '_solucao_sdd'
+$projectRoot = (Resolve-Path (Join-Path $scriptDir '..\..\..')).Path
+$sddName     = '_solucao_sdd'
+$statePath   = Join-Path $projectRoot '.solucao\state.json'
+if (Test-Path -LiteralPath $statePath) {
+  try {
+    $configured = (Get-Content -LiteralPath $statePath -Raw -Encoding utf8 | ConvertFrom-Json).output_folder
+    if ($configured) { $sddName = $configured }
+  } catch {
+    # state.json invalido, mantem a pasta padrao
+  }
+}
+$sddDir      = Join-Path $projectRoot $sddName
 
-if (-not (Test-Path -LiteralPath $sddDir -PathType Container)) {
-  Write-Error "$sddDir nao existe. rode a pipeline solucao antes."
+if (-not (Get-ChildItem -LiteralPath $sddDir -Force -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+  Write-Error "$sddDir nao existe ou esta vazia. rode a pipeline solucao antes."
   exit 1
 }
 

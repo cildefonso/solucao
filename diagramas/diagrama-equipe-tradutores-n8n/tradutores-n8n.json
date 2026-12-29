@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tradutor N8N: do workflow às specs",
+    "locale": "pt-BR",
+    "output": "diagrama-equipe-tradutores-n8n/tradutores-n8n.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/cildefonso/solucao.git",
+      "revision": "a0208950bd4164a6b8d56d71fc86896e0e178740"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "database": {
+          "label": "Arquivos e pastas"
+        },
+        "frontend": {
+          "label": "Comando ou orquestrador"
+        },
+        "external": {
+          "label": "Fora do Solucao"
+        },
+        "backend": {
+          "label": "Módulo ou agente"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "json",
+      "type": "database",
+      "label": "n8n_json_workflows/",
+      "sublabel": "JSON exportado do N8N",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "type": "frontend",
+      "label": "/solucao-n8n",
+      "sublabel": "Lê e valida o JSON",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "type": "external",
+      "label": "Para com aviso",
+      "sublabel": "Informa o campo ausente",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "type": "database",
+      "label": "node-catalog.md",
+      "sublabel": "Nós do N8N e Python",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "ana",
+      "type": "backend",
+      "label": "Análise dos nós",
+      "sublabel": "Fluxo, segredos e Python",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "type": "database",
+      "label": "_solucao_n8n/",
+      "sublabel": "Visão geral, requisitos, design",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": ".solucao/",
+      "sublabel": "state.json e plano.md",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "type": "backend",
+      "label": "/solucao",
+      "sublabel": "Equipe de Descoberta",
+      "sources": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 172
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "json",
+      "to": "skill",
+      "label": "Workflow",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 23
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "skill",
+      "to": "stop",
+      "label": "Campo ausente",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "from": "skill",
+      "to": "ana",
+      "label": "JSON válido",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 55
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "cat",
+      "to": "ana",
+      "label": "Equivalências",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "from": "ana",
+      "to": "out",
+      "label": "Gera 3 documentos",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 110
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "ana",
+      "to": "state",
+      "label": "Registra a origem",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "from": "state",
+      "to": "core",
+      "label": "Plano com Fase 0",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 167
+        }
+      ],
+      "variant": "emphasis"
+    },
+    {
+      "from": "out",
+      "to": "core",
+      "label": "Pré-análise",
+      "citations": [
+        {
+          "path": "agents/solucao-n8n/SKILL.md",
+          "line": 172
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Estado preservado",
+      "items": [
+        "Se state.json já existe, só os campos de origem são atualizados."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Instalação",
+      "items": [
+        "Esta equipe vem desmarcada no install."
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ Solucao coordina **9 Teams especializados** de agentes. Cada agente hace una cos
 | **Documentation Team** | Renderiza el conocimiento extraído como mini-sitio HTML autocontenido. Ver [Equipo de Documentación](../documentation/index.md). | Marcado por defecto |
 | **Bug Agents** | Rastrea, debate y corrige defectos con trazabilidad causal hasta las specs. Ver [Bug Agents](../bugs/index.md). | Siempre instalado |
 | **Corporate Stack** | Crean, evolucionan y migran aplicaciones en la stack corporativa: frontend Angular, microservicios Java Quarkus, contratos Postman, pantallas a partir de imágenes y auditoría de seguridad de código. Ver [Corporate Stack](../corporate/index.md). | Marcado por defecto |
-| **Translators N8N->Specs->Python** | Adaptadores que transforman artefactos estructurados (p. ej. un workflow N8N) en specs. Ver [N8N Translator](n8n.md). | Desmarcado |
+| **Translators N8N->Specs->Python** | Adaptadores que transforman artefactos estructurados (p. ej. un workflow N8N) en specs. Ver [N8N Translator](n8n.md). | Marcado por defecto |
 
 Las tablas siguientes detallan los agentes que componen el Team **Solucao Agents Core**.
 

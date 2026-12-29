@@ -15,9 +15,19 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $scriptDir   = Split-Path -Parent $PSCommandPath
-$projectRoot = (Resolve-Path (Join-Path $scriptDir '..\..')).Path
+$projectRoot = (Resolve-Path (Join-Path $scriptDir '..\..\..')).Path
 $solucaoDir  = Join-Path $projectRoot '.solucao'
-$sddDir      = Join-Path $projectRoot '_solucao_sdd'
+$sddName     = '_solucao_sdd'
+$statePath   = Join-Path $projectRoot '.solucao\state.json'
+if (Test-Path -LiteralPath $statePath) {
+  try {
+    $configured = (Get-Content -LiteralPath $statePath -Raw -Encoding utf8 | ConvertFrom-Json).output_folder
+    if ($configured) { $sddName = $configured }
+  } catch {
+    # state.json invalido, mantem a pasta padrao
+  }
+}
+$sddDir      = Join-Path $projectRoot $sddName
 $active      = Join-Path $solucaoDir 'active-requisitos.json'
 
 if (-not (Test-Path -LiteralPath $active)) {
