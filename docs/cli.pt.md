@@ -113,6 +113,8 @@ Atualiza os agentes para a versão mais recente do Solucao.
 
 O comando é inteligente: ele verifica o manifesto SHA-256 de cada arquivo e nunca sobrescreve arquivos que você personalizou. Se você fez ajustes em algum agente, eles ficam intactos. Se houver skills que o projeto ainda não tem, o comando lista quais são e pergunta quais adicionar.
 
+No Windows, `--gui` faz as perguntas em uma janela: `npx solucao update --gui`. Nos outros sistemas, o comando avisa e segue pelos menus.
+
 ---
 
 ### `add-agent`
@@ -125,6 +127,8 @@ Adiciona um agente específico ao projeto. Útil se você não instalou todos os
 
 A lista mostra uma breve descrição de cada agente. Todos os agentes vêm marcados: pressione `a` para desmarcar todos e marque só os que quiser.
 
+No Windows, `--gui` faz as perguntas em uma janela: `npx solucao add-agent --gui`. Nos outros sistemas, o comando avisa e segue pelos menus.
+
 ---
 
 ### `add-engine`
@@ -134,6 +138,8 @@ npx solucao add-engine
 ```
 
 Adiciona suporte a uma engine de IA que não estava presente quando você instalou. Por exemplo: instalou só para Claude Code e agora quer adicionar Codex também.
+
+No Windows, `--gui` faz as perguntas em uma janela: `npx solucao add-engine --gui`. Nos outros sistemas, o comando avisa e segue pelos menus.
 
 ---
 

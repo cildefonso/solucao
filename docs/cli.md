@@ -113,6 +113,8 @@ Updates agents to the latest version of Solucao.
 
 The command is smart: it checks the SHA-256 manifest of each file and never overwrites files you've customized. If you made adjustments to any agent, they stay intact. If there are skills the project does not have yet, the command lists them and asks which ones to add.
 
+On Windows, `--gui` asks the questions in a window: `npx solucao update --gui`. On other systems, the command says so and continues with the menus.
+
 ---
 
 ### `add-agent`
@@ -125,6 +127,8 @@ Adds a specific agent to the project. Useful if you didn't install all agents du
 
 The list shows a short description of each agent, in Portuguese. All agents come selected: press `a` to clear them all, then select only the ones you want.
 
+On Windows, `--gui` asks the questions in a window: `npx solucao add-agent --gui`. On other systems, the command says so and continues with the menus.
+
 ---
 
 ### `add-engine`
@@ -134,6 +138,8 @@ npx solucao add-engine
 ```
 
 Adds support for an AI engine that wasn't present when you installed. For example: you installed only for Claude Code and now want to add Codex.
+
+On Windows, `--gui` asks the questions in a window: `npx solucao add-engine --gui`. On other systems, the command says so and continues with the menus.
 
 ---
 
