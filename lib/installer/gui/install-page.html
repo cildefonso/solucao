@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solucao</title>
+<style nonce="{{NONCE}}">
+  :root { color-scheme: light; --azul: #2405ed; --borda: #dde0ea; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f6f7fb; color: #1b1d28; font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  header { background: var(--azul); color: #fff; padding: 16px 24px; }
+  h1 { margin: 0; font-size: 21px; }
+  #Folder { opacity: .85; overflow-wrap: anywhere; }
+  main, .rodape { max-width: 960px; margin: 0 auto; padding: 18px 24px; }
+  .cartao, #Notice { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 16px 18px; margin: 0 0 14px; }
+  #Notice { background: #fff6dd; border-color: #e8c765; }
+  .grade { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .grade > .cartao { margin: 0; }
+  .topo { margin-bottom: 14px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { color: var(--azul); font-weight: 600; padding: 0; margin-bottom: 6px; overflow-wrap: anywhere; float: left; width: 100%; }
+  legend + * { clear: both; }
+  .motores { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  .opcao { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; }
+  .opcao input { accent-color: var(--azul); margin: 0; flex: none; }
+  .opcao small { display: block; color: #5b6072; }
+  .campo label { display: block; margin-bottom: 4px; }
+  .campo input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #a9aec0; border-radius: 5px; }
+  .grupos { margin-top: 18px; }
+  footer { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--borda); }
+  .rodape { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-block: 12px; }
+  #Problem { color: #b00020; flex: 1 1 240px; }
+  button { font: inherit; padding: 9px 20px; border-radius: 5px; border: 1px solid #a9aec0; background: #fff; cursor: pointer; }
+  #Install { background: var(--azul); border-color: var(--azul); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .6; cursor: default; }
+  :focus-visible { outline: 3px solid #8f80ff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><h1 id="Heading"></h1><div id="Folder"></div></header>
+<main id="Done" role="status" tabindex="-1" hidden></main>
+<form id="Form" novalidate>
+  <main>
+    <div id="Notice"></div>
+    <div class="grade topo">
+      <fieldset class="cartao"><legend id="EnginesTitle"></legend><div id="engines" class="motores"></div></fieldset>
+      <fieldset class="cartao"><legend id="TeamsTitle"></legend><div id="teams"></div></fieldset>
+    </div>
+    <div class="cartao">
+      <div class="grade">
+        <div class="campo"><label id="ProjectLabel" for="project_name"></label><input id="project_name" autocomplete="off"></div>
+        <div class="campo"><label id="UserLabel" for="user_name"></label><input id="user_name" autocomplete="off"></div>
+        <div class="campo"><label id="OutputLabel" for="output_folder"></label><input id="output_folder" autocomplete="off" spellcheck="false"></div>
+        <div class="campo"><label id="ChatLabel" for="chat_language"></label><input id="chat_language" autocomplete="off"></div>
+        <div class="campo"><label id="DocLabel" for="doc_language"></label><input id="doc_language" autocomplete="off"></div>
+      </div>
+      <div class="grade grupos">
+        <fieldset><legend id="GitTitle"></legend>
+          <label class="opcao"><input type="radio" name="git_strategy" value="commit" checked><span id="GitCommit"></span></label>
+          <label class="opcao"><input type="radio" name="git_strategy" value="gitignore"><span id="GitIgnore"></span></label>
+        </fieldset>
+        <fieldset><legend id="AnswerTitle"></legend>
+          <label class="opcao"><input type="radio" name="answer_mode" value="chat"><span id="AnswerChat"></span></label>
+          <label class="opcao"><input type="radio" name="answer_mode" value="file"><span id="AnswerFile"></span></label>
+        </fieldset>
+      </div>
+      <fieldset id="MergeBox" class="grupos"><legend id="MergeTitle"></legend>
+        <label class="opcao"><input type="radio" name="merge_strategy" value="merge"><span id="MergeAppend"></span></label>
+        <label class="opcao"><input type="radio" name="merge_strategy" value="skip"><span id="MergeSkip"></span></label>
+      </fieldset>
+    </div>
+  </main>
+  <footer><div class="rodape">
+    <div id="Problem" role="alert"></div>
+    <button type="button" id="Cancel"></button>
+    <button type="submit" id="Install"></button>
+  </div></footer>
+</form>
+<script id="data" type="application/json" nonce="{{NONCE}}">{{DATA}}</script>
+<script nonce="{{NONCE}}">
+  const $ = (id) => document.getElementById(id);
+  const { texts, engines, teams, defaults } = JSON.parse($('data').textContent);
+  const fields = ['project_name', 'user_name', 'output_folder', 'chat_language', 'doc_language'];
+  const radios = ['git_strategy', 'answer_mode', 'merge_strategy'];
+
+  document.title = texts.title;
+  for (const [id, text] of Object.entries(texts)) if ($(id)) $(id).textContent = text;
+  $('Notice').hidden = !texts.Notice;
+  for (const id of fields) $(id).value = defaults[id];
+  for (const name of ['answer_mode', 'merge_strategy']) {
+    document.querySelector(`[name=${name}][value=${defaults[name]}]`).checked = true;
+  }
+
+  function addOptions(container, items) {
+    return items.map((item) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      const text = document.createElement('span');
+      label.className = 'opcao';
+      input.type = 'checkbox';
+      input.checked = item.checked;
+      input.disabled = !!item.fixed;
+      text.textContent = item.name;
+      if (item.hint) text.append(Object.assign(document.createElement('small'), { textContent: item.hint }));
+      label.append(input, text);
+      container.append(label);
+      return { item, input };
+    });
+  }
+  const engineBoxes = addOptions($('engines'), engines);
+  const teamBoxes = addOptions($('teams'), teams);
+
+  function refresh() {
+    // Uma equipe exigida por outra fica marcada e travada
+    const needed = new Set(teamBoxes.filter(b => b.input.checked).flatMap(b => b.item.requires ?? []));
+    for (const { item, input } of teamBoxes) {
+      if (item.fixed) continue;
+      input.disabled = needed.has(item.value);
+      if (input.disabled) input.checked = true;
+    }
+    // Só pergunta sobre mesclar quando algum motor marcado tem arquivo de entrada existente
+    const files = [...new Set(engineBoxes.filter(b => b.input.checked && b.item.entryExists).map(b => b.item.entryFile))];
+    $('MergeBox').hidden = files.length === 0;
+    $('MergeTitle').textContent = texts.MergeTitle.replace('{files}', () => files.join(', '));
+  }
+  refresh();
+  $('Form').addEventListener('change', refresh);
+  $('Form').addEventListener('input', () => { $('Problem').textContent = ''; });
+
+  // Conexão aberta: por ela o instalador percebe se a página foi fechada
+  const alive = new EventSource('viva');
+  let finished = false;
+  function finish(text) {
+    finished = true;
+    alive.close();
+    $('Form').hidden = true;
+    $('Done').hidden = false;
+    $('Done').textContent = text;
+    $('Done').focus();
+  }
+  alive.onerror = () => { if (!finished && alive.readyState === EventSource.CLOSED) finish(texts.disconnected); };
+
+  async function send(body) {
+    $('Install').disabled = $('Cancel').disabled = true;
+    try {
+      const res = await fetch('respostas', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+      if (res.ok) return finish(body.cancelled ? texts.cancelled : texts.sent);
+      const { field, message } = await res.json();
+      $('Problem').textContent = message;
+      (field === 'engines' ? engineBoxes[0].input : $(field))?.focus();
+    } catch {
+      return finish(texts.disconnected);
+    } finally {
+      $('Install').disabled = $('Cancel').disabled = false;
+    }
+  }
+
+  const selected = (boxes) => boxes.filter(b => b.input.checked && !b.item.fixed).map(b => b.item.value);
+  $('Cancel').addEventListener('click', () => send({ cancelled: true }));
+  $('Form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const answers = { engines: selected(engineBoxes), teams: selected(teamBoxes) };
+    for (const id of fields) answers[id] = $(id).value;
+    for (const name of radios) answers[name] = document.querySelector(`[name=${name}]:checked`).value;
+    send({ cancelled: false, answers });
+  });
+  if (!defaults.user_name) $('user_name').focus();
+</script>
+</body>
+</html>

@@ -32,6 +32,7 @@ if (!command || command === '--help' || command === '-h') {
 
   Comandos:
     install            Instala o Solucao no projeto atual
+                       Opções: --gui (interface gráfica, no Windows e no Mac)
     update             Atualiza os agentes para a última versão
     status             Mostra o estado atual da análise
     doctor             Verifica se as skills estão instaladas e válidas

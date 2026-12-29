@@ -61,6 +61,14 @@ Installs Solucao in the current legacy project. Detects present engines, asks fo
 
 Use once, in the root of the project you want to analyze.
 
+#### Graphical interface (Windows and Mac)
+
+```bash
+npx solucao@latest install --gui
+```
+
+With `--gui`, the installer detects the operating system and shows the same questions on a single screen: a window on Windows and a page in the default browser on Mac. The page is only reachable from your own computer, and closing it cancels the installation. The screen only collects the answers; progress and the summary stay in the terminal. If it cannot be opened (Linux, remote access or blocked PowerShell), the installer says so and continues with the menus.
+
 #### Installation Menu Layout
 
 The installer must treat the menu as the main interface, not as a text dump. Questions must be numbered, have a blank line before the question, and, when options are shown, a blank line between the question and the list.
