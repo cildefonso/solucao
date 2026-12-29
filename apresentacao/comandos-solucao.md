@@ -13,10 +13,19 @@ Guia de consulta dos comandos do Solucao, versão 1.2.82. Há dois tipos:
 
 1. Abra o terminal na raiz do projeto e instale:
 
+   **Pela interface gráfica (janela):**
+
    ```powershell
-   npx --prefer-online solucao@latest install          # pelo terminal
-   npx --prefer-online solucao@latest install --gui    # pela interface gráfica
+   npx --prefer-online solucao@latest install --gui
    ```
+
+   **Pelo terminal (menus):**
+
+   ```powershell
+   npx --prefer-online solucao@latest install
+   ```
+
+   Execute **apenas um** dos dois comandos.
 
 2. Abra o projeto na sua ferramenta de IA. Se ela já estava aberta, reinicie a sessão.
 3. No chat, escolha por onde começar:
@@ -51,34 +60,62 @@ Sem `--gui`, as perguntas aparecem no terminal. Se a interface gráfica não pud
 
 ### Instalar
 
+Pela interface gráfica:
+
+```powershell
+npx --prefer-online solucao@latest install --gui
+```
+
+Pelo terminal:
+
 ```powershell
 npx --prefer-online solucao@latest install
-npx --prefer-online solucao@latest install --gui
 ```
 
 ### Atualizar
 
+Pela interface gráfica:
+
+```powershell
+npx --prefer-online solucao@latest update --gui
+```
+
+Pelo terminal:
+
 ```powershell
 npx --prefer-online solucao@latest update
-npx --prefer-online solucao@latest update --gui
 ```
 
 Os arquivos do Solucao que você editou são mantidos como estão.
 
 ### Adicionar agentes
 
+Pela interface gráfica:
+
+```powershell
+npx --prefer-online solucao@latest add-agent --gui
+```
+
+Pelo terminal:
+
 ```powershell
 npx --prefer-online solucao@latest add-agent
-npx --prefer-online solucao@latest add-agent --gui
 ```
 
 Todos os agentes da lista vêm marcados. Desmarque os que não quiser.
 
 ### Adicionar uma ferramenta de IA
 
+Pela interface gráfica:
+
+```powershell
+npx --prefer-online solucao@latest add-engine --gui
+```
+
+Pelo terminal:
+
 ```powershell
 npx --prefer-online solucao@latest add-engine
-npx --prefer-online solucao@latest add-engine --gui
 ```
 
 Ferramentas disponíveis: Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Antigravity, Kiro, Opencode, Cline, Roo Code, GitHub Copilot, Aider, Amazon Q Developer.
@@ -298,5 +335,7 @@ Instale com `add-agent`, se precisar.
 |---|---|
 | Um comando não aparece ao digitar `/` | Reinicie a sessão da ferramenta de IA. No VS Code, use `Ctrl+Shift+P` → "Reload Window" |
 | Uma skill está faltando | Execute `doctor`. Se ela foi instalada e sumiu, use `doctor --fix`; se nunca foi instalada, use `add-agent` |
-| O `--gui` não abre a janela | Confira a versão com `--version`: o `install` exige a 1.2.80 ou superior; os demais, a 1.2.81 |
+| O `--gui` foi usado, mas os menus apareceram no terminal | Execute somente a linha que termina com `--gui`. Se as duas linhas forem coladas juntas, a primeira abre os menus |
+| O `--gui` não abre a janela, mesmo sozinho | Leia o aviso "Não foi possível usar a interface gráfica" no terminal: ele mostra o motivo |
+| O `--gui` não tem efeito e nenhum aviso aparece | Confira a versão com `--version`: o `install` exige a 1.2.80 ou superior; os demais, a 1.2.81 |
 | O PDF da auditoria de segurança não é gerado | Instale a biblioteca necessária: `python -m pip install reportlab` |
