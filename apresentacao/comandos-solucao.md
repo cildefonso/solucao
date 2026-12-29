@@ -1,6 +1,6 @@
 # Comandos do Solucao
 
-Guia de consulta dos comandos do Solucao, versão 1.2.82. Há dois tipos:
+Guia de consulta dos comandos do Solucao, versão 1.2.83. Há dois tipos:
 
 | Tipo | Onde usar | Para que serve |
 |---|---|---|
@@ -56,7 +56,7 @@ Execute sempre na **raiz do projeto**. O trecho `--prefer-online solucao@latest`
 | `export-diagrams` | Exporta os diagramas Mermaid como imagens | Não tem |
 | `uninstall` | Remove o Solucao do projeto | Não tem |
 
-Sem `--gui`, as perguntas aparecem no terminal. Se a interface gráfica não puder ser aberta, o comando avisa e segue pelo terminal.
+Sem `--gui`, as perguntas aparecem no terminal. Se a interface gráfica não puder ser aberta, o comando avisa e segue pelo terminal. No Windows, o `install` tenta antes abrir uma página no navegador.
 
 ### Instalar
 
@@ -70,6 +70,12 @@ Pelo terminal:
 
 ```powershell
 npx --prefer-online solucao@latest install
+```
+
+Pela página no navegador, se a janela não abrir no Windows:
+
+```powershell
+npx --prefer-online solucao@latest install --gui=navegador
 ```
 
 ### Atualizar
@@ -336,6 +342,6 @@ Instale com `add-agent`, se precisar.
 | Um comando não aparece ao digitar `/` | Reinicie a sessão da ferramenta de IA. No VS Code, use `Ctrl+Shift+P` → "Reload Window" |
 | Uma skill está faltando | Execute `doctor`. Se ela foi instalada e sumiu, use `doctor --fix`; se nunca foi instalada, use `add-agent` |
 | O `--gui` foi usado, mas os menus apareceram no terminal | Execute somente a linha que termina com `--gui`. Se as duas linhas forem coladas juntas, a primeira abre os menus |
-| O `--gui` não abre a janela, mesmo sozinho | Leia o aviso "Não foi possível usar a interface gráfica" no terminal: ele mostra o motivo |
+| O `--gui` não abre a janela, mesmo sozinho | No `install`, use `--gui=navegador` (versão 1.2.83 ou superior). O aviso "Não foi possível" no terminal mostra o motivo |
 | O `--gui` não tem efeito e nenhum aviso aparece | Confira a versão com `--version`: o `install` exige a 1.2.80 ou superior; os demais, a 1.2.81 |
 | O PDF da auditoria de segurança não é gerado | Instale a biblioteca necessária: `python -m pip install reportlab` |

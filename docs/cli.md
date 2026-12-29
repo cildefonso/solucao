@@ -67,7 +67,7 @@ Use once, in the root of the project you want to analyze.
 npx solucao@latest install --gui
 ```
 
-With `--gui`, the installer detects the operating system and shows the same questions on a single screen: a window on Windows and a page in the default browser on Mac. The page is only reachable from your own computer, and closing it cancels the installation. The screen only collects the answers; progress and the summary stay in the terminal. If it cannot be opened (Linux, remote access or blocked PowerShell), the installer says so and continues with the menus.
+With `--gui`, the installer detects the operating system and shows the same questions on a single screen: a window on Windows and a page in the default browser on Mac. The page is only reachable from your own computer, and closing it cancels the installation. The screen only collects the answers; progress and the summary stay in the terminal. On Windows, if the window cannot be opened (blocked PowerShell, for example), the installer shows the reason and opens the page in the browser; to go straight to the page, use `--gui=navegador`. If neither can be used (Linux or remote access), it says so and continues with the menus.
 
 #### Installation Menu Layout
 

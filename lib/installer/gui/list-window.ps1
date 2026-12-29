@@ -123,6 +123,7 @@ try {
 
   # Traz a janela para a frente do terminal
   $window.Add_ContentRendered({
+    [Console]::Out.WriteLine('aberta')  # avisa o Node que a janela apareceu
     $window.Topmost = $true
     [void]$window.Activate()
     $window.Topmost = $false

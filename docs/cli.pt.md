@@ -67,7 +67,7 @@ Use uma vez, na raiz do projeto que você quer analisar.
 npx solucao@latest install --gui
 ```
 
-Com `--gui`, o instalador identifica o sistema operacional e mostra as mesmas perguntas em uma única tela: uma janela no Windows e uma página no navegador padrão no Mac. A página só é acessível no próprio computador, e fechá-la cancela a instalação. A tela só coleta as respostas; o progresso e o resumo continuam no terminal. Se ela não puder ser aberta (Linux, acesso remoto ou PowerShell bloqueado), o instalador avisa e segue pelos menus.
+Com `--gui`, o instalador identifica o sistema operacional e mostra as mesmas perguntas em uma única tela: uma janela no Windows e uma página no navegador padrão no Mac. A página só é acessível no próprio computador, e fechá-la cancela a instalação. A tela só coleta as respostas; o progresso e o resumo continuam no terminal. No Windows, se a janela não puder ser aberta (PowerShell bloqueado, por exemplo), o instalador mostra o motivo e abre a página no navegador; para ir direto à página, use `--gui=navegador`. Se nenhuma das duas puder ser usada (Linux ou acesso remoto), ele avisa e segue pelos menus.
 
 #### Layout do menu de instalação
 
