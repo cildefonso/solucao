@@ -335,6 +335,24 @@ Instale com `add-agent`, se precisar.
 |---|---|
 | `/solucao-fine-turning-qwen3-8-latest` | Treina o modelo Qwen3 8B em um Mac para tarefas sobre processos judiciais |
 
+## Publicação de uma nova versão
+
+Esta parte é para quem mantém o Solucao. Quem só usa a ferramenta não precisa destes passos.
+
+| Etapa | Quem faz | O que acontece |
+|---|---|---|
+| 1. Preparar | Claude | Faz a mudança e define o número da versão |
+| 2. Autorizar | Responsável pelo projeto | Autoriza o commit e o push na `solucao-v3` |
+| 3. Fazer o merge | Claude, a pedido do responsável | Envia ao GitHub a `main` e a tag da versão, como `v1.2.84` |
+| 4. Publicar no npm | Responsável pelo projeto | Executa `npm publish` na pasta do Solucao |
+| 5. Atualizar os projetos | Claude, a pedido do responsável | Atualiza os projetos que usam o Solucao |
+
+A versão nova pode levar alguns minutos para aparecer no npm. Confira antes da etapa 5:
+
+```powershell
+npm.cmd view solucao@latest version
+```
+
 ## Problemas comuns
 
 | Situação | O que fazer |
