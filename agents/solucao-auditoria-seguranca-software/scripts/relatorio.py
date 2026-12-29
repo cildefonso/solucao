@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera relatorio-auditoria.pdf, issues-github.md, achados.sarif e SHA256SUMS.
+"""Gera relatorio-auditoria-AAAAMMDDHHMMSS.pdf, issues-github.md, achados.sarif e SHA256SUMS.
 
   relatorio.py --saida PASTA [--sem-pdf]
 
@@ -310,7 +310,8 @@ def pdf(pasta, ctx, dados, linhas, inv, cat, ind):
         c.drawRightString(A4[0] - 2 * cm, 1.15 * cm, f"Página {d.page}")
         c.restoreState()
 
-    destino = pasta / "relatorio-auditoria.pdf"
+    # hora local da geração: gerar de novo não sobrescreve o PDF anterior
+    destino = pasta / f"relatorio-auditoria-{datetime.datetime.now():%Y%m%d%H%M%S}.pdf"
     doc = Doc(str(destino), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2 * cm, bottomMargin=2 * cm,
               title="Relatório de auditoria de segurança", author="", creator="", subject=ctx["classificacao"])
     doc.addPageTemplates(PageTemplate(id="p", frames=[Frame(2 * cm, 2 * cm, A4[0] - 4 * cm, A4[1] - 4 * cm, 0, 0, 0, 0)], onPage=moldura))

@@ -61,6 +61,14 @@ Instala Solucao en el proyecto heredado actual. Detecta los motores presentes, p
 
 Úsalo una vez, en la raíz del proyecto que quieres analizar.
 
+#### Interfaz gráfica (Windows y Mac)
+
+```bash
+npx solucao@latest install --gui
+```
+
+Con `--gui`, el instalador identifica el sistema operativo y muestra las mismas preguntas en una sola pantalla: una ventana en Windows y una página en el navegador predeterminado en Mac. La página solo es accesible desde tu propio equipo, y cerrarla cancela la instalación. La pantalla solo recoge las respuestas; el progreso y el resumen siguen en la terminal. Si no se puede abrir (Linux, acceso remoto o PowerShell bloqueado), el instalador avisa y continúa con los menús.
+
 #### Layout del menú de instalación
 
 El instalador debe tratar el menú como la interfaz principal, no como un volcado de texto. Las preguntas deben estar numeradas, tener una línea en blanco antes de la pregunta y, cuando haya opciones, una línea en blanco entre la pregunta y la lista.

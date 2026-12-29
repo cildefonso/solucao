@@ -2,7 +2,7 @@
 
 ## 1. Para quem se escreve
 
-- **Resumo executivo:** quem decide. Uma página: o que pode acontecer com o negócio, o que fazer primeiro, o que não foi verificado. Sem sigla inexplicada. Vai em `resumoExecutivo` no `achados.json`.
+- **Resumo executivo:** quem decide. Uma página: o que pode acontecer com o negócio, o que fazer primeiro, o que não foi verificado. Sem sigla inexplicada. Vai em `resumoExecutivo` no `contexto.json`.
 - **Achados:** quem corrige. Local exato, causa, correção e teste.
 - **Cobertura e limitações:** quem confia no relatório. Igual destaque ao dos achados.
 
@@ -11,6 +11,8 @@ Não use "o sistema é seguro". Use "nos requisitos verificados, no commit X, n�
 ## 2. Geração
 
 `relatorio.py` produz PDF, `issues-github.md`, `achados.sarif` e `SHA256SUMS`. O PDF traz todos os totais calculados dos arquivos, para que gráfico e tabela não divirjam.
+
+O PDF se chama `relatorio-auditoria-AAAAMMDDHHMMSS.pdf`, com a data e a hora locais da geração. Cada geração cria um arquivo novo e mantém os anteriores: entregue o mais recente e informe o nome dele.
 
 Depois, converta páginas em imagem (`pdftoppm -r 60 -png`) e **olhe**: texto cortado, tabela estourada, acento quebrado, página em branco. Corrija a fonte dos dados e gere de novo.
 

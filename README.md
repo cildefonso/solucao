@@ -287,7 +287,7 @@ Skills da stack corporativa de referência (frontend Angular baseado no `XPTO-fr
 | Agente | Função |
 |--------|--------|
 | **Scaffold Angular** | Cria a estrutura inicial de um novo frontend Angular nos padrões do `XPTO-frontend`. Ativação: `/solucao-frontend-angular-atual` |
-| **Angular Incremental** | Adiciona funcionalidades a um frontend Angular existente, confirmando o contrato da API do backend. Ativação: `/solucao-frontend-angular-incremental` |
+| **Angular Incremental** | Adiciona funcionalidades a um frontend Angular existente, confirmando o contrato da API do backend, e audita a segurança do que foi criado. Ativação: `/solucao-frontend-angular-incremental` |
 | **Migração Angular** | Migra do Angular 16.2.0 para a última versão estável, uma major por vez, com evidências e rollback. Ativação: `/solucao-frontend-angular-migracao` |
 | **Pop-up de seleção** | Pop-up acessível para selecionar um item quando a consulta retorna múltiplos resultados. Ativação: `/solucao-criar-pop-ups-funcionalidade` |
 | **Botão com redirecionamento** | Ação de botão que valida pré-condições e navega para outra tela com transporte seguro dos dados. Ativação: `/solucao-implementar-acao-botao-com-redirecionamento` |
@@ -440,6 +440,7 @@ Every statement in the specs is marked with:
 
 ```bash
 npx solucao install      # Instala o Solução no projeto
+npx solucao install --gui  # Instala com interface gráfica (Windows e Mac)
 npx solucao status       # Exibe o estado atual da análise
 npx solucao doctor       # Verifica se as skills estão instaladas e válidas (--fix reinstala as ausentes)
 npx solucao update       # Atualiza os agentes para a versão mais recente

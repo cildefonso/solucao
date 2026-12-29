@@ -8,7 +8,7 @@ license: MIT
 compatibility: Claude Code, Codex, Cursor, Gemini CLI e demais agentes compatíveis com Agent Skills.
 metadata:
   author: cildefonso
-  version: "1.0.0"
+  version: "1.1.0"
   framework: solucao
   team: newproject
   role: arquitetura
@@ -24,7 +24,7 @@ Use ao adicionar uma tela, consulta, fluxo de usuário, formulário, integraçã
 
 ## 1. Descoberta e especificação — antes de editar
 
-1. Confirme o workspace Angular correto. Inspecione `package.json`, `angular.json`, rotas, módulo raiz, estrutura de `src/app`, feature semelhante mais próxima, serviços/modelos usados, ambiente, configuração de testes e navegação.
+1. Confirme o workspace Angular correto. Inspecione `package.json`, `angular.json`, rotas, módulo raiz, estrutura de `src/app`, feature semelhante mais próxima, serviços/modelos usados, ambiente, configuração de testes e navegação. Antes da primeira edição, anote o commit atual (`git rev-parse HEAD`): ele é a base da auditoria de segurança (seção 7).
 2. Determine se a funcionalidade consome ou altera APIs. Se sim, obtenha obrigatoriamente do usuário o path absoluto do projeto backend ou da classe `Resource`/`Controller` relevante antes de implementar a integração. Se o path não foi informado, pergunte por ele antes de codificar; use como exemplo de formato `C:\desenv\backend\java\XPTO-micro\src\main\java\br\com\imac\XPTO\api\resource\AnaliseCurricularResource.java`. Esse caminho é apenas exemplo: nunca o trate como path do projeto atual sem confirmação. Para funcionalidades sem integração com API, não solicite path do backend.
 3. Inspecione o código backend indicado como fonte de verdade do contrato: resource/controller e, quando necessário, serviços/use cases, DTOs/models, testes e especificação OpenAPI. Identifique rota, método HTTP, parâmetros/body, formatos de sucesso/erro, autenticação e regras relevantes. Se o path não existir ou não estiver acessível, peça ao usuário um path válido ou o contrato OpenAPI equivalente; não invente contrato. Se o recurso não possuir OpenAPI nem tipos de resposta identificáveis, pergunte ao usuário pelo formato de sucesso e de erro antes de implementar o serviço.
 4. Procure especificações fornecidas no pedido e artefatos existentes relevantes (por exemplo, `README.md`, documentação de funcionalidade, histórias, critérios de aceite, OpenAPI ou contratos de API). Leia os arquivos relevantes integralmente antes de propor comportamento.
@@ -157,7 +157,79 @@ Após editar código, valide conforme o `package.json` e a configuração do pro
 5. Valide o endpoint/rota afetado no navegador e o health check da aplicação quando disponível (a referência oferece rota `/health`). Se a funcionalidade depender de backend ou SSO externo, identifique separadamente o que foi validado e o que está bloqueado por indisponibilidade/configuração externa.
 6. Se houver falha de build/teste/cobertura/startup, investigue e corrija as falhas relacionadas à mudança. Não declare validação concluída sem evidência dos comandos/checagens executados. Se um comando não puder rodar por falta de browser, serviço, credencial ou ambiente, informe a limitação objetivamente.
 
-## 7. Entrega
+## 7. Auditoria de segurança da funcionalidade
+
+Com a validação da seção 6 concluída, audite a funcionalidade com a skill `solucao-auditoria-seguranca-software`, sem perguntar se deve fazê-lo. O usuário só precisa autorizar as correções. Se build, lint ou testes tiverem falhas causadas pela mudança, corrija-as antes de auditar.
+
+### Preparar o alvo
+
+A auditoria lê um commit, e a funcionalidade normalmente ainda não foi commitada: sem o passo abaixo, os arquivos novos ficam de fora sem nenhum aviso. Crie um commit temporário com um índice Git separado. Ele não pertence a nenhuma branch e não altera o histórico, os arquivos nem o que o usuário já preparou para commit. Não faça commit na branch do usuário para auditar.
+
+1. Localize a pasta da skill `solucao-auditoria-seguranca-software`, ao lado da pasta desta skill, e leia o `SKILL.md` dela.
+2. Liste somente os arquivos criados, alterados ou excluídos pela funcionalidade, inclusive rotas, menu, traduções, ambientes e testes. Não inclua alterações alheias do usuário; se um arquivo tiver os dois tipos de mudança, inclua-o e informe isso na entrega.
+3. Na raiz do repositório Git (`git rev-parse --show-toplevel`), execute a versão do terminal em uso. `BASE` é o commit anotado antes da primeira edição (seção 1); `SKILL` é a pasta localizada no passo 1.
+
+Bash:
+
+```bash
+export GIT_INDEX_FILE="$(mktemp -d)/indice"
+git read-tree HEAD
+git add -A -- <arquivos da funcionalidade>
+ARVORE=$(git write-tree)
+unset GIT_INDEX_FILE
+ALVO=$(git commit-tree "$ARVORE" -p HEAD -m "Alvo temporario da auditoria")
+PY=$(python3 -c "" 2>/dev/null && echo python3 || echo python)
+"$PY" SKILL/scripts/iniciar.py --repo . --modo diff --base BASE --ref "$ALVO" --solicitante "Nome"
+```
+
+PowerShell:
+
+```powershell
+$env:GIT_INDEX_FILE = Join-Path $env:TEMP ("indice-" + [guid]::NewGuid())
+git read-tree HEAD
+git add -A -- <arquivos da funcionalidade>
+$arvore = git write-tree
+Remove-Item Env:GIT_INDEX_FILE
+$alvo = git commit-tree $arvore -p HEAD -m "Alvo temporario da auditoria"
+python SKILL/scripts/iniciar.py --repo . --modo diff --base BASE --ref $alvo --solicitante "Nome"
+```
+
+No Windows, `python3` pode ser apenas o atalho da Microsoft Store, que falha mesmo com o Python instalado. Use nos demais comandos da auditoria o mesmo executável que funcionou aqui (`python3` ou `python`).
+
+Execute o bloco inteiro em um único comando e remova `GIT_INDEX_FILE` mesmo se algum passo falhar. Confira a linha `Arquivos alterados desde a base`: o número deve corresponder à lista do passo 2. Se for zero ou diferente, corrija o alvo antes de continuar.
+
+### Auditar
+
+Siga o fluxo da skill de auditoria a partir da etapa de reconhecimento, no modo `diff`, usando a pasta que `iniciar.py` informou. As regras dela prevalecem durante a auditoria, inclusive a de não alterar código. Avalie os arquivos da funcionalidade e o que eles afetam, com atenção especial a:
+
+- conteúdo inserido como HTML (`innerHTML`, `bypassSecurityTrust*`, acesso direto ao DOM) e valores da API exibidos sem tratamento;
+- dados pessoais, tokens ou respostas da API em `localStorage`, `sessionStorage`, URL, `console` ou logs;
+- segredos, credenciais e endereços internos no código, nos ambientes e nos testes;
+- redirecionamentos e links montados com dados do usuário ou da API;
+- guards e `data.roles` das rotas novas. Ocultar item de menu não é controle de acesso, e a autorização precisa existir também no backend: sem acesso ao código dele, use `NAO_VERIFICADO`;
+- dependências adicionadas pela funcionalidade.
+
+A linha `//roles` comentada conforme a seção 4 é uma pendência conhecida: registre a falta de restrição por perfis na matriz e na entrega, sem inventar perfis para resolvê-la.
+
+### Tratar o resultado
+
+- **Sem achados:** siga para a entrega. Não afirme que a funcionalidade é segura; diga o que foi verificado e o que não foi.
+- **Com achados:** mostre cada um com gravidade, arquivo e linha, e pergunte exatamente assim: “A auditoria encontrou os pontos acima. Deseja que eu corrija agora?” Não corrija antes da resposta.
+  - **Se sim:** corrija com a skill `solucao-correcao-seguranca-software`, apenas os achados autorizados. Se ela não estiver instalada, corrija a causa diretamente e com teste. Repita a seção 6 e faça o reteste em uma nova auditoria, com um novo commit temporário.
+  - **Se não, ou sem resposta:** mantenha o código e registre os achados como pendências.
+- Achado em código que já existia não deve ser corrigido junto com a funcionalidade: informe-o separadamente.
+
+### Quando não for possível auditar
+
+A auditoria não bloqueia a entrega. Registre-a como **não realizada**, com o motivo, e nunca a apresente como aprovada se:
+
+- a skill de auditoria não estiver instalada: indique `npx solucao add-agent`;
+- o projeto não estiver em um repositório Git com ao menos um commit;
+- Python 3.9+ não estiver disponível, nem como `python3` nem como `python`: faça o fluxo manual descrito na skill de auditoria e registre que a validação automática não ocorreu.
+
+Se faltar apenas o `reportlab`, conclua a auditoria e informe que o PDF não foi gerado. Não instale pacotes sem autorização.
+
+## 8. Entrega
 
 Ao terminar, informe de forma concisa:
 
@@ -165,6 +237,7 @@ Ao terminar, informe de forma concisa:
 - arquivos/áreas principais alterados;
 - rotas, endpoint/contrato e permissões adicionados, se aplicável;
 - testes, build, lint, startup e health check efetivamente validados;
+- auditoria de segurança: achados por gravidade e situação (corrigido ou pendente), o que ficou como `NAO_VERIFICADO` e a pasta do relatório; ou o motivo de não ter sido realizada;
 - pendências, suposições ou integrações externas não verificadas.
 
-Considere a funcionalidade concluída apenas quando os requisitos confirmados estão implementados verticalmente (UI, validação, integração, navegação/acesso e testes pertinentes) e a validação local foi realizada ou suas limitações foram registradas.
+Considere a funcionalidade concluída apenas quando os requisitos confirmados estão implementados verticalmente (UI, validação, integração, navegação/acesso e testes pertinentes) e a validação local e a auditoria de segurança foram realizadas ou suas limitações foram registradas.

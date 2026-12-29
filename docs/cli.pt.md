@@ -61,6 +61,14 @@ Instala o Solucao no projeto legado atual. Detecta as engines presentes, pergunt
 
 Use uma vez, na raiz do projeto que você quer analisar.
 
+#### Interface gráfica (Windows e Mac)
+
+```bash
+npx solucao@latest install --gui
+```
+
+Com `--gui`, o instalador identifica o sistema operacional e mostra as mesmas perguntas em uma única tela: uma janela no Windows e uma página no navegador padrão no Mac. A página só é acessível no próprio computador, e fechá-la cancela a instalação. A tela só coleta as respostas; o progresso e o resumo continuam no terminal. Se ela não puder ser aberta (Linux, acesso remoto ou PowerShell bloqueado), o instalador avisa e segue pelos menus.
+
 #### Layout do menu de instalação
 
 O instalador deve tratar o menu como interface principal, não como despejo de texto. As perguntas devem ser numeradas, ter uma linha em branco antes da pergunta e, quando houver opções, uma linha em branco entre a pergunta e a lista.
