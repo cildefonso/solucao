@@ -11,7 +11,7 @@ Unlike the other Teams, these skills do not depend on `_solucao_sdd/`: each one 
 | Skill | Role | Command |
 |-------|------|---------|
 | **Angular Scaffold** | Creates the initial structure of a new Angular frontend following the `XPTO-frontend` patterns: asks for the project name, parameterizes identifiers, selector prefix, environments (including `sso.url`) and documentation, and validates with build, tests and health check | `/solucao-frontend-angular-atual` |
-| **Angular Incremental** | Adds a feature to an existing Angular frontend: reads specs and the real architecture, confirms the backend API contract and delivers component, service, models, routes, navigation, translations and tests | `/solucao-frontend-angular-incremental` |
+| **Angular Incremental** | Adds a feature to an existing Angular frontend: reads specs and the real architecture, confirms the backend API contract, delivers component, service, models, routes, navigation, translations and tests and, at the end, runs a security audit of the feature with `solucao-auditoria-seguranca-software` | `/solucao-frontend-angular-incremental` |
 | **Angular Migration** | Upgrades Angular 16.2.0 to the latest stable version, one major at a time, with evidence, CI/CD adjustments and rollback | `/solucao-frontend-angular-migracao` |
 | **Selection Pop-up** | Implements an accessible pop-up to select one item when the current feature returns multiple results | `/solucao-criar-pop-ups-funcionalidade` |
 | **Button with Redirect** | Implements a button action that validates preconditions and navigates to another screen, transporting data safely (no sensitive data in the URL), with destination guard, F5/direct-access handling and tests | `/solucao-implementar-acao-botao-com-redirecionamento` |
