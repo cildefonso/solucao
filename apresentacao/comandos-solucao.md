@@ -1,6 +1,6 @@
 # Comandos do Solucao
 
-Guia de consulta dos comandos do Solucao, versão 1.2.84. Há dois tipos:
+Guia de consulta dos comandos do Solucao, versão 1.2.85. Há dois tipos:
 
 | Tipo | Onde usar | Para que serve |
 |---|---|---|
@@ -77,6 +77,8 @@ Pela página no navegador, se a janela não abrir no Windows:
 ```powershell
 npx --prefer-online solucao@latest install --gui=navegador
 ```
+
+No final, a instalação inclui no `.gitignore` do projeto tudo o que o Solucao instala ou gera, para esses arquivos não irem para o repositório. Se a equipe quiser compartilhá-los pelo Git, escolha **Fazer commit no projeto** na pergunta sobre o Git.
 
 ### Atualizar
 
