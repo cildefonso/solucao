@@ -69,6 +69,10 @@ npx solucao@latest install --gui
 
 Com `--gui`, o instalador identifica o sistema operacional e mostra as mesmas perguntas em uma única tela: uma janela no Windows e uma página no navegador padrão no Mac. A página só é acessível no próprio computador, e fechá-la cancela a instalação. A tela só coleta as respostas; o progresso e o resumo continuam no terminal. No Windows, se a janela não puder ser aberta (PowerShell bloqueado, por exemplo), o instalador mostra o motivo e abre a página no navegador; para ir direto à página, use `--gui=navegador`. Se nenhuma das duas puder ser usada (Linux ou acesso remoto), ele avisa e segue pelos menus.
 
+#### Arquivos do Solucao no Git
+
+No final, a instalação inclui no `.gitignore` tudo o que o Solucao instala ou gera: as skills, os arquivos de entrada, `.solucao/` e as pastas de saída. Linhas que já existem não são repetidas, e um `CLAUDE.md` ou `AGENTS.md` que já era seu fica de fora. Para versionar esses arquivos com a equipe, escolha **Fazer commit no projeto** na pergunta sobre o Git. O `.gitignore` não tira do repositório o que já recebeu commit.
+
 #### Layout do menu de instalação
 
 O instalador deve tratar o menu como interface principal, não como despejo de texto. As perguntas devem ser numeradas, ter uma linha em branco antes da pergunta e, quando houver opções, uma linha em branco entre a pergunta e a lista.

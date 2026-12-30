@@ -57,8 +57,8 @@
       </div>
       <div class="grade grupos">
         <fieldset><legend id="GitTitle"></legend>
-          <label class="opcao"><input type="radio" name="git_strategy" value="commit" checked><span id="GitCommit"></span></label>
           <label class="opcao"><input type="radio" name="git_strategy" value="gitignore"><span id="GitIgnore"></span></label>
+          <label class="opcao"><input type="radio" name="git_strategy" value="commit"><span id="GitCommit"></span></label>
         </fieldset>
         <fieldset><legend id="AnswerTitle"></legend>
           <label class="opcao"><input type="radio" name="answer_mode" value="chat"><span id="AnswerChat"></span></label>
@@ -88,7 +88,7 @@
   for (const [id, text] of Object.entries(texts)) if ($(id)) $(id).textContent = text;
   $('Notice').hidden = !texts.Notice;
   for (const id of fields) $(id).value = defaults[id];
-  for (const name of ['answer_mode', 'merge_strategy']) {
+  for (const name of radios) {
     document.querySelector(`[name=${name}][value=${defaults[name]}]`).checked = true;
   }
 

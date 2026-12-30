@@ -89,8 +89,8 @@ try {
             <UniformGrid Columns="2" Margin="0,14,0,0">
               <StackPanel>
                 <TextBlock x:Name="GitTitle" Style="{StaticResource Titulo}" Margin="0"/>
-                <RadioButton x:Name="GitCommit" GroupName="git" IsChecked="True"/>
-                <RadioButton x:Name="GitIgnore" GroupName="git"/>
+                <RadioButton x:Name="GitIgnore" GroupName="git" IsChecked="True"/>
+                <RadioButton x:Name="GitCommit" GroupName="git"/>
               </StackPanel>
               <StackPanel>
                 <TextBlock x:Name="AnswerTitle" Style="{StaticResource Titulo}" Margin="0"/>
@@ -133,6 +133,7 @@ try {
   $ui.Output.Text = $d.output_folder
   $ui.Chat.Text = $d.chat_language
   $ui.Doc.Text = $d.doc_language
+  $ui.GitCommit.IsChecked = ($d.git_strategy -eq 'commit')
   $ui.AnswerFile.IsChecked = ($d.answer_mode -eq 'file')
   $ui.MergeAppend.IsChecked = ($d.merge_strategy -eq 'merge')
   $ui.MergeSkip.IsChecked = ($d.merge_strategy -ne 'merge')

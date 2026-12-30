@@ -69,6 +69,10 @@ npx solucao@latest install --gui
 
 With `--gui`, the installer detects the operating system and shows the same questions on a single screen: a window on Windows and a page in the default browser on Mac. The page is only reachable from your own computer, and closing it cancels the installation. The screen only collects the answers; progress and the summary stay in the terminal. On Windows, if the window cannot be opened (blocked PowerShell, for example), the installer shows the reason and opens the page in the browser; to go straight to the page, use `--gui=navegador`. If neither can be used (Linux or remote access), it says so and continues with the menus.
 
+#### Solucao files in Git
+
+At the end, the installation adds to `.gitignore` everything Solucao installs or generates: the skills, the entry files, `.solucao/` and the output folders. Existing lines are not repeated, and a `CLAUDE.md` or `AGENTS.md` that was already yours is left out. To version these files with your team, choose **Fazer commit no projeto** in the Git question. `.gitignore` does not remove files that were already committed.
+
 #### Installation Menu Layout
 
 The installer must treat the menu as the main interface, not as a text dump. Questions must be numbered, have a blank line before the question, and, when options are shown, a blank line between the question and the list.
