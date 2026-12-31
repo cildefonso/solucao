@@ -1,0 +1,5 @@
+.bandeiras { display: flex; align-items: center; flex-shrink: 0; margin: 0 .2rem; }
+.bandeiras a { display: flex; padding: .45rem .25rem; border-radius: .1rem; }
+.bandeiras img { display: block; width: 1.2rem; height: .8rem; border-radius: .1rem; box-shadow: 0 0 0 1px rgba(0,0,0,.35); opacity: .75; transition: opacity .15s, box-shadow .15s; }
+.bandeiras a:hover img, .bandeiras a:focus-visible img { opacity: 1; }
+.bandeiras a[aria-current] img { opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.6); }

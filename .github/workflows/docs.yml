@@ -1,11 +1,11 @@
 name: Publish docs
 
+# Publica a pasta site-docs/ (site pronto, em HTML) no branch gh-pages.
 on:
   push:
     branches: [main]
     paths:
-      - 'docs/**'
-      - 'mkdocs.yml'
+      - 'site-docs/**'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -24,17 +24,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install MkDocs
-        run: pip install mkdocs-material mkdocs-static-i18n
-
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Deploy to gh-pages
-        run: mkdocs gh-deploy --force --strict
+        run: |
+          test -f site-docs/pt/index.html
+          git worktree add -B gh-pages ../pages origin/gh-pages
+          rsync -a --delete --exclude=/.git site-docs/ ../pages/
+          cd ../pages
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Deployed ${GITHUB_SHA::7}"
+          git push origin gh-pages
