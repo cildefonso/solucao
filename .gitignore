@@ -6,6 +6,7 @@ dist/
 site/
 .npm-cache/
 .tmp-mkdocs-site/
+.archify/
 specs/
 migracao_skills.txt
 sdd.txt
