@@ -16,7 +16,13 @@ En la raíz del proyecto heredado que quieres analizar:
 npx github:cildefonso/solucao install
 ```
 
-![Instalador de Solucao, en portugués, en la pantalla de selección de motores](img/solucao-installer.png)
+Para instalar con la interfaz gráfica (Windows y Mac), agrega `--gui`:
+
+```bash
+npx --prefer-online solucao@latest install --gui
+```
+
+![Ventana de instalación de Solucao en Windows, en portugués, con motores y equipos de agentes](img/solucao-installer.png)
 
 El instalador hace todo esto por ti:
 

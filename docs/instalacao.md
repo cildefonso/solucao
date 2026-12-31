@@ -16,7 +16,13 @@ In the root of the legacy project you want to analyze:
 npx github:cildefonso/solucao install
 ```
 
-![Solucao installer, in Portuguese, on the engine selection screen](img/solucao-installer.png)
+To install through the graphical interface (Windows and Mac), add `--gui`:
+
+```bash
+npx --prefer-online solucao@latest install --gui
+```
+
+![Solucao installation window on Windows, in Portuguese, with engines and agent teams](img/solucao-installer.png)
 
 The installer does all of this for you:
 
