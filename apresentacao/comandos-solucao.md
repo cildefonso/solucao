@@ -1,6 +1,6 @@
 # Comandos do Solucao
 
-Guia de consulta dos comandos do Solucao, versão 1.2.86. Há dois tipos:
+Guia de consulta dos comandos do Solucao, versão 1.2.87. Há dois tipos:
 
 | Tipo | Onde usar | Para que serve |
 |---|---|---|
