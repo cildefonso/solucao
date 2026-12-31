@@ -16,7 +16,13 @@ Na raiz do projeto legado que você quer analisar:
 npx github:cildefonso/solucao install
 ```
 
-![Instalador do Solucao na tela de seleção de motores](img/solucao-installer.png)
+Para instalar pela interface gráfica (Windows e Mac), acrescente `--gui`:
+
+```bash
+npx --prefer-online solucao@latest install --gui
+```
+
+![Janela de instalação do Solucao no Windows, com motores e equipes de agentes](img/solucao-installer.png)
 
 O instalador faz tudo isso pra você:
 
